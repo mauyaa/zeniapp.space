@@ -1,3 +1,36 @@
+/**
+ * The system's single neutral ramp. The design tokens are drawn from it:
+ * #f8fafc subtle, #e2e8f0 border, #1e293b ink, #0f172a ink-hover.
+ */
+const SLATE = {
+  50: '#f8fafc',
+  100: '#f1f5f9',
+  200: '#e2e8f0',
+  300: '#cbd5e1',
+  400: '#94a3b8',
+  500: '#64748b',
+  600: '#475569',
+  700: '#334155',
+  800: '#1e293b',
+  900: '#0f172a',
+  950: '#020617',
+};
+
+/** Brand green, centred on the accent #3b723e so success states match it. */
+const BRAND_GREEN = {
+  50: '#e1f0e1',
+  100: '#c9e3ca',
+  200: '#a7d0a9',
+  300: '#7fb882',
+  400: '#5c9a5f',
+  500: '#3b723e',
+  600: '#336336',
+  700: '#2b532d',
+  800: '#234325',
+  900: '#1b331d',
+  950: '#122312',
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -25,6 +58,19 @@ export default {
         },
         line: '#e2e8f0',
         subtle: '#f8fafc',
+
+        /* One neutral, one green.
+           App screens had accumulated four grey ramps (gray/zinc/slate/neutral)
+           and two greens (emerald/green) across ~1,700 utilities. Aliasing them
+           onto the system ramps makes every screen consistent without rewriting
+           each file, and keeps the semantics (a success badge stays green — it
+           just becomes the brand green). */
+        gray: SLATE,
+        zinc: SLATE,
+        neutral: SLATE,
+        slate: SLATE,
+        emerald: BRAND_GREEN,
+        green: BRAND_GREEN,
         zeni: {
           background: '#F8F9FA',
           surface: '#FFFFFF',

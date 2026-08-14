@@ -18,6 +18,8 @@ interface PropertyCardProps {
   property: Property;
   isSelected?: boolean;
   onClick?: () => void;
+  /** Fired on hover/focus so a map beside the list can highlight this property. */
+  onHighlight?: () => void;
   saved?: boolean;
   onSaveToggle?: () => void;
   onContact?: () => void;
@@ -60,6 +62,7 @@ export function PropertyCard({
   property,
   isSelected,
   onClick,
+  onHighlight,
   saved,
   onSaveToggle,
   onContact,
@@ -100,6 +103,8 @@ export function PropertyCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
       onClick={onClick}
+      onMouseEnter={onHighlight}
+      onFocus={onHighlight}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -191,7 +196,7 @@ export function PropertyCard({
           <div className="min-w-0 flex-1">
             <h3
               className={clsx(
-                'font-serif font-semibold text-zeni-foreground leading-tight group-hover:text-zinc-700 transition-colors line-clamp-1',
+                'font-semibold text-zeni-foreground leading-tight group-hover:text-zinc-700 transition-colors line-clamp-1',
                 isCompact ? 'text-sm' : 'text-lg'
               )}
             >

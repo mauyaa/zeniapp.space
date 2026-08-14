@@ -11,8 +11,8 @@ const TABS: { value: Purpose; label: string }[] = [
 
 /** The three fastest objections, answered before they are asked. */
 const TRUST_POINTS = [
-  'Title deeds and property papers checked',
-  'Every agent ID-verified before posting',
+  'Every listing reviewed before it goes live',
+  'Agents identity-checked before they can post',
   'Free — buyers and renters never pay us',
 ];
 
@@ -43,8 +43,8 @@ export function HomeHero() {
         <h1 className="mt-6 text-ink">Verified homes for rent and sale in Nairobi</h1>
 
         <p className="mx-auto mt-5 max-w-prose text-[var(--color-text-secondary)]">
-          We check the title deed and the agent&apos;s ID before a listing goes live, so the home
-          you travel to see is the home that was advertised.
+          Agents are identity-checked before they can post, and our team reviews every listing
+          before it goes live.
         </p>
 
         <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-2xl text-left">

@@ -252,7 +252,7 @@ export function PayDashboard() {
       {/* Already bought / let */}
       {alreadyBoughtRows.length > 0 && (
         <div className="mb-12">
-          <h3 className="font-serif text-xl text-white mb-6">Already bought / let</h3>
+          <h3 className="text-xl text-white mb-6">Already bought / let</h3>
           <div className="border border-zinc-800 rounded-sm overflow-hidden bg-[#18181B]">
             <div className="grid grid-cols-5 bg-zinc-900/50 p-4 border-b border-zinc-800 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
               <div className="col-span-1">Date</div>
@@ -289,7 +289,7 @@ export function PayDashboard() {
       {/* Recent Activity */}
       <div>
         <div className="flex justify-between items-end mb-6">
-          <h3 className="font-serif text-xl text-white">Recent Activity</h3>
+          <h3 className="text-xl text-white">Recent Activity</h3>
           <button
             type="button"
             onClick={() => navigate('/pay/transactions')}

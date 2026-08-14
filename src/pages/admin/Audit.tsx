@@ -32,7 +32,7 @@ export function AuditPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Audit Logs</h1>
+        <h1 className="text-3xl text-black mb-2">Audit Logs</h1>
         <p className="text-sm text-gray-500">Track sensitive actions across the admin console.</p>
       </div>
 

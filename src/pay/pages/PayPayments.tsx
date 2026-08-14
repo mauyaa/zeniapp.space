@@ -338,7 +338,7 @@ export function PayPayments() {
             </div>
           )}
 
-          <h2 className="font-serif text-3xl text-white mb-2">
+          <h2 className="text-3xl text-white mb-2">
             {isViewingFee
               ? 'Pay viewing fee'
               : isPropertyPurchase

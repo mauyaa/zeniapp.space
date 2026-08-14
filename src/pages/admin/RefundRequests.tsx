@@ -291,10 +291,7 @@ export function RefundRequestsPage() {
           aria-describedby="resolve-dialog-desc"
         >
           <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-zinc-200">
-            <h2
-              id="resolve-dialog-title"
-              className="text-lg font-serif font-semibold text-zinc-900 mb-2"
-            >
+            <h2 id="resolve-dialog-title" className="text-lg font-semibold text-zinc-900 mb-2">
               {resolveModal.decision === 'approved' ? 'Approve refund' : 'Reject refund'}
             </h2>
             <p id="resolve-dialog-desc" className="text-sm text-zinc-600 mb-4">

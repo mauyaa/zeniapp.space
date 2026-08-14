@@ -58,7 +58,7 @@ export function BoostPage() {
             <Megaphone className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-serif font-medium">Boost your reach</h1>
+            <h1 className="text-2xl font-medium">Boost your reach</h1>
             <p className="text-sm text-zinc-400">
               Promote your listings to top-tier tenants and increase visibility.
             </p>

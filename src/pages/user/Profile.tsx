@@ -247,7 +247,7 @@ export function ProfilePage() {
             <div className="flex items-center gap-4 mb-6">
               <label
                 className={cn(
-                  'relative flex h-14 w-14 items-center justify-center rounded-xl text-white text-xl font-serif shrink-0 overflow-hidden group cursor-pointer',
+                  'relative flex h-14 w-14 items-center justify-center rounded-xl text-white text-xl shrink-0 overflow-hidden group cursor-pointer',
                   !user?.avatarUrl && 'bg-green-500',
                   uploadingAvatar && 'opacity-50 pointer-events-none'
                 )}
@@ -276,9 +276,7 @@ export function ProfilePage() {
                 />
               </label>
               <div>
-                <h2 className="text-lg font-serif font-semibold text-zinc-900">
-                  {user?.name || 'User'}
-                </h2>
+                <h2 className="text-lg font-semibold text-zinc-900">{user?.name || 'User'}</h2>
               </div>
               <div className="ml-auto flex items-center gap-2">
                 <span className="flex items-center gap-1.5 rounded-full bg-green-50 text-green-700 border border-green-200 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest">
@@ -333,9 +331,7 @@ export function ProfilePage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-serif font-semibold text-zinc-900">
-                  Verify my identity (KYC)
-                </h2>
+                <h2 className="text-base font-semibold text-zinc-900">Verify my identity (KYC)</h2>
                 <p className="text-xs text-zinc-500 mt-1">{KYC_REQUIRED_LABEL}</p>
               </div>
               <div className="ml-auto">
@@ -545,7 +541,7 @@ export function ProfilePage() {
         <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-zinc-100">
             <div>
-              <h2 className="text-base font-serif font-semibold text-zinc-900">Active sessions</h2>
+              <h2 className="text-base font-semibold text-zinc-900">Active sessions</h2>
               <p className="text-xs text-zinc-500 mt-0.5">
                 Devices currently logged into your account.
               </p>
@@ -658,9 +654,7 @@ export function ProfilePage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-serif font-semibold text-zinc-900">
-                  Security posture
-                </h2>
+                <h2 className="text-base font-semibold text-zinc-900">Security posture</h2>
                 <p className="text-xs text-zinc-500">Your account security configuration.</p>
               </div>
             </div>

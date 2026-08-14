@@ -116,7 +116,7 @@ export function AgentSettingsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Agent preferences</h1>
+        <h1 className="text-3xl text-black mb-2">Agent preferences</h1>
         <p className="text-sm text-gray-500">
           Configure availability, notifications, and payout readiness from one control panel.
         </p>
@@ -151,7 +151,7 @@ export function AgentSettingsPage() {
         <div className="flex items-center gap-4">
           <label
             className={cn(
-              'relative flex h-16 w-16 items-center justify-center rounded-xl text-white text-2xl font-serif shrink-0 overflow-hidden group cursor-pointer',
+              'relative flex h-16 w-16 items-center justify-center rounded-xl text-white text-2xl shrink-0 overflow-hidden group cursor-pointer',
               !user?.avatarUrl && 'bg-green-500',
               uploadingAvatar && 'opacity-50 pointer-events-none'
             )}
@@ -176,7 +176,7 @@ export function AgentSettingsPage() {
             />
           </label>
           <div>
-            <h2 className="text-xl font-serif font-semibold text-black">{user?.name || 'Agent'}</h2>
+            <h2 className="text-xl font-semibold text-black">{user?.name || 'Agent'}</h2>
             <p className="text-sm text-gray-500">Update your profile picture visible to clients</p>
           </div>
         </div>

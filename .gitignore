@@ -55,3 +55,16 @@ server/.env.local
 server/.env.development
 server/.env.production
 server/.mongoms/
+
+# Database dumps and one-off recovery scripts.
+# server/db_dump.json was committed with real user records including bcrypt
+# password hashes; it is untracked here, but see docs/SECURITY_INCIDENT.md —
+# removing it from HEAD does not remove it from published history.
+server/db_dump.json
+server/listings.json
+server/listings_out*.txt
+server/fix_admin_pw.*
+server/reset_passwords.ts
+server/restore_admin_agent.ts
+server/check_users.ts
+server/check_listings.ts

@@ -701,7 +701,7 @@ export function ExplorePage() {
     <div className="fade-in max-w-7xl mx-auto space-y-8">
       {/* Hero: centered title + search bar + filter pills (design spec) */}
       <section className="text-center mb-10">
-        <h2 className="text-4xl md:text-5xl font-serif text-black mb-4">Find your next place.</h2>
+        <h2 className="text-4xl md:text-5xl text-black mb-4">Find your next place.</h2>
         <p className="text-gray-500 text-sm mb-8">Search by location, amenity, or agency name.</p>
         <div className="max-w-2xl mx-auto w-full relative mb-8">
           <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
@@ -1143,7 +1143,7 @@ export function ExplorePage() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="mt-2 line-clamp-1 text-sm font-serif font-semibold text-black">
+                <div className="mt-2 line-clamp-1 text-sm font-semibold text-black">
                   {item.title}
                 </div>
                 <div className="text-xs font-mono text-gray-600">
@@ -1459,7 +1459,7 @@ export function ExplorePage() {
                             className="h-full w-full object-cover"
                           />
                         </div>
-                        <div className="mt-2 line-clamp-1 text-sm font-serif font-semibold text-black">
+                        <div className="mt-2 line-clamp-1 text-sm font-semibold text-black">
                           {item.title}
                         </div>
                         <div className="text-xs font-mono text-gray-600">

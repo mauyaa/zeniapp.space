@@ -88,7 +88,7 @@ export function NetworkAccessPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-serif text-black mb-2">Network Access</h1>
+          <h1 className="text-3xl text-black mb-2">Network Access</h1>
           <p className="text-sm text-gray-500">
             Read-only visibility into privileged route network controls and access decisions.
           </p>

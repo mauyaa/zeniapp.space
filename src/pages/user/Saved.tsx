@@ -186,7 +186,7 @@ export function SavedPage() {
   return (
     <PageTransition className="fade-in max-w-7xl mx-auto space-y-8">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
-        <h2 className="text-3xl font-serif text-black">Saved Collections</h2>
+        <h2 className="text-3xl text-black">Saved Collections</h2>
         <div className="flex items-center gap-4">
           <div className="flex rounded-lg border border-zinc-200 p-0.5 bg-zinc-50">
             <button

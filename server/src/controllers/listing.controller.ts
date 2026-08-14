@@ -55,7 +55,7 @@ export async function search(req: AuthRequest, res: Response) {
 }
 
 export async function byId(req: AuthRequest, res: Response) {
-  const item = await getListingResponse(req.params.id, req.user?.id);
+  const item = await getListingResponse(req.params.id, req.user?.id, { role: req.user?.role });
   if (!item) return res.status(404).json({ code: 'NOT_FOUND', message: 'Listing not found' });
   res.json(item);
 }

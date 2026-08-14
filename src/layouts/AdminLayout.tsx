@@ -79,7 +79,7 @@ function AdminShell() {
       <aside className="hidden xl:flex w-64 flex-col justify-between border-r border-white/10 bg-black text-white py-6 z-20 flex-shrink-0">
         <div>
           <div className="px-6 mb-12">
-            <span className="text-2xl font-serif font-semibold tracking-tight text-white">
+            <span className="text-2xl font-semibold tracking-tight text-white">
               ZENI<span className="text-green-400">.</span>
             </span>
             <span className="text-[9px] font-semibold uppercase tracking-widest block mt-1 text-white/60">

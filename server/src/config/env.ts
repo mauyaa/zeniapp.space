@@ -65,7 +65,14 @@ export const env = {
   payDualControlAmount: parseNumber(process.env.PAY_DUAL_CONTROL_AMOUNT, 50000),
   payStaleMinutes: parseNumber(process.env.PAY_STALE_MINUTES, 30),
   /** Viewing fee in KES (Zeni holds until agent completes + tenant confirms). */
-  viewingFeeAmount: parseNumber(process.env.VIEWING_FEE_AMOUNT, 500),
+  /**
+   * Default 0 — the public site tells buyers and renters that booking a viewing
+   * is free, and this defaulted to KES 500, so a stock deployment contradicted
+   * its own FAQ and charged for something advertised as free. Operators who
+   * genuinely want a fee must opt in by setting VIEWING_FEE_AMOUNT, and should
+   * update the public copy to match.
+   */
+  viewingFeeAmount: parseNumber(process.env.VIEWING_FEE_AMOUNT, 0),
   auditWebhookUrl: process.env.AUDIT_WEBHOOK_URL || '',
   eventWebhookUrl: process.env.EVENT_WEBHOOK_URL || '',
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',

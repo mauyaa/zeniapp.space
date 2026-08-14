@@ -32,7 +32,7 @@ export function PageLoader({
     >
       {fullPage && (
         <div
-          className="text-2xl font-serif font-semibold tracking-tight text-zeni-foreground dark:text-white mb-2"
+          className="text-2xl font-semibold tracking-tight text-zeni-foreground dark:text-white mb-2"
           aria-hidden="true"
         >
           ZENI<span className="text-green-500">.</span>

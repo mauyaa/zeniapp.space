@@ -105,7 +105,7 @@ export function ListingsPage() {
   return (
     <div className="space-y-10">
       <div className="flex justify-between items-end mb-6">
-        <h2 className="text-2xl font-serif font-medium text-black">My Portfolio</h2>
+        <h2 className="text-2xl font-medium text-black">My Portfolio</h2>
         <div className="flex gap-2">
           <button
             type="button"
@@ -273,7 +273,7 @@ function ListingCard({
         <div>
           <div className="flex justify-between items-start mb-2">
             <div className="min-w-0 pr-8">
-              <h3 className="text-xl font-serif font-medium text-black group-hover:underline decoration-1 underline-offset-4 truncate">
+              <h3 className="text-xl font-medium text-black group-hover:underline decoration-1 underline-offset-4 truncate">
                 {listing.title}
               </h3>
               <p className="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-1 flex items-center">

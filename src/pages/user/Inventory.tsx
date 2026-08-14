@@ -347,7 +347,7 @@ export function InventoryPage() {
       >
         <div className="p-6 border-b border-gray-200 flex-shrink-0">
           <div className="flex justify-between items-center mb-2">
-            <h2 className="font-serif text-2xl text-black">Available Inventory</h2>
+            <h2 className="text-2xl text-black">Available Inventory</h2>
             <span
               className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-sm font-semibold tabular-nums min-w-[2rem] text-center"
               title={total > 0 ? `Showing ${listings.length} of ${total}` : undefined}
@@ -432,7 +432,7 @@ export function InventoryPage() {
                     )}
                   </div>
                   <div className="flex-1 flex flex-col justify-center min-w-0">
-                    <h3 className="font-serif text-lg leading-tight mb-1 group-hover:underline truncate">
+                    <h3 className="text-lg leading-tight mb-1 group-hover:underline truncate">
                       {item.title}
                     </h3>
                     <p className="text-xs text-gray-500 mb-2 truncate">{specs}</p>

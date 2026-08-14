@@ -437,7 +437,7 @@ export function ThreadPage() {
               {headerInitials}
             </div>
             <div className="min-w-0">
-              <h2 className="line-clamp-1 font-serif text-[1.35rem] font-semibold text-[var(--zeni-black)]">
+              <h2 className="line-clamp-1 text-[1.35rem] font-semibold text-[var(--zeni-black)]">
                 {headerName}
               </h2>
               {conversation.listingSnapshot && (

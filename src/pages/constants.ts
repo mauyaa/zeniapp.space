@@ -115,7 +115,7 @@ export const FAQS = [
   },
   {
     q: 'How do you verify listings?',
-    a: 'We check the agent’s ID, the property documents, and the title deed, and match the listing to the real property before it goes live.',
+    a: 'We check the agent’s identity before they can post, and our team reviews each listing before it goes live. We do not yet run an independent land-registry search on every property, so always view the home and see the original documents before paying anything.',
   },
   {
     q: 'What areas do you cover?',

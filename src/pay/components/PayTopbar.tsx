@@ -36,7 +36,7 @@ export function PayTopbar({
           </svg>
         </button>
         <div>
-          <h1 className="text-xl font-serif text-white">{title}</h1>
+          <h1 className="text-xl text-white">{title}</h1>
           <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">{subtitle}</p>
         </div>
       </div>
@@ -48,7 +48,7 @@ export function PayTopbar({
             {unitLabel ? ` • ${unitLabel}` : ''}
           </p>
         </div>
-        <div className="w-8 h-8 bg-zinc-800 rounded-sm flex items-center justify-center text-xs font-serif italic border border-zinc-700">
+        <div className="w-8 h-8 bg-zinc-800 rounded-sm flex items-center justify-center text-xs italic border border-zinc-700">
           {initial}
         </div>
       </div>

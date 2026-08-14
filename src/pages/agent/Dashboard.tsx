@@ -178,7 +178,7 @@ export function DashboardPage() {
               Total Listings
             </p>
             <div className="flex items-end justify-between">
-              <h4 className="text-3xl font-serif text-black">{totalListings}</h4>
+              <h4 className="text-3xl text-black">{totalListings}</h4>
               <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
                 +2
               </span>
@@ -189,7 +189,7 @@ export function DashboardPage() {
               Active Leads
             </p>
             <div className="flex items-end justify-between">
-              <h4 className="text-3xl font-serif text-black">{activeLeads}</h4>
+              <h4 className="text-3xl text-black">{activeLeads}</h4>
               <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
                 +12%
               </span>
@@ -200,7 +200,7 @@ export function DashboardPage() {
               Total Views
             </p>
             <div className="flex items-end justify-between">
-              <h4 className="text-3xl font-serif text-black">{totalViews}</h4>
+              <h4 className="text-3xl text-black">{totalViews}</h4>
               <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
                 +8%
               </span>
@@ -208,7 +208,7 @@ export function DashboardPage() {
           </div>
         </div>
         <div className="bg-black text-white p-6 flex flex-col justify-center items-start border border-black">
-          <h3 className="font-serif text-xl mb-2">Boost your reach</h3>
+          <h3 className="text-xl mb-2">Boost your reach</h3>
           <p className="text-xs text-zinc-400 mb-4">Promote your listings to top-tier tenants.</p>
           <button
             type="button"
@@ -223,7 +223,7 @@ export function DashboardPage() {
       {/* My Portfolio — tabs + listing cards */}
       <div>
         <div className="flex justify-between items-end mb-6">
-          <h2 className="text-2xl font-serif font-medium text-black">My Portfolio</h2>
+          <h2 className="text-2xl font-medium text-black">My Portfolio</h2>
           <div className="flex gap-2">
             <button
               type="button"
@@ -539,7 +539,7 @@ function ListingPortfolioCard({
         <div>
           <div className="flex justify-between items-start mb-2">
             <div className="min-w-0">
-              <h3 className="text-xl font-serif font-medium text-black group-hover:underline decoration-1 underline-offset-4 truncate">
+              <h3 className="text-xl font-medium text-black group-hover:underline decoration-1 underline-offset-4 truncate">
                 {listing.title}
               </h3>
               <p className="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-1 flex items-center">

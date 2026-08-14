@@ -30,7 +30,7 @@ export const HeroSection = React.memo(function HeroSection({
             <Sparkles className="w-3 h-3" aria-hidden="true" />
             Dashboard
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-zinc-900 leading-tight font-serif">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-zinc-900 leading-tight">
             Good {timeGreeting}, <span className="italic text-zinc-400">{displayName}.</span>
           </h1>
           <p className="mt-2 text-sm text-zinc-500 flex items-center gap-2">

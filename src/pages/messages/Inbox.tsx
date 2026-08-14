@@ -119,10 +119,7 @@ export function InboxPage() {
       aria-label="Inbox"
     >
       <div className="border-b border-[var(--zeni-line)] bg-white/70 px-4 py-4 backdrop-blur-sm">
-        <h2
-          id="inbox-title"
-          className="font-serif text-[2rem] leading-none text-[var(--zeni-black)]"
-        >
+        <h2 id="inbox-title" className="text-[2rem] leading-none text-[var(--zeni-black)]">
           Messages
         </h2>
         <div className="group relative mt-3" role="search">

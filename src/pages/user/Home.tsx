@@ -64,85 +64,80 @@ export function HomePage() {
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
       <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gray-500">
-            {dateLabel}
-          </p>
-          <h1 className="mt-2 text-4xl md:text-5xl font-serif font-semibold text-gray-900">
+          <p className="micro-caption">{dateLabel}</p>
+          <h1 className="mt-2 text-[2rem] font-semibold tracking-[-0.02em] text-ink">
             Good {timeGreeting}, {displayName}.
           </h1>
         </div>
         <div className="flex items-center gap-3">
-          {refreshing && <span className="text-xs font-mono text-emerald-600">Updating…</span>}
+          {refreshing && <span className="text-xs text-slate-500">Updating…</span>}
           <Button
             type="button"
-            size="zeni-md"
-            variant="zeni-primary"
-            className="rounded-full px-5"
-            onClick={() => navigate('/app/viewings')}
+            size="md"
+            variant="primary"
+            onClick={() => navigate('/app/explore')}
           >
-            <Plus className="w-4 h-4 mr-2" /> Schedule Viewing
+            <Plus className="w-4 h-4 mr-2" /> Find a home
           </Button>
         </div>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <StatCard
-          icon={<Home className="w-5 h-5 text-emerald-600" />}
+      {/* Land on state: what the account currently holds, each tile a way in. */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <StatTile
+          icon={<Home className="w-5 h-5" />}
           label="Saved"
           value={loading ? '—' : savedCount}
-          helper={savedCount > 0 ? '+ new' : ''}
+          caption="Listings you kept"
           onClick={() => navigate('/app/saved')}
         />
-        <StatCard
-          icon={<MessageCircle className="w-5 h-5 text-blue-600" />}
-          label="Active Chats"
+        <StatTile
+          icon={<MessageCircle className="w-5 h-5" />}
+          label="Conversations"
           value={unreadMessages > 0 ? `${unreadMessages} new` : dedupedConversations.length || '0'}
-          helper=""
+          caption={unreadMessages > 0 ? 'Unread replies' : 'With agents'}
           onClick={() => navigate('/app/messages')}
         />
-        <StatCard
-          icon={<BarChart3 className="w-5 h-5 text-fuchsia-600" />}
+        <StatTile
+          icon={<BarChart3 className="w-5 h-5" />}
           label="Matches"
           value={loading ? '—' : newMatchesCount}
-          helper="Based on filters"
+          caption="From your saved filters"
           onClick={() => navigate('/app/explore')}
         />
-        <MarketPulseCard />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div className="lg:col-span-2 bg-white border border-gray-100 rounded-3xl shadow-sm p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-900">Schedule your first viewing</h2>
-            <Button variant="outline" size="zeni-sm" onClick={() => navigate('/app/explore')}>
+        <div className="lg:col-span-2 bg-white border border-line rounded-lg p-6">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold text-ink">Book your first viewing</h2>
+            <Button variant="secondary" size="sm" onClick={() => navigate('/app/explore')}>
               Browse listings
             </Button>
           </div>
-          <p className="mt-2 text-sm text-gray-600">
-            Once you book a tour, your schedule will appear here with agent details and real-time
-            status updates.
+          {/* Empty state that teaches the next action rather than just reporting emptiness. */}
+          <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
+            Find a home you like, then pick a viewing slot from the listing. Your visits appear here
+            with the agent&apos;s details, the address, and the confirmed time.
           </p>
-          <div className="mt-4 text-xs text-gray-500">Join 200+ users booking today</div>
         </div>
 
-        <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-700 mb-3">
-            Activity
-          </h3>
-          <ul className="space-y-3 text-sm text-gray-700">
+        <div className="bg-white border border-line rounded-lg p-6">
+          <h3 className="eyebrow mb-4">Activity</h3>
+          <ul className="space-y-3 text-sm text-[var(--color-text-secondary)]">
             {activityFeed.slice(0, 4).map((item) => (
-              <li key={item.id} className="flex items-start gap-2">
-                <span
-                  className={`mt-1 h-2 w-2 rounded-full ${item.type === 'message' ? 'bg-blue-500' : 'bg-emerald-500'}`}
-                />
+              <li key={item.id} className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--color-accent)]" />
                 <div>
-                  <p className="font-semibold">{item.title}</p>
-                  <p className="text-xs text-gray-500">{item.desc || item.time}</p>
+                  <p className="font-medium text-ink">{item.title}</p>
+                  <p className="text-xs text-slate-500">{item.desc || item.time}</p>
                 </div>
               </li>
             ))}
             {activityFeed.length === 0 && (
-              <li className="text-gray-500 text-xs">No recent activity.</li>
+              <li className="text-xs text-slate-500">
+                Nothing yet. Saving a listing or messaging an agent will show up here.
+              </li>
             )}
           </ul>
         </div>
@@ -163,58 +158,44 @@ export function HomePage() {
   );
 }
 
-function StatCard({
+/**
+ * Clickable stat tile: label, value, and what the number means.
+ *
+ * The previous version of this dashboard also carried a "Market Pulse" card
+ * showing +4.2% over a bar chart built from fixed-height divs, and a "Join 200+
+ * users booking today" line. Neither was computed from anything, so both were
+ * removed rather than restyled — a fabricated number on a page about trust is
+ * worse than an empty space.
+ */
+function StatTile({
   icon,
   label,
   value,
-  helper,
+  caption,
   onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string | number;
-  helper?: string;
+  caption?: string;
   onClick?: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="text-left bg-white border border-gray-100 rounded-2xl shadow-sm px-5 py-4 hover:border-gray-200 transition-colors"
+      className="text-left bg-white border border-line rounded-lg px-5 py-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-md"
     >
       <div className="flex items-center justify-between">
-        <span className="text-gray-700">{icon}</span>
-        {helper ? (
-          <span className="text-[11px] font-semibold text-emerald-600">{helper}</span>
-        ) : null}
+        <span className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
+          {label}
+        </span>
+        <span className="text-slate-400">{icon}</span>
       </div>
-      <p className="mt-4 text-3xl font-serif font-semibold text-gray-900">{value}</p>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-500 mt-1">
-        {label}
+      <p className="tabular mt-2 text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+        {value}
       </p>
+      {caption && <p className="micro-caption mt-1.5">{caption}</p>}
     </button>
-  );
-}
-
-function MarketPulseCard() {
-  return (
-    <div className="bg-white border border-gray-100 rounded-2xl shadow-sm px-5 py-4">
-      <div className="flex items-center justify-between">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-500">
-          Market Pulse
-        </p>
-        <span className="text-xs font-semibold text-emerald-600">+4.2%</span>
-      </div>
-      <div className="mt-3 flex items-end gap-2 h-14">
-        <div className="w-8 h-3 bg-gray-200 rounded-sm" />
-        <div className="w-8 h-6 bg-gray-200 rounded-sm" />
-        <div className="w-8 h-8 bg-gray-200 rounded-sm" />
-        <div className="w-8 h-12 bg-emerald-400 rounded-sm" />
-        <div className="w-8 h-5 bg-gray-200 rounded-sm" />
-      </div>
-      <p className="mt-3 text-xs text-gray-600">
-        Prices in your saved area are trending upward. It might be time to book a viewing.
-      </p>
-    </div>
   );
 }

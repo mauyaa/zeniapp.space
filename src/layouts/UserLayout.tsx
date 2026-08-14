@@ -154,7 +154,7 @@ export function UserLayout() {
             to="/app/home"
             className="px-6 mb-12 flex items-center gap-3 justify-center lg:justify-start"
           >
-            <span className="text-3xl font-serif font-semibold tracking-tight text-black">
+            <span className="text-3xl font-semibold tracking-tight text-black">
               ZENI<span className="text-green-500">.</span>
             </span>
           </NavLink>
@@ -183,7 +183,7 @@ export function UserLayout() {
             </span>
           </button>
           <div className="flex items-center gap-3 pt-4 border-t border-black/10">
-            <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs font-serif italic rounded-full flex-shrink-0">
+            <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs italic rounded-full flex-shrink-0">
               {initial}
             </div>
             <div className="hidden lg:block min-w-0">

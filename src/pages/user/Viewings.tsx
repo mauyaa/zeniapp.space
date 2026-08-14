@@ -379,7 +379,7 @@ export function ViewingsPage() {
                   {/* Content */}
                   <div className="flex-1 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-base font-serif font-semibold text-zinc-900 truncate">
+                      <h3 className="text-base font-semibold text-zinc-900 truncate">
                         {listing?.title || `Listing ${v.listingId.slice(0, 8)}`}
                       </h3>
                       <div className="flex items-center gap-1.5 mt-1 text-xs text-zinc-500">

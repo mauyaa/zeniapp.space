@@ -98,7 +98,7 @@ export function AgentViewingsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Viewings</h1>
+        <h1 className="text-3xl text-black mb-2">Viewings</h1>
         <p className="text-sm text-gray-500">
           Confirm or decline visits and keep buyers updated. Total: {loading ? '—' : total}{' '}
           requests.

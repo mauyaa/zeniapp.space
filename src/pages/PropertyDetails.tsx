@@ -356,7 +356,7 @@ export function PropertyDetailsPage() {
   if (error || !listing) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-4 text-center px-4">
-        <p className="text-lg font-serif font-semibold text-zinc-900">Listing unavailable</p>
+        <p className="text-lg font-semibold text-zinc-900">Listing unavailable</p>
         <p className="max-w-md text-sm text-zinc-500">
           Live listing details are temporarily unavailable. Please retry shortly or return to
           search.
@@ -485,7 +485,7 @@ export function PropertyDetailsPage() {
                       {propertyType}
                     </span>
                   </div>
-                  <h1 className="text-2xl lg:text-4xl font-serif font-semibold text-zinc-900 leading-tight tracking-tight">
+                  <h1 className="text-2xl lg:text-4xl font-semibold text-zinc-900 leading-tight tracking-tight">
                     {listing.title}
                   </h1>
                   <div className="mt-2 flex items-center gap-2 text-sm font-mono text-zinc-500">
@@ -607,7 +607,7 @@ export function PropertyDetailsPage() {
           </article>
 
           {/* Neighbourhood trust block */}
-          <NeighborhoodTrust neighborhood={neighborhood} />
+          <NeighborhoodTrust neighborhood={neighborhood} verified={listing.verified} />
 
           {/* Map */}
           {mapProps.length > 0 ? (
@@ -656,9 +656,7 @@ export function PropertyDetailsPage() {
                 decoding="async"
               />
               <div>
-                <div className="font-serif font-semibold text-zinc-900">
-                  {listing.agent?.name || 'Agent'}
-                </div>
+                <div className="font-semibold text-zinc-900">{listing.agent?.name || 'Agent'}</div>
                 <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mt-0.5">
                   Listing agent
                 </div>

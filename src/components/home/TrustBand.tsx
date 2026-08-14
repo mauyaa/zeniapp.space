@@ -3,11 +3,11 @@ import { Section, Eyebrow, Card } from '../ds';
 
 const POINTS = [
   {
-    title: 'Documents checked',
-    body: 'We verify the title deed and property papers before a listing goes live. If it can’t be proven, it doesn’t appear.',
+    title: 'Reviewed before publishing',
+    body: 'Our team checks every listing against the details and photos the agent supplies before it goes live.',
   },
   {
-    title: 'Agents ID-verified',
+    title: 'Agents identity-checked',
     body: 'Every agent passes an identity check before they can post. No anonymous sellers.',
   },
   {

@@ -167,7 +167,7 @@ export function RefundsPage() {
       {/* Request form */}
       {showForm && (
         <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm">
-          <h3 className="text-lg font-serif font-semibold text-zinc-900 mb-1 flex items-center gap-2">
+          <h3 className="text-lg font-semibold text-zinc-900 mb-1 flex items-center gap-2">
             <FileText className="w-5 h-5 text-zeni-foreground" aria-hidden />
             New refund request
           </h3>
@@ -252,7 +252,7 @@ export function RefundsPage() {
 
       {/* My requests list */}
       <div>
-        <h3 className="text-lg font-serif font-semibold text-zinc-900 mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-zinc-900 mb-4 flex items-center gap-2">
           <Wallet className="w-5 h-5 text-zeni-foreground" aria-hidden />
           {t('refunds.myRequests')}
         </h3>

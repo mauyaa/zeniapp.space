@@ -2,8 +2,8 @@ import React from 'react';
 import { Section, Eyebrow } from '../ds';
 
 const ROWS: { label: string; zeni: string; other: string }[] = [
-  { label: 'Listing documents checked before it appears', zeni: 'yes', other: 'No' },
-  { label: 'Agent identity verified', zeni: 'yes', other: 'No' },
+  { label: 'Listing reviewed before it appears', zeni: 'yes', other: 'No' },
+  { label: 'Agent identity checked', zeni: 'yes', other: 'No' },
   { label: 'Message the agent without giving your number', zeni: 'yes', other: 'No' },
   { label: 'Viewing booked with a written record', zeni: 'yes', other: 'No' },
   { label: 'Report a suspicious listing', zeni: 'yes', other: 'Rarely' },

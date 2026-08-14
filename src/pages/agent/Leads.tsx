@@ -57,7 +57,7 @@ export function LeadsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Leads</h1>
+        <h1 className="text-3xl text-black mb-2">Leads</h1>
         <p className="text-sm text-gray-500">
           Move buyers through the funnel with fast responses and consistent follow-up. Pending:{' '}
           {totalLeads} leads.

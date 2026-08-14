@@ -123,7 +123,7 @@ export function OverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Overview</h1>
+        <h1 className="text-3xl text-black mb-2">Overview</h1>
         <p className="text-sm text-gray-500">
           Monitor platform health, verification queues, risk indicators, and daily activity.
         </p>

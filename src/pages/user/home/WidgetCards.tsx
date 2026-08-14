@@ -31,7 +31,7 @@ export const ScheduleWidget = React.memo(function ScheduleWidget({
         </span>
       </div>
       <div className="mb-2 relative z-10">
-        <h3 className="text-2xl font-semibold font-serif">
+        <h3 className="text-2xl font-semibold">
           {nextViewing && nextViewingTitle ? 'Next Viewing' : 'No Viewings'}
         </h3>
         <p className="text-xs text-green-600 mt-1">

@@ -55,7 +55,7 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
         >
           <ZeniLogo className="w-10 h-10 shrink-0" />
           <div>
-            <span className="text-2xl font-serif font-semibold tracking-tight text-white">
+            <span className="text-2xl font-semibold tracking-tight text-white">
               ZENI<span className="text-green-500">.</span>
             </span>
             <span className="text-[9px] font-semibold uppercase tracking-[0.2em] block mt-1 text-zinc-500">

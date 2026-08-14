@@ -244,7 +244,7 @@ export function NeighborhoodPage() {
               <MapPin className="w-3.5 h-3.5" /> {data.title}, Kenya
             </span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-serif font-semibold text-zinc-900 mb-4">
+          <h1 className="text-3xl md:text-4xl font-semibold text-zinc-900 mb-4">
             {purpose === 'buy' ? 'Buy property' : 'Rent'} in {data.title}
           </h1>
           <p className="text-zinc-600 leading-relaxed max-w-2xl">{data.description}</p>

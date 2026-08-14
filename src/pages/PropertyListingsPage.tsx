@@ -4,7 +4,10 @@ import { motion } from 'framer-motion';
 import { Map as MapIcon, List } from 'lucide-react';
 import { PropertyMap } from '../components/PropertyMap';
 import { PropertyCard } from '../components/PropertyCard';
-import { SearchBar } from '../components/SearchBar';
+import { SearchBar, type SearchBarFilters } from '../components/SearchBar';
+
+/** The API sorts newest-first and takes no sort argument, so price is sorted here. */
+type SortOption = 'newest' | 'price_asc' | 'price_desc';
 import { useAuth } from '../context/AuthProvider';
 import { searchListings, type ListingCard } from '../lib/api/listings';
 import { normalizeKenyaLatLng } from '../utils/geo';
@@ -86,6 +89,18 @@ export function PropertyListingsPage() {
     urlPurpose === 'rent' || urlPurpose === 'buy' ? urlPurpose : undefined;
   const [searchTerm, setSearchTerm] = useState(urlQuery);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  /**
+   * SearchBar already collects price, beds, baths and property type and hands
+   * them to `onFilter`. The handler used to ignore its argument and only flip
+   * `verifiedOnly`, so every filter in the UI silently did nothing. The API
+   * accepts all of these, so they are held here and sent with the query.
+   */
+  const [filters, setFilters] = useState<SearchBarFilters>({});
+
+  /** Only orders the data can actually support: the API returns newest-first. */
+  const sortParam = searchParams.get('sort');
+  const sort: SortOption =
+    sortParam === 'price_asc' || sortParam === 'price_desc' ? sortParam : 'newest';
 
   // Keep state in step with back/forward navigation and in-app links.
   useEffect(() => {
@@ -102,10 +117,18 @@ export function PropertyListingsPage() {
   useEffect(() => {
     document.title = `${resultsHeading} — Zeni`;
   }, [resultsHeading]);
+
   const [listings, setListings] = useState<Property[]>(DEV_FALLBACK_PROPERTIES);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+  const sortedListings = useMemo(() => {
+    if (sort === 'newest') return listings; // API order is already newest-first
+    const copy = [...listings];
+    copy.sort((a, b) => (sort === 'price_asc' ? a.price - b.price : b.price - a.price));
+    return copy;
+  }, [listings, sort]);
 
   useEffect(() => {
     let cancelled = false;
@@ -115,7 +138,7 @@ export function PropertyListingsPage() {
         controller.abort();
         setLoading(false);
         setLoadError(true);
-        setListings(DEV_FALLBACK_PROPERTIES.slice(0, isAuthed ? 50 : 6));
+        setListings(DEV_FALLBACK_PROPERTIES.slice(0, 50));
       }
     }, 6000);
     setLoading(true);
@@ -125,8 +148,15 @@ export function PropertyListingsPage() {
       {
         q: searchTerm,
         purpose,
+        minPrice: filters.priceMin,
+        maxPrice: filters.priceMax,
+        beds: filters.beds,
+        baths: filters.baths,
+        type: filters.propertyType,
         verifiedOnly: verifiedOnly || undefined,
-        limit: isAuthed ? 50 : 6,
+        // Anonymous visitors get the same results as members. Registration is
+        // asked for when saving, messaging or booking — not to browse.
+        limit: 50,
         availabilityOnly: true,
       },
       { signal: controller.signal }
@@ -138,7 +168,7 @@ export function PropertyListingsPage() {
         if (converted.length) {
           setListings(converted);
         } else if (!searchTerm && !verifiedOnly) {
-          setListings(DEV_FALLBACK_PROPERTIES.slice(0, isAuthed ? 50 : 6));
+          setListings(DEV_FALLBACK_PROPERTIES.slice(0, 50));
         } else {
           setListings([]);
         }
@@ -149,7 +179,7 @@ export function PropertyListingsPage() {
         if (cancelled) return;
         setLoadError(true);
         if (!searchTerm && !verifiedOnly) {
-          setListings(DEV_FALLBACK_PROPERTIES.slice(0, isAuthed ? 50 : 6));
+          setListings(DEV_FALLBACK_PROPERTIES.slice(0, 50));
         } else {
           setListings([]);
         }
@@ -164,7 +194,7 @@ export function PropertyListingsPage() {
       controller.abort();
       clearTimeout(softTimeout);
     };
-  }, [searchTerm, purpose, verifiedOnly, isAuthed, refreshTrigger]);
+  }, [searchTerm, purpose, filters, verifiedOnly, isAuthed, refreshTrigger]);
 
   // Socket updates
   useEffect(() => {
@@ -212,8 +242,16 @@ export function PropertyListingsPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const handleFilter = () => {
-    setVerifiedOnly((prev) => !prev);
+  const handleFilter = (next: SearchBarFilters) => {
+    setFilters(next);
+    setVerifiedOnly(Boolean(next.verifiedOnly));
+  };
+
+  const handleSortChange = (next: SortOption) => {
+    const params = new URLSearchParams(searchParams);
+    if (next === 'newest') params.delete('sort');
+    else params.set('sort', next);
+    setSearchParams(params, { replace: true });
   };
 
   return (
@@ -222,7 +260,7 @@ export function PropertyListingsPage() {
       <header className="bg-white/90 backdrop-blur-xl border-b border-gray-200 z-20 flex-shrink-0">
         <div className="max-w-[1920px] mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex flex-col gap-0.5">
-            <div className="text-2xl font-serif font-semibold tracking-tight leading-none cursor-pointer">
+            <div className="text-2xl font-semibold tracking-tight leading-none cursor-pointer">
               <Link to="/" className="hover:opacity-90 transition-opacity" aria-label="Zeni Home">
                 ZENI<span className="text-[var(--zeni-green)]">.</span>
               </Link>
@@ -274,17 +312,27 @@ export function PropertyListingsPage() {
         </div>
       </header>
 
-      {/* Main Content - Split Screen */}
-      <main className="flex-1 flex relative overflow-hidden">
+      {/*
+        Split screen on desktop, stacked on mobile.
+
+        This used to be `flex` at every width while the map kept `w-full`, so on
+        a phone the results column was pushed to zero width — the listings were
+        rendered but invisible. `flex-col` below md fixes it.
+      */}
+      <main className="flex-1 flex flex-col md:flex-row relative overflow-hidden">
         {/* Map Container - Left Side (Desktop) / Top (Mobile) */}
         <div
           className={`
-            relative w-full h-[50vh] md:h-auto md:w-[45%] lg:w-[50%] xl:w-[55%]
+            relative w-full md:h-auto md:w-[45%] lg:w-[50%] xl:w-[55%] flex-shrink-0
             transition-all duration-300 ease-in-out
             ${isMapOpen ? 'h-[70vh] z-30' : 'h-[40vh] md:h-auto'}
           `}
         >
-          <PropertyMap properties={listings} selectedId={selectedId} onSelect={setSelectedId} />
+          <PropertyMap
+            properties={sortedListings}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+          />
 
           {/* Floating Search Bar */}
           <div className="absolute top-4 left-4 right-4 md:left-8 md:right-auto md:w-96 z-[1000]">
@@ -319,23 +367,30 @@ export function PropertyListingsPage() {
                   ) : loadError ? (
                     'Live listing data unavailable'
                   ) : (
-                    <>
-                      {listings.length} listings found {isAuthed ? '' : '(preview)'}
-                    </>
+                    <>{listings.length} listings</>
                   )}
                 </p>
               </div>
 
-              <select className="text-xs font-mono uppercase tracking-widest border-gray-200 rounded-lg text-gray-600 focus:ring-emerald-500 focus:border-emerald-500 bg-white shadow-sm p-2 outline-none">
-                <option>Sort by: Recommended</option>
-                <option>Price: Low to High</option>
-                <option>Price: High to Low</option>
-                <option>Newest First</option>
+              {/* These options previously had no value and no handler — the
+                  control looked interactive but sorted nothing. */}
+              <label className="sr-only" htmlFor="listings-sort">
+                Sort listings
+              </label>
+              <select
+                id="listings-sort"
+                value={sort}
+                onChange={(event) => handleSortChange(event.target.value as SortOption)}
+                className="rounded-md border border-line bg-white p-2.5 text-sm text-ink outline-none focus:shadow-[0_0_0_1.5px_var(--color-success)]"
+              >
+                <option value="newest">Newest first</option>
+                <option value="price_asc">Price: Low to high</option>
+                <option value="price_desc">Price: High to low</option>
               </select>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {listings.map((property, index) => (
+              {sortedListings.map((property, index) => (
                 <motion.div
                   key={property.id}
                   id={`card-${property.id}`}
@@ -352,10 +407,13 @@ export function PropertyListingsPage() {
                     delay: index * 0.05,
                   }}
                 >
+                  {/* Selecting highlights the map marker; opening the listing is
+                      what the card's action actually promises. */}
                   <PropertyCard
                     property={property}
                     isSelected={selectedId === property.id}
-                    onClick={() => setSelectedId(property.id)}
+                    onClick={() => navigate(`/listing/${property.id}`)}
+                    onHighlight={() => setSelectedId(property.id)}
                   />
                 </motion.div>
               ))}
@@ -384,27 +442,28 @@ export function PropertyListingsPage() {
               </div>
             )}
 
-            {!isAuthed && (
-              <div className="mt-10 rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2 font-serif">
-                  Unlock full map & listings
-                </h3>
-                <p className="text-gray-600 text-sm mb-4 font-light">
-                  Create an account or log in to view all properties, save listings, and use
-                  advanced filters.
+            {/*
+              An invitation, not a wall. Browsing full results and opening a
+              listing needs no account; registration is asked for at the point it
+              actually buys something — saving, messaging, or booking a viewing.
+            */}
+            {!isAuthed && listings.length > 0 && (
+              <div className="mt-10 rounded-lg border border-line bg-white p-6 text-center">
+                <p className="text-sm text-[var(--color-text-secondary)]">
+                  Save these listings, message the agent, or book a viewing — free.
                 </p>
-                <div className="flex justify-center gap-4">
+                <div className="mt-4 flex justify-center gap-3">
                   <button
                     onClick={() => navigate('/register')}
-                    className="bg-black text-white px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-gray-800 transition-all rounded-sm"
+                    className="rounded-md bg-ink px-[18px] py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-hover"
                   >
-                    Create account
+                    Create a free account
                   </button>
                   <button
                     onClick={() => navigate('/login')}
-                    className="border border-black px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all rounded-sm"
+                    className="rounded-md border border-line px-[18px] py-2.5 text-sm font-medium text-ink transition-colors hover:bg-subtle"
                   >
-                    Login
+                    Log in
                   </button>
                 </div>
               </div>
