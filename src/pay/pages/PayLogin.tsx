@@ -98,7 +98,7 @@ export function PayLogin() {
               <div className="flex h-6 w-6 items-center justify-center rounded-sm bg-[#0f5132]">
                 <div className="h-2 w-2 rounded-full bg-white" />
               </div>
-              <span className="text-lg font-bold tracking-tight text-[#1c1917]">
+              <span className="text-lg font-semibold tracking-tight text-[#1c1917]">
                 ZENI<span className="text-green-500">.</span>
               </span>
             </Link>
@@ -170,7 +170,7 @@ export function PayLogin() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group flex w-full items-center justify-center gap-3 rounded-lg bg-[#0f5132] py-4 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-white shadow-[0_18px_38px_-18px_rgba(0,0,0,0.35)] transition-all hover:bg-[#0c3f27] hover:shadow-[0_18px_42px_-18px_rgba(0,0,0,0.38)] disabled:cursor-not-allowed disabled:opacity-80"
+                className="group flex w-full items-center justify-center gap-3 rounded-lg bg-[#0f5132] py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-white shadow-[0_18px_38px_-18px_rgba(0,0,0,0.35)] transition-all hover:bg-[#0c3f27] hover:shadow-[0_18px_42px_-18px_rgba(0,0,0,0.38)] disabled:cursor-not-allowed disabled:opacity-80"
               >
                 {loading ? (
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/20 border-t-white" />

@@ -293,9 +293,7 @@ export function ListingEditorPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-serif text-black mb-2">
-            {isEdit ? 'Edit listing' : 'Create listing'}
-          </h1>
+          <h1 className="text-3xl text-black mb-2">{isEdit ? 'Edit listing' : 'Create listing'}</h1>
           <p className="text-sm text-gray-500">
             {isEdit
               ? `Listing ID: ${listingId}`
@@ -332,17 +330,19 @@ export function ListingEditorPage() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Completeness
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{completeness}%</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Mode</div>
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
+            Mode
+          </div>
           <div className="text-2xl font-semibold text-black mt-1">{isEdit ? 'Editing' : 'New'}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Currency
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{form.currency}</div>

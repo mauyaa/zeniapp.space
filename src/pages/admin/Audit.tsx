@@ -32,7 +32,7 @@ export function AuditPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Audit Logs</h1>
+        <h1 className="text-3xl text-black mb-2">Audit Logs</h1>
         <p className="text-sm text-gray-500">Track sensitive actions across the admin console.</p>
       </div>
 
@@ -58,7 +58,7 @@ export function AuditPage() {
           />
           <button
             onClick={load}
-            className="rounded-sm border border-black bg-black px-3 py-2 text-xs font-bold uppercase tracking-widest text-white hover:bg-zinc-800 transition-colors"
+            className="rounded-sm border border-black bg-black px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:bg-zinc-800 transition-colors"
           >
             Apply filters
           </button>
@@ -66,7 +66,7 @@ export function AuditPage() {
       </div>
 
       <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
-        <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+        <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
           Log entries
         </div>
         {rows.length === 0 && (
@@ -87,7 +87,7 @@ export function AuditPage() {
               </div>
             </div>
             <div className="flex items-center gap-3 text-xs text-gray-500">
-              <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border bg-gray-100 text-gray-700 border-gray-200">
+              <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border bg-gray-100 text-gray-700 border-gray-200">
                 Admin
               </span>
               <span>{formatDistanceToNow(new Date(r.createdAt), { addSuffix: true })}</span>

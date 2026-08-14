@@ -179,7 +179,7 @@ export function PayDashboard() {
           <div className="absolute top-0 right-0 p-4 opacity-50">
             <ShieldCheck className="w-6 h-6 text-emerald-500" />
           </div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-4">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 mb-4">
             Total Outstanding
           </p>
           <div className="flex items-baseline gap-4 mb-8">
@@ -196,14 +196,14 @@ export function PayDashboard() {
             <button
               type="button"
               onClick={() => navigate('/pay/payments')}
-              className="bg-white text-black px-8 py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-400 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.2)] rounded-sm"
+              className="bg-white text-black px-8 py-3 text-[10px] font-semibold uppercase tracking-widest hover:bg-emerald-400 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.2)] rounded-sm"
             >
               Pay Now
             </button>
             <button
               type="button"
               onClick={() => navigate('/pay/transactions')}
-              className="text-white px-6 py-3 text-[10px] font-bold uppercase tracking-widest border border-zinc-700 hover:border-white transition-colors rounded-sm"
+              className="text-white px-6 py-3 text-[10px] font-semibold uppercase tracking-widest border border-zinc-700 hover:border-white transition-colors rounded-sm"
             >
               View History
             </button>
@@ -220,17 +220,17 @@ export function PayDashboard() {
         <div className="bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between relative group hover:border-zinc-700 transition-all rounded-sm">
           <div>
             <div className="flex justify-between items-start mb-6">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                 Auto-Pay Method
               </span>
               <Lock className="w-4 h-4 text-zinc-600" />
             </div>
             <div className="bg-[#052e16] border border-emerald-900/30 p-4 rounded-md mb-4 flex items-center gap-4">
-              <div className="w-10 h-10 bg-emerald-500 rounded-sm flex items-center justify-center text-black font-bold">
+              <div className="w-10 h-10 bg-emerald-500 rounded-sm flex items-center justify-center text-black font-semibold">
                 {(account?.defaultMethod || 'M').charAt(0).toUpperCase()}
               </div>
               <div>
-                <p className="text-xs font-bold text-white uppercase">
+                <p className="text-xs font-semibold text-white uppercase">
                   {account?.defaultMethod
                     ? String(account.defaultMethod).replace('_', '-')
                     : 'M-Pesa'}
@@ -242,7 +242,7 @@ export function PayDashboard() {
           <button
             type="button"
             onClick={() => navigate('/pay/profile')}
-            className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:text-white text-left flex items-center gap-2"
+            className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 hover:text-white text-left flex items-center gap-2"
           >
             Manage Methods <ArrowRight className="w-3 h-3" />
           </button>
@@ -252,9 +252,9 @@ export function PayDashboard() {
       {/* Already bought / let */}
       {alreadyBoughtRows.length > 0 && (
         <div className="mb-12">
-          <h3 className="font-serif text-xl text-white mb-6">Already bought / let</h3>
+          <h3 className="text-xl text-white mb-6">Already bought / let</h3>
           <div className="border border-zinc-800 rounded-sm overflow-hidden bg-[#18181B]">
-            <div className="grid grid-cols-5 bg-zinc-900/50 p-4 border-b border-zinc-800 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+            <div className="grid grid-cols-5 bg-zinc-900/50 p-4 border-b border-zinc-800 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
               <div className="col-span-1">Date</div>
               <div className="col-span-2">Type</div>
               <div className="col-span-1">Listing ID</div>
@@ -289,18 +289,18 @@ export function PayDashboard() {
       {/* Recent Activity */}
       <div>
         <div className="flex justify-between items-end mb-6">
-          <h3 className="font-serif text-xl text-white">Recent Activity</h3>
+          <h3 className="text-xl text-white">Recent Activity</h3>
           <button
             type="button"
             onClick={() => navigate('/pay/transactions')}
-            className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
+            className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
           >
             See All
           </button>
         </div>
 
         <div className="border border-zinc-800 rounded-sm overflow-hidden bg-[#18181B]">
-          <div className="grid grid-cols-5 bg-zinc-900/50 p-4 border-b border-zinc-800 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+          <div className="grid grid-cols-5 bg-zinc-900/50 p-4 border-b border-zinc-800 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
             <div className="col-span-1">Date</div>
             <div className="col-span-2">Description</div>
             <div className="col-span-1">Ref ID</div>
@@ -318,7 +318,7 @@ export function PayDashboard() {
               <button
                 type="button"
                 onClick={() => navigate('/pay/payments')}
-                className="mt-3 text-[10px] font-bold uppercase tracking-widest text-emerald-400 hover:text-emerald-300"
+                className="mt-3 text-[10px] font-semibold uppercase tracking-widest text-emerald-400 hover:text-emerald-300"
               >
                 Pay now
               </button>

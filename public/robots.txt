@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Authenticated and transactional areas hold no crawlable content.
+Disallow: /app/
+Disallow: /agent/
+Disallow: /admin/
+Disallow: /pay/
+Disallow: /reset
+Disallow: /forgot
+
+# Fixed pages, plus the generated listing sitemap from the API.
+Sitemap: https://zeniapp.space/sitemap.xml
+Sitemap: https://zeniapp.space/api/listings/sitemap.xml

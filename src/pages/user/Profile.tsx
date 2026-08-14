@@ -226,7 +226,7 @@ export function ProfilePage() {
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all',
+                'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-widest transition-all',
                 isActive
                   ? 'bg-white text-zinc-900 shadow-sm border border-zinc-200'
                   : 'text-zinc-500 hover:text-zinc-700 hover:bg-zinc-100 border border-transparent'
@@ -247,7 +247,7 @@ export function ProfilePage() {
             <div className="flex items-center gap-4 mb-6">
               <label
                 className={cn(
-                  'relative flex h-14 w-14 items-center justify-center rounded-xl text-white text-xl font-serif shrink-0 overflow-hidden group cursor-pointer',
+                  'relative flex h-14 w-14 items-center justify-center rounded-xl text-white text-xl shrink-0 overflow-hidden group cursor-pointer',
                   !user?.avatarUrl && 'bg-green-500',
                   uploadingAvatar && 'opacity-50 pointer-events-none'
                 )}
@@ -276,12 +276,10 @@ export function ProfilePage() {
                 />
               </label>
               <div>
-                <h2 className="text-lg font-serif font-semibold text-zinc-900">
-                  {user?.name || 'User'}
-                </h2>
+                <h2 className="text-lg font-semibold text-zinc-900">{user?.name || 'User'}</h2>
               </div>
               <div className="ml-auto flex items-center gap-2">
-                <span className="flex items-center gap-1.5 rounded-full bg-green-50 text-green-700 border border-green-200 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+                <span className="flex items-center gap-1.5 rounded-full bg-green-50 text-green-700 border border-green-200 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest">
                   <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
                   Active
                 </span>
@@ -293,14 +291,14 @@ export function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => setLocale('en')}
-                    className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md ${locale === 'en' ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-700'}`}
+                    className={`px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider rounded-md ${locale === 'en' ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-700'}`}
                   >
                     EN
                   </button>
                   <button
                     type="button"
                     onClick={() => setLocale('sw')}
-                    className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-md ${locale === 'sw' ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-700'}`}
+                    className={`px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider rounded-md ${locale === 'sw' ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-700'}`}
                   >
                     SW
                   </button>
@@ -310,13 +308,13 @@ export function ProfilePage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="bg-zinc-50 rounded-lg px-4 py-3">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-1">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-1">
                   Account ID
                 </p>
                 <p className="text-sm font-mono text-zinc-700 break-all">{userId}</p>
               </div>
               <div className="bg-zinc-50 rounded-lg px-4 py-3">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-1">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-1">
                   Role
                 </p>
                 <p className="text-sm font-semibold text-zinc-700 capitalize">
@@ -333,15 +331,13 @@ export function ProfilePage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-serif font-semibold text-zinc-900">
-                  Verify my identity (KYC)
-                </h2>
+                <h2 className="text-base font-semibold text-zinc-900">Verify my identity (KYC)</h2>
                 <p className="text-xs text-zinc-500 mt-1">{KYC_REQUIRED_LABEL}</p>
               </div>
               <div className="ml-auto">
                 <span
                   className={cn(
-                    'inline-flex rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-widest',
+                    'inline-flex rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-widest',
                     kycStatus === 'verified' && 'bg-green-50 text-green-700 border-green-200',
                     kycStatus === 'pending' && 'bg-amber-50 text-amber-700 border-amber-200',
                     kycStatus === 'rejected' && 'bg-rose-50 text-rose-700 border-rose-200',
@@ -353,7 +349,7 @@ export function ProfilePage() {
               </div>
             </div>
             <div className="mb-4 rounded-lg bg-zinc-50 border border-zinc-200 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 mb-2">
                 When verification is required
               </p>
               <ul className="text-xs text-zinc-700 space-y-1">
@@ -364,7 +360,7 @@ export function ProfilePage() {
                   </li>
                 ))}
               </ul>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mt-3 mb-2">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 mt-3 mb-2">
                 Not required for
               </p>
               <ul className="text-xs text-zinc-600 space-y-1">
@@ -377,7 +373,7 @@ export function ProfilePage() {
               </ul>
             </div>
             <div className="mb-4 rounded-lg border border-zinc-200 p-3 bg-white">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 mb-2">
                 Documents we accept
               </p>
               <ul className="text-xs text-zinc-600 space-y-1">
@@ -474,7 +470,7 @@ export function ProfilePage() {
             )}
             {kycEvidence.length > 0 && (
               <div className="mt-3 pt-3 border-t border-zinc-100">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-2">
                   Submitted documents
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -545,7 +541,7 @@ export function ProfilePage() {
         <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-zinc-100">
             <div>
-              <h2 className="text-base font-serif font-semibold text-zinc-900">Active sessions</h2>
+              <h2 className="text-base font-semibold text-zinc-900">Active sessions</h2>
               <p className="text-xs text-zinc-500 mt-0.5">
                 Devices currently logged into your account.
               </p>
@@ -621,7 +617,7 @@ export function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => revoke(session._id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-rose-600 hover:bg-rose-50 flex-shrink-0 transition-colors"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-rose-600 hover:bg-rose-50 flex-shrink-0 transition-colors"
                     >
                       <XCircle className="w-3 h-3" /> Revoke
                     </button>
@@ -639,7 +635,7 @@ export function ProfilePage() {
                 type="button"
                 onClick={revokeAll}
                 disabled={revokingAll}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Logout all devices
@@ -658,9 +654,7 @@ export function ProfilePage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-serif font-semibold text-zinc-900">
-                  Security posture
-                </h2>
+                <h2 className="text-base font-semibold text-zinc-900">Security posture</h2>
                 <p className="text-xs text-zinc-500">Your account security configuration.</p>
               </div>
             </div>

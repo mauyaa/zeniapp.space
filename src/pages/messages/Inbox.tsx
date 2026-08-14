@@ -119,10 +119,7 @@ export function InboxPage() {
       aria-label="Inbox"
     >
       <div className="border-b border-[var(--zeni-line)] bg-white/70 px-4 py-4 backdrop-blur-sm">
-        <h2
-          id="inbox-title"
-          className="font-serif text-[2rem] leading-none text-[var(--zeni-black)]"
-        >
+        <h2 id="inbox-title" className="text-[2rem] leading-none text-[var(--zeni-black)]">
           Messages
         </h2>
         <div className="group relative mt-3" role="search">
@@ -241,7 +238,7 @@ export function InboxPage() {
                         {preview}
                       </span>
                       {conversation.unreadCount > 0 && (
-                        <span className="flex-shrink-0 rounded-full bg-[rgba(240,138,50,0.18)] px-2 py-0.5 text-[10px] font-bold text-[var(--zeni-orange)]">
+                        <span className="flex-shrink-0 rounded-full bg-[rgba(240,138,50,0.18)] px-2 py-0.5 text-[10px] font-semibold text-[var(--zeni-orange)]">
                           {conversation.unreadCount}
                         </span>
                       )}

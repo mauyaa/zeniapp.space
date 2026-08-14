@@ -36,7 +36,7 @@ export function MessagesLayout() {
             aria-live="polite"
           >
             <div className="max-w-sm rounded-2xl border border-gray-200 bg-white px-6 py-8 text-center shadow-sm">
-              <p className="text-sm font-serif font-semibold text-black">Select a conversation</p>
+              <p className="text-sm font-semibold text-black">Select a conversation</p>
               <p className="mt-2 text-xs text-gray-500">{hint}</p>
             </div>
           </div>

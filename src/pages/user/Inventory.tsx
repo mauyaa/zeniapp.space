@@ -347,7 +347,7 @@ export function InventoryPage() {
       >
         <div className="p-6 border-b border-gray-200 flex-shrink-0">
           <div className="flex justify-between items-center mb-2">
-            <h2 className="font-serif text-2xl text-black">Available Inventory</h2>
+            <h2 className="text-2xl text-black">Available Inventory</h2>
             <span
               className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-sm font-semibold tabular-nums min-w-[2rem] text-center"
               title={total > 0 ? `Showing ${listings.length} of ${total}` : undefined}
@@ -359,7 +359,7 @@ export function InventoryPage() {
             <button
               type="button"
               onClick={() => setTypeFilter('Rental')}
-              className={`flex-1 py-2 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors ${
+              className={`flex-1 py-2 text-xs font-semibold uppercase tracking-widest rounded-sm transition-colors ${
                 typeFilter === 'Rental'
                   ? 'bg-green-500 text-white'
                   : 'text-gray-500 hover:bg-green-50 hover:text-green-600'
@@ -370,7 +370,7 @@ export function InventoryPage() {
             <button
               type="button"
               onClick={() => setTypeFilter('Residential')}
-              className={`flex-1 py-2 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors ${
+              className={`flex-1 py-2 text-xs font-semibold uppercase tracking-widest rounded-sm transition-colors ${
                 typeFilter === 'Residential'
                   ? 'bg-green-500 text-white'
                   : 'text-gray-500 hover:bg-green-50 hover:text-green-600'
@@ -426,17 +426,17 @@ export function InventoryPage() {
                       className="card-img w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {item.isVerified && (
-                      <div className="absolute top-1 left-1 bg-white/90 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-gray-700 rounded">
+                      <div className="absolute top-1 left-1 bg-white/90 px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wide text-gray-700 rounded">
                         Verified
                       </div>
                     )}
                   </div>
                   <div className="flex-1 flex flex-col justify-center min-w-0">
-                    <h3 className="font-serif text-lg leading-tight mb-1 group-hover:underline truncate">
+                    <h3 className="text-lg leading-tight mb-1 group-hover:underline truncate">
                       {item.title}
                     </h3>
                     <p className="text-xs text-gray-500 mb-2 truncate">{specs}</p>
-                    <p className="font-mono text-sm font-bold text-black">
+                    <p className="font-mono text-sm font-semibold text-black">
                       {formatCompactPrice(item.price, item.currency)}
                       {(item.purpose === 'rent' ||
                         (item.category || '').toLowerCase().includes('rent')) &&
@@ -453,7 +453,7 @@ export function InventoryPage() {
               <button
                 type="button"
                 onClick={loadMore}
-                className="w-full py-2.5 text-xs font-bold uppercase tracking-widest border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                className="w-full py-2.5 text-xs font-semibold uppercase tracking-widest border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 Load more
               </button>
@@ -473,7 +473,7 @@ export function InventoryPage() {
         <div className="absolute bottom-12 left-12 right-12 bg-white/90 backdrop-blur p-6 border border-black/5 shadow-xl pointer-events-none">
           <div className="flex justify-between items-end">
             <div>
-              <h4 className="font-bold mb-1">Kenya Region</h4>
+              <h4 className="font-semibold mb-1">Kenya Region</h4>
               <p className="font-mono text-xs text-neutral-500">36.8219° E, 1.2921° S</p>
             </div>
             <div className="flex gap-2">

@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { ZeniMark } from '../components/brand/ZeniMark';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -79,10 +80,8 @@ export function AgentLayout() {
       <aside className="hidden xl:flex w-64 flex-col justify-between border-r border-black/10 bg-white py-6 z-20 flex-shrink-0">
         <div>
           <div className="px-6 mb-12">
-            <span className="text-2xl font-serif font-bold tracking-tight text-black">
-              ZENI<span className="text-green-500">.</span>
-            </span>
-            <span className="text-[9px] font-bold uppercase tracking-widest block mt-1 text-black/60">
+            <ZeniMark size={36} title="Zeni" className="text-ink" />
+            <span className="text-[9px] font-semibold uppercase tracking-widest block mt-1 text-black/60">
               Partner Portal
             </span>
           </div>
@@ -104,11 +103,11 @@ export function AgentLayout() {
                   }`}
                 >
                   <Icon className="w-4 h-4 flex-shrink-0" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.15em] flex-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.15em] flex-1">
                     {tab.label}
                   </span>
                   {showBadge && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white">
+                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white">
                       {unread > 99 ? '99+' : unread}
                     </span>
                   )}
@@ -120,11 +119,11 @@ export function AgentLayout() {
 
         <div className="px-6 pt-6 border-t border-black/10 space-y-3">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-black/10 overflow-hidden flex-shrink-0 flex items-center justify-center text-xs font-bold text-black">
+            <div className="w-8 h-8 rounded-full bg-black/10 overflow-hidden flex-shrink-0 flex items-center justify-center text-xs font-semibold text-black">
               {user?.name?.charAt(0) || 'A'}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wide truncate">
+              <p className="text-xs font-semibold uppercase tracking-wide truncate">
                 {user?.name || 'Agent'}
               </p>
               <p className="text-[10px] text-gray-400">Senior Agent</p>
@@ -133,7 +132,7 @@ export function AgentLayout() {
           <button
             type="button"
             onClick={logout}
-            className="flex items-center gap-2 w-full px-3 py-2 rounded-sm text-[10px] font-bold uppercase tracking-widest text-black/60 hover:bg-black/5 hover:text-black transition-colors"
+            className="flex items-center gap-2 w-full px-3 py-2 rounded-sm text-[10px] font-semibold uppercase tracking-widest text-black/60 hover:bg-black/5 hover:text-black transition-colors"
           >
             <LogOut className="w-3 h-3 flex-shrink-0" />
             Logout
@@ -144,7 +143,7 @@ export function AgentLayout() {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Header — white, breadcrumb + search + bell + Create Listing */}
         <header className="h-16 bg-white border-b border-black/10 flex items-center justify-between px-6 lg:px-8 flex-shrink-0">
-          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-black/50">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50">
             <span>Workspace</span>
             <ChevronRight className="w-3 h-3" />
             <span className="text-black">{routeMeta.title}</span>
@@ -167,7 +166,7 @@ export function AgentLayout() {
             >
               <Bell className="w-4 h-4" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[1rem] flex items-center justify-center rounded-full bg-orange-500 text-white text-[10px] font-bold">
+                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[1rem] flex items-center justify-center rounded-full bg-orange-500 text-white text-[10px] font-semibold">
                   {unreadNotifications > 9 ? '9+' : unreadNotifications}
                 </span>
               )}
@@ -175,7 +174,7 @@ export function AgentLayout() {
             <button
               type="button"
               onClick={() => navigate('/agent/listings/new')}
-              className="bg-orange-500 text-white px-4 py-2 rounded-sm text-[10px] font-bold uppercase tracking-widest hover:bg-orange-600 transition-colors flex items-center gap-2"
+              className="bg-orange-500 text-white px-4 py-2 rounded-sm text-[10px] font-semibold uppercase tracking-widest hover:bg-orange-600 transition-colors flex items-center gap-2"
             >
               <Plus className="w-3 h-3" />
               Create Listing
@@ -183,7 +182,7 @@ export function AgentLayout() {
             <button
               type="button"
               onClick={logout}
-              className="flex items-center gap-2 px-3 py-2 rounded-sm text-[10px] font-bold uppercase tracking-widest text-black/60 hover:bg-black/5 hover:text-black border border-black/10 transition-colors"
+              className="flex items-center gap-2 px-3 py-2 rounded-sm text-[10px] font-semibold uppercase tracking-widest text-black/60 hover:bg-black/5 hover:text-black border border-black/10 transition-colors"
               aria-label="Log out"
             >
               <LogOut className="w-3 h-3" />

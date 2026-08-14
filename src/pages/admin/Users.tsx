@@ -142,7 +142,7 @@ export function UsersPage() {
     <tr key={r._id} className="border-t border-gray-100 hover:bg-gray-50 transition-colors">
       <td className="py-3 px-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-gray-200 text-gray-600 text-[10px] font-bold uppercase flex-shrink-0">
+          <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-gray-200 text-gray-600 text-[10px] font-semibold uppercase flex-shrink-0">
             {(r.name || '?').charAt(0)}
           </div>
           <div className="min-w-0">
@@ -154,7 +154,7 @@ export function UsersPage() {
       <td className="py-3 px-4">
         <span
           className={cn(
-            'inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border',
+            'inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border',
             r.role === 'agent'
               ? 'bg-amber-50 text-amber-700 border-amber-200'
               : 'bg-blue-50 text-blue-700 border-blue-200'
@@ -166,7 +166,7 @@ export function UsersPage() {
       <td className="py-3 px-4">
         <span
           className={cn(
-            'inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border',
+            'inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border',
             r.status === 'active'
               ? 'bg-green-50 text-green-700 border-green-200'
               : 'bg-red-50 text-red-700 border-red-200'
@@ -179,7 +179,7 @@ export function UsersPage() {
         <td className="py-3 px-4">
           <span
             className={cn(
-              'inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border',
+              'inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border',
               r.agentVerification === 'verified'
                 ? 'bg-green-50 text-green-700 border-green-200'
                 : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -192,7 +192,7 @@ export function UsersPage() {
       <td className="py-3 px-4">
         <span
           className={cn(
-            'inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border',
+            'inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border',
             (payAccounts[r._id]?.status || 'active') === 'active'
               ? 'bg-green-50 text-green-700 border-green-200'
               : 'bg-amber-50 text-amber-700 border-amber-200'
@@ -253,7 +253,7 @@ export function UsersPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-serif text-black mb-2">User Base</h1>
+          <h1 className="text-3xl text-black mb-2">User Base</h1>
           <p className="text-sm text-gray-500">
             Manage buyers and agents with controlled status and payout access.
           </p>
@@ -357,7 +357,7 @@ export function UsersPage() {
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden overflow-x-auto">
           <div className="overflow-y-auto max-h-[70vh]">
             <table className="w-full min-w-[840px] text-left text-sm">
-              <thead className="sticky top-0 z-10 bg-gray-50 text-[10px] font-bold uppercase tracking-widest text-gray-500 border-b border-gray-200">
+              <thead className="sticky top-0 z-10 bg-gray-50 text-[10px] font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="py-3 px-4 font-semibold">User</th>
                   <th className="py-3 px-4 font-semibold">Role</th>

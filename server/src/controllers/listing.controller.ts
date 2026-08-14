@@ -13,9 +13,11 @@ import {
   saveListing,
   toggleAlert,
   recordListingLead,
+  getSitemapListings,
 } from '../services/listing.service';
 import type { ListingSearchQuery, ListingUpsertData } from '../services/listing.service';
 import { paginationSchema } from '../utils/validators';
+import { env } from '../config/env';
 
 export async function search(req: AuthRequest, res: Response) {
   const querySchema = z
@@ -55,7 +57,7 @@ export async function search(req: AuthRequest, res: Response) {
 }
 
 export async function byId(req: AuthRequest, res: Response) {
-  const item = await getListingResponse(req.params.id, req.user?.id);
+  const item = await getListingResponse(req.params.id, req.user?.id, { role: req.user?.role });
   if (!item) return res.status(404).json({ code: 'NOT_FOUND', message: 'Listing not found' });
   res.json(item);
 }
@@ -204,4 +206,35 @@ export async function recordLead(req: AuthRequest, res: Response) {
     }
     throw err;
   }
+}
+
+/**
+ * XML sitemap of published listings.
+ *
+ * Served from the API because listings change constantly; the static
+ * public/sitemap.xml keeps the fixed pages. robots.txt points at both.
+ */
+export async function sitemap(_req: AuthRequest, res: Response) {
+  const listings = await getSitemapListings();
+  const base = env.publicSiteUrl;
+  const urls = listings
+    .map((l) => {
+      const lastmod = l.updatedAt ? new Date(l.updatedAt).toISOString().slice(0, 10) : undefined;
+      return [
+        '  <url>',
+        `    <loc>${base}/listing/${String(l._id)}</loc>`,
+        lastmod ? `    <lastmod>${lastmod}</lastmod>` : '',
+        '    <changefreq>daily</changefreq>',
+        '  </url>',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    })
+    .join('\n');
+
+  res.header('Content-Type', 'application/xml; charset=utf-8');
+  res.header('Cache-Control', 'public, max-age=3600');
+  res.send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  );
 }

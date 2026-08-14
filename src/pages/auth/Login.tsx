@@ -166,7 +166,7 @@ export function LoginPage({
     <div className="flex min-h-screen items-center justify-center overflow-hidden bg-black text-white font-outfit">
       {/* Background watermark */}
       <div
-        className="pointer-events-none absolute select-none whitespace-nowrap font-black"
+        className="pointer-events-none absolute select-none whitespace-nowrap font-semibold"
         style={{
           fontSize: '25vw',
           color: 'transparent',
@@ -187,7 +187,7 @@ export function LoginPage({
         </span>
 
         <div
-          className="mb-10 flex items-baseline text-[48px] font-black tracking-tight"
+          className="mb-10 flex items-baseline text-[48px] font-semibold tracking-tight"
           style={{ letterSpacing: '-3px' }}
         >
           ZENI<span className="ml-0.5 text-[54px] leading-none text-green-500">.</span>
@@ -200,7 +200,7 @@ export function LoginPage({
           aria-describedby={error ? 'login-error' : undefined}
         >
           <div className="mb-10">
-            <label className="mb-3 block font-mono text-[11px] font-extrabold uppercase tracking-widest text-black">
+            <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
               Admin ID
             </label>
             <input
@@ -209,12 +209,12 @@ export function LoginPage({
               onChange={(e) => setEmailOrPhone(e.target.value)}
               required
               placeholder="Email or 07xx"
-              className="w-full border-0 border-b-[3px] border-black bg-transparent py-2.5 text-2xl font-bold text-black outline-none placeholder:text-[#d1d1d6]"
+              className="w-full border-0 border-b-[3px] border-black bg-transparent py-2.5 text-2xl font-semibold text-black outline-none placeholder:text-[#d1d1d6]"
             />
           </div>
 
           <div className="mb-10 relative">
-            <label className="mb-3 block font-mono text-[11px] font-extrabold uppercase tracking-widest text-black">
+            <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
               Master Key
             </label>
             <input
@@ -223,7 +223,7 @@ export function LoginPage({
               onChange={(e) => setPassword(e.target.value)}
               required
               placeholder="********"
-              className="w-full border-0 border-b-[3px] border-black bg-transparent py-2.5 text-2xl font-bold text-black outline-none placeholder:text-[#d1d1d6] transition-colors focus:border-green-500"
+              className="w-full border-0 border-b-[3px] border-black bg-transparent py-2.5 text-2xl font-semibold text-black outline-none placeholder:text-[#d1d1d6] transition-colors focus:border-green-500"
             />
             <button
               type="button"
@@ -237,7 +237,7 @@ export function LoginPage({
 
           {requireOtp && (
             <div className="mb-10 relative animate-in fade-in slide-in-from-top-4 duration-500">
-              <label className="mb-3 block font-mono text-[11px] font-extrabold uppercase tracking-widest text-black">
+              <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
                 Security Token
               </label>
               <input
@@ -246,7 +246,7 @@ export function LoginPage({
                 onChange={(e) => setOtp(e.target.value)}
                 required
                 placeholder="000000"
-                className="w-full border-0 border-b-[3px] border-black bg-transparent py-2.5 text-2xl font-bold text-black outline-none placeholder:text-[#d1d1d6] transition-colors focus:border-green-500"
+                className="w-full border-0 border-b-[3px] border-black bg-transparent py-2.5 text-2xl font-semibold text-black outline-none placeholder:text-[#d1d1d6] transition-colors focus:border-green-500"
               />
             </div>
           )}
@@ -254,7 +254,7 @@ export function LoginPage({
           {error && (
             <div
               id="login-error"
-              className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-bold text-white shadow-md"
+              className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-md"
               role="alert"
               aria-live="polite"
             >
@@ -264,7 +264,7 @@ export function LoginPage({
 
           {googleError && (
             <div
-              className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-bold text-white shadow-md"
+              className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-md"
               role="alert"
             >
               {googleError}
@@ -274,7 +274,7 @@ export function LoginPage({
           <button
             type="submit"
             disabled={loading || cooldownSec !== null}
-            className="w-full bg-black py-[22px] font-mono text-[13px] font-extrabold uppercase tracking-[0.25em] text-white transition-colors hover:bg-zinc-900 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-black py-[22px] font-mono text-[13px] font-semibold uppercase tracking-[0.25em] text-white transition-colors hover:bg-zinc-900 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading
               ? 'Authorizing...'
@@ -301,7 +301,7 @@ export function LoginPage({
           />
         </div>
 
-        <div className="mt-10 text-center text-xs font-bold uppercase tracking-widest text-green-500">
+        <div className="mt-10 text-center text-xs font-semibold uppercase tracking-widest text-green-500">
           Verification | Moderation | Ops
         </div>
         <p className="mt-6 text-center">
@@ -325,14 +325,14 @@ export function LoginPage({
         </div>
         <div>
           <h1
-            className="m-0 text-[clamp(40px,8vw,100px)] font-black leading-[0.85] tracking-[-4px]"
+            className="m-0 text-[clamp(40px,8vw,100px)] font-semibold leading-[0.85] tracking-[-4px]"
             style={{ letterSpacing: '-4px' }}
           >
             AGENT
             <br />
             SECURE
           </h1>
-          <p className="mt-5 text-sm font-bold uppercase tracking-widest text-green-500">
+          <p className="mt-5 text-sm font-semibold uppercase tracking-widest text-green-500">
             Listings | Leads | Messages
           </p>
         </div>
@@ -348,12 +348,12 @@ export function LoginPage({
             aria-busy={loading}
             aria-describedby={error ? 'login-error' : undefined}
           >
-            <div className="mb-10 flex items-baseline text-[28px] font-black tracking-tight">
+            <div className="mb-10 flex items-baseline text-[28px] font-semibold tracking-tight">
               ZENI<span className="text-[32px] leading-none text-green-500">.</span>
             </div>
 
             <div className="mb-12">
-              <label className="mb-3 block font-mono text-[11px] font-bold uppercase tracking-widest text-black">
+              <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
                 Account Identifier
               </label>
               <input
@@ -367,7 +367,7 @@ export function LoginPage({
             </div>
 
             <div className="mb-12 relative">
-              <label className="mb-3 block font-mono text-[11px] font-bold uppercase tracking-widest text-black">
+              <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
                 Private Key
               </label>
               <input
@@ -390,7 +390,7 @@ export function LoginPage({
 
             {requireOtp && (
               <div className="mb-12 relative animate-in fade-in slide-in-from-top-4 duration-500">
-                <label className="mb-3 block font-mono text-[11px] font-bold uppercase tracking-widest text-black">
+                <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
                   Security Token
                 </label>
                 <input
@@ -407,7 +407,7 @@ export function LoginPage({
             {error && (
               <div
                 id="login-error"
-                className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-bold text-white shadow-md"
+                className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-md"
                 role="alert"
                 aria-live="polite"
               >
@@ -417,7 +417,7 @@ export function LoginPage({
 
             {googleError && (
               <div
-                className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-bold text-white shadow-md"
+                className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-md"
                 role="alert"
               >
                 {googleError}
@@ -427,7 +427,7 @@ export function LoginPage({
             <button
               type="submit"
               disabled={loading || cooldownSec !== null}
-              className="w-full bg-black py-[22px] font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-zinc-800 hover:tracking-[0.25em] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:tracking-[0.2em]"
+              className="w-full bg-black py-[22px] font-mono text-[13px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-zinc-800 hover:tracking-[0.25em] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:tracking-[0.2em]"
             >
               {loading
                 ? 'Authorizing...'

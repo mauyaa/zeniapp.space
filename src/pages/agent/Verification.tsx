@@ -128,9 +128,7 @@ export function AgentVerificationPage() {
   return (
     <div className="space-y-10 max-w-4xl">
       <div>
-        <h1 className="text-3xl font-serif font-semibold text-zinc-900 tracking-tight">
-          Agent verification
-        </h1>
+        <h1 className="text-3xl font-semibold text-zinc-900 tracking-tight">Agent verification</h1>
         <p className="text-base text-zinc-600 mt-2">
           You start as a user. Once your application and documents are accepted by our team, you
           become a verified agent and can list properties.

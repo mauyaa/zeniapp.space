@@ -243,7 +243,7 @@ export function SearchBar({
             <SlidersHorizontal className="w-5 h-5" />
             <span className="text-sm font-semibold hidden sm:inline">Filters</span>
             {activeFiltersCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-xs font-semibold rounded-full flex items-center justify-center">
                 {activeFiltersCount}
               </span>
             )}
@@ -470,7 +470,7 @@ export function SearchBar({
                   onFilter(filters);
                   setShowFilters(false);
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+                className="flex-1 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-ink transition-colors"
               >
                 Apply Filters
               </button>

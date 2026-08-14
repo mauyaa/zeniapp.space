@@ -460,9 +460,51 @@ export function getListing(id: string) {
   return ListingModel.findById(id).populate('agentId', 'name role').lean();
 }
 
-export async function getListingResponse(id: string, userId?: string) {
+/**
+ * Published listings for the XML sitemap.
+ *
+ * The static public/sitemap.xml covers the fixed pages but no listings, so
+ * individual property pages were never submitted for indexing — the pages most
+ * likely to match what someone actually searches for.
+ */
+export function getSitemapListings(limit = 5000) {
+  return ListingModel.find({
+    status: 'live',
+    title: { $not: /^Zeni Support$/i },
+  })
+    .select('_id updatedAt')
+    .sort({ updatedAt: -1 })
+    .limit(limit)
+    .lean();
+}
+
+/** Statuses a listing must be in before anyone outside the owner/admin can read it. */
+const PUBLICLY_VISIBLE_STATUSES = ['live'];
+
+export async function getListingResponse(
+  id: string,
+  userId?: string,
+  viewer?: { role?: string }
+) {
   const listing = await ListingModel.findById(id).populate('agentId', 'name role').lean();
   if (!listing) return null;
+
+  /**
+   * `GET /listings/:id` is an unauthenticated route, and this lookup used to be
+   * a bare findById — so a draft, pending_review, rejected or archived listing
+   * was readable by anyone holding the id. Restrict it to published listings
+   * unless the requester owns the listing or is an admin.
+   */
+  if (!PUBLICLY_VISIBLE_STATUSES.includes(listing.status)) {
+    const agentRef = listing.agentId as unknown as { _id?: unknown } | string | undefined;
+    const ownerId =
+      agentRef && typeof agentRef === 'object' && '_id' in agentRef
+        ? String(agentRef._id)
+        : String(agentRef ?? '');
+    const isOwner = Boolean(userId) && ownerId === String(userId);
+    const isAdmin = viewer?.role === 'admin';
+    if (!isOwner && !isAdmin) return null;
+  }
   let saved = false;
   if (userId) {
     saved = Boolean(await SavedListingModel.exists({ userId, listingId: listing._id }));

@@ -36,7 +36,7 @@ function DecisionRow({ row }: { row: NetworkAccessDecision }) {
     <div className="grid gap-3 border-b border-gray-100 py-3 px-6 text-sm hover:bg-gray-50 transition-colors md:grid-cols-[140px_110px_180px_1fr_130px] min-w-[640px]">
       <div className="flex items-center">
         <span
-          className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border ${allowed ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
+          className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest border ${allowed ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
         >
           {allowed ? 'Allowed' : 'Denied'}
         </span>
@@ -88,7 +88,7 @@ export function NetworkAccessPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-serif text-black mb-2">Network Access</h1>
+          <h1 className="text-3xl text-black mb-2">Network Access</h1>
           <p className="text-sm text-gray-500">
             Read-only visibility into privileged route network controls and access decisions.
           </p>
@@ -106,7 +106,7 @@ export function NetworkAccessPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
-          <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Policy snapshot
           </div>
           <div className="p-6 grid gap-4 sm:grid-cols-2">
@@ -116,7 +116,7 @@ export function NetworkAccessPage() {
               </div>
               <div className="mt-2 flex items-center gap-2">
                 <span
-                  className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${adminEnforced ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
+                  className={`px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${adminEnforced ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
                 >
                   {adminEnforced ? 'ON' : 'OFF'}
                 </span>
@@ -131,7 +131,7 @@ export function NetworkAccessPage() {
               </div>
               <div className="mt-2 flex items-center gap-2">
                 <span
-                  className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${payAdminEnforced ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
+                  className={`px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${payAdminEnforced ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
                 >
                   {payAdminEnforced ? 'ON' : 'OFF'}
                 </span>
@@ -146,7 +146,7 @@ export function NetworkAccessPage() {
               </div>
               <div className="mt-2 flex items-center gap-2">
                 <span
-                  className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${data?.policy.adminIpAllowlist.mode === 'restricted' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
+                  className={`px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${data?.policy.adminIpAllowlist.mode === 'restricted' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
                 >
                   {(data?.policy.adminIpAllowlist.mode || 'open').toUpperCase()}
                 </span>
@@ -167,7 +167,7 @@ export function NetworkAccessPage() {
         </div>
 
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
-          <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Current request
           </div>
           <div className="p-6 space-y-4">
@@ -185,7 +185,7 @@ export function NetworkAccessPage() {
               </div>
               <div className="mt-1">
                 <span
-                  className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${data?.request.tailnetDetected ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
+                  className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${data?.request.tailnetDetected ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
                 >
                   {data?.request.tailnetDetected ? 'YES' : 'NO'}
                 </span>
@@ -197,7 +197,7 @@ export function NetworkAccessPage() {
               </div>
               <div className="mt-1 flex items-center gap-2 flex-wrap">
                 <span
-                  className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${data?.request.admin.allowed ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
+                  className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${data?.request.admin.allowed ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
                 >
                   {data?.request.admin.allowed ? 'ALLOWED' : 'DENIED'}
                 </span>
@@ -212,7 +212,7 @@ export function NetworkAccessPage() {
               </div>
               <div className="mt-1 flex items-center gap-2 flex-wrap">
                 <span
-                  className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${data?.request.payAdmin.allowed ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
+                  className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${data?.request.payAdmin.allowed ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
                 >
                   {data?.request.payAdmin.allowed ? 'ALLOWED' : 'DENIED'}
                 </span>
@@ -226,7 +226,7 @@ export function NetworkAccessPage() {
       </div>
 
       <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden overflow-x-auto">
-        <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-gray-500 min-w-[640px]">
+        <div className="border-b border-gray-200 bg-gray-50 px-6 py-3 text-[10px] font-semibold uppercase tracking-widest text-gray-500 min-w-[640px]">
           Recent network access decisions
         </div>
         {decisions.length === 0 ? (

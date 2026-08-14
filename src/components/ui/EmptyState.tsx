@@ -209,7 +209,7 @@ export function EmptyState({
                   ? isDark
                     ? 'border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 focus-visible:ring-slate-500'
                     : 'border border-[#E9E2D8] bg-[#FFFBF7] text-slate-700 hover:bg-amber-50 focus-visible:ring-amber-300'
-                  : 'bg-emerald-700 text-white hover:bg-emerald-600 focus-visible:ring-emerald-500'
+                  : 'bg-ink text-white hover:bg-ink focus-visible:ring-emerald-500'
               }`}
             >
               {action.label}

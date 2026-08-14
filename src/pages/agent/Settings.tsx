@@ -116,7 +116,7 @@ export function AgentSettingsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Agent preferences</h1>
+        <h1 className="text-3xl text-black mb-2">Agent preferences</h1>
         <p className="text-sm text-gray-500">
           Configure availability, notifications, and payout readiness from one control panel.
         </p>
@@ -124,7 +124,7 @@ export function AgentSettingsPage() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Availability
           </div>
           <div className="text-2xl font-semibold text-black mt-1">
@@ -132,13 +132,13 @@ export function AgentSettingsPage() {
           </div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Notification channels
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{channelsOn}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Payout checklist
           </div>
           <div className="text-2xl font-semibold text-black mt-1">
@@ -151,7 +151,7 @@ export function AgentSettingsPage() {
         <div className="flex items-center gap-4">
           <label
             className={cn(
-              'relative flex h-16 w-16 items-center justify-center rounded-xl text-white text-2xl font-serif shrink-0 overflow-hidden group cursor-pointer',
+              'relative flex h-16 w-16 items-center justify-center rounded-xl text-white text-2xl shrink-0 overflow-hidden group cursor-pointer',
               !user?.avatarUrl && 'bg-green-500',
               uploadingAvatar && 'opacity-50 pointer-events-none'
             )}
@@ -176,7 +176,7 @@ export function AgentSettingsPage() {
             />
           </label>
           <div>
-            <h2 className="text-xl font-serif font-semibold text-black">{user?.name || 'Agent'}</h2>
+            <h2 className="text-xl font-semibold text-black">{user?.name || 'Agent'}</h2>
             <p className="text-sm text-gray-500">Update your profile picture visible to clients</p>
           </div>
         </div>
@@ -256,7 +256,7 @@ export function AgentSettingsPage() {
                       : 'border-gray-200 bg-gray-50 text-gray-600'
                   }`}
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                  <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                     {channel}
                   </div>
                   <div className="mt-1 text-xs font-semibold">
@@ -268,7 +268,7 @@ export function AgentSettingsPage() {
           </div>
 
           <div className="rounded-sm border border-gray-200 bg-gray-50 p-3">
-            <div className="mb-2 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+            <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
               Quiet hours
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">

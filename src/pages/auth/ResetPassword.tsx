@@ -153,7 +153,7 @@ export function ResetPasswordPage() {
           <button
             type="submit"
             disabled={!canSubmit || status === 'loading'}
-            className="w-full rounded-2xl bg-black text-white py-3 text-xs font-bold uppercase tracking-widest hover:bg-slate-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full rounded-2xl bg-black text-white py-3 text-xs font-semibold uppercase tracking-widest hover:bg-slate-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {status === 'loading' ? 'Resetting...' : 'Reset password'}
           </button>

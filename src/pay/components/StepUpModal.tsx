@@ -77,7 +77,7 @@ export function StepUpModal({
           </button>
           <button
             onClick={handleSubmit}
-            className="flex-1 rounded-xl bg-emerald-600 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="flex-1 rounded-xl bg-ink py-2 text-sm font-semibold text-white hover:bg-ink disabled:opacity-60"
             disabled={loading}
           >
             {loading ? 'Verifying...' : 'Verify'}

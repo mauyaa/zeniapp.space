@@ -5,12 +5,14 @@
  * Guards against missing/invalid values to avoid "KES NaN".
  */
 export function formatKesPrice(price: number | undefined | null, isRental = false): string {
+  // Number(null) is 0, so a missing price would otherwise render as "KES 0".
+  if (price === null || price === undefined) return 'KES —';
   const numeric = Number(price);
   if (!Number.isFinite(numeric) || numeric < 0) return 'KES —';
-  if (isRental) return `KES ${(numeric / 1000).toFixed(0)}K/mo`;
-  if (numeric >= 1_000_000) return `KES ${(numeric / 1_000_000).toFixed(1)}M`;
-  if (numeric >= 1_000) return `KES ${(numeric / 1_000).toFixed(0)}K`;
-  return `KES ${numeric.toLocaleString()}`;
+  const suffix = isRental ? '/mo' : '';
+  if (numeric >= 1_000_000) return `KES ${(numeric / 1_000_000).toFixed(1)}M${suffix}`;
+  if (numeric >= 1_000) return `KES ${(numeric / 1_000).toFixed(0)}K${suffix}`;
+  return `KES ${numeric.toLocaleString()}${suffix}`;
 }
 
 /**
@@ -20,8 +22,8 @@ export function formatDisplayPrice(amount: number, currency: string, isRent: boo
   const numeric = Number(amount);
   const sym = currency?.startsWith('KES') || currency === 'KES' ? 'KES' : currency || 'KES';
   if (!Number.isFinite(numeric) || numeric < 0) return `${sym} —`;
-  if (isRent) return `${sym} ${(numeric / 1000).toFixed(0)}K/mo`;
-  if (numeric >= 1_000_000) return `${sym} ${(numeric / 1_000_000).toFixed(1)}M`;
-  if (numeric >= 1_000) return `${sym} ${(numeric / 1_000).toFixed(0)}K`;
-  return `${sym} ${numeric.toLocaleString()}`;
+  const suffix = isRent ? '/mo' : '';
+  if (numeric >= 1_000_000) return `${sym} ${(numeric / 1_000_000).toFixed(1)}M${suffix}`;
+  if (numeric >= 1_000) return `${sym} ${(numeric / 1_000).toFixed(0)}K${suffix}`;
+  return `${sym} ${numeric.toLocaleString()}${suffix}`;
 }

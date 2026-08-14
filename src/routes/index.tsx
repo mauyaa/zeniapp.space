@@ -18,10 +18,8 @@ import { HomePage } from '../pages/user/Home';
 import { LoginPage } from '../pages/auth/Login';
 
 // ---------- Lazy imports for everything else ----------
-// Code-split the landing page — GSAP, Lenis, and ScrollTrigger are heavy
-const ZeniLanding = lazy(() =>
-  import('../pages/ZeniLanding').then((m) => ({ default: m.ZeniLanding }))
-);
+// Code-split the public home page so the app shell stays small.
+const ZeniHome = lazy(() => import('../pages/ZeniHome').then((m) => ({ default: m.ZeniHome })));
 const PublicMapPage = lazy(() =>
   import('../pages/PublicMap').then((m) => ({ default: m.PublicMapPage }))
 );
@@ -148,7 +146,7 @@ export function RoutesIndex() {
   return (
     <Suspense fallback={<ZeniLoading />}>
       <Routes>
-        <Route path="/" element={<ZeniLanding />} />
+        <Route path="/" element={<ZeniHome />} />
         <Route path="/map" element={<PublicMapPage />} />
         <Route path="/explore" element={<PublicExplorePage />} />
         <Route path="/login" element={<LoginPage />} />

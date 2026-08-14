@@ -26,11 +26,11 @@ export const HeroSection = React.memo(function HeroSection({
       {/* Greeting row */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 py-1 px-3 mb-4 border border-zinc-200 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 bg-white rounded-sm">
+          <span className="inline-flex items-center gap-1.5 py-1 px-3 mb-4 border border-zinc-200 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 bg-white rounded-sm">
             <Sparkles className="w-3 h-3" aria-hidden="true" />
             Dashboard
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-zinc-900 leading-tight font-serif">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-zinc-900 leading-tight">
             Good {timeGreeting}, <span className="italic text-zinc-400">{displayName}.</span>
           </h1>
           <p className="mt-2 text-sm text-zinc-500 flex items-center gap-2">

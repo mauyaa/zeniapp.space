@@ -1,4 +1,5 @@
 import React from 'react';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 import { NavLink, Link } from 'react-router-dom';
 import { LayoutDashboard, CreditCard, List, User, LogOut, ShieldCheck } from 'lucide-react';
 
@@ -55,10 +56,8 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
         >
           <ZeniLogo className="w-10 h-10 shrink-0" />
           <div>
-            <span className="text-2xl font-serif font-bold tracking-tight text-white">
-              ZENI<span className="text-green-500">.</span>
-            </span>
-            <span className="text-[9px] font-bold uppercase tracking-[0.2em] block mt-1 text-zinc-500">
+            <ZeniMark size={32} title="Zeni" className="text-white" />
+            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] block mt-1 text-zinc-500">
               SECURE GATEWAY
             </span>
           </div>
@@ -81,14 +80,14 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
                 }
               >
                 <item.icon className="w-4 h-4 shrink-0" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.15em]">
                   {item.label}
                 </span>
               </NavLink>
             ))}
           {user && ['admin', 'finance'].includes(user.role) && (
             <>
-              <div className="mt-4 px-4 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <div className="mt-4 px-4 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                 Admin
               </div>
               {adminItems.map((item) => (
@@ -105,7 +104,7 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
                   }
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.15em]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.15em]">
                     {item.label}
                   </span>
                 </NavLink>
@@ -131,7 +130,7 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
             await logout();
             onClose();
           }}
-          className="mt-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
+          className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
         >
           <LogOut className="w-3 h-3" />
           Terminate Session

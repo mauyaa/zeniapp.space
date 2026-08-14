@@ -193,7 +193,7 @@ function Section({
   onRefund: (tx: PayTransaction) => void;
 }) {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</div>
@@ -222,7 +222,7 @@ function Section({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onResolve(tx)}
-                className="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                className="rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white hover:bg-ink"
               >
                 Resolve
               </button>

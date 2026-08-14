@@ -31,13 +31,37 @@ export function useListingSEO(listing: ListingSEO | null) {
     const locationLabel =
       [listing.location?.neighborhood, listing.location?.city].filter(Boolean).join(', ') ||
       'Kenya';
-    const priceLabel = listing.purpose === 'buy' ? 'For sale' : 'For rent';
-    const title = `${listing.title} — Zeni`;
-    const description = `${priceLabel} · ${listing.currency} ${listing.price.toLocaleString()} · ${locationLabel}`;
+    const isRental = listing.purpose !== 'buy';
+    const priceLabel = isRental ? 'For rent' : 'For sale';
+    const money = `${listing.currency || 'KES'} ${listing.price.toLocaleString()}${
+      isRental ? '/mo' : ''
+    }`;
+    /**
+     * A distinct, search-legible title per listing. This used to be computed
+     * and then immediately overwritten on the next line with the generic site
+     * title, so every listing page shared one <title> — the worst possible
+     * outcome for search results and for browser tabs.
+     */
+    const title = `${listing.title} — ${locationLabel} — ${money} | Zeni`;
+    const description = `${priceLabel} · ${money} · ${locationLabel}. Reviewed by Zeni before going live. Book a viewing in the app.`;
     const imageUrl = listing.imageUrl?.trim() || undefined;
     const url = typeof window !== 'undefined' ? window.location.href : '';
 
-    document.title = 'Zeni — Where Kenya Lives';
+    document.title = title;
+
+    // Canonical so query strings (?ref=…) don't fragment the page in search.
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute(
+      'href',
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/listing/${listing.id}`
+        : `/listing/${listing.id}`
+    );
 
     // Open Graph
     setOrCreate('meta[property="og:title"]', 'property=og:title', title);
@@ -86,7 +110,7 @@ export function useListingSEO(listing: ListingSEO | null) {
     scriptEl.textContent = JSON.stringify(jsonLd);
 
     return () => {
-      document.title = 'Zeni — Where Kenya Lives';
+      document.title = 'Zeni — Verified homes for rent and sale in Nairobi';
       document.getElementById('listing-jsonld')?.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

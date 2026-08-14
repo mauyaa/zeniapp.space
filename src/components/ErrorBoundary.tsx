@@ -137,7 +137,7 @@ function ErrorDisplay({
         return (
           <button
             onClick={onRefresh}
-            className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-ink text-white font-semibold hover:bg-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
             aria-label="Refresh the page"
           >
             <RefreshCw className="w-4 h-4" aria-hidden />
@@ -148,7 +148,7 @@ function ErrorDisplay({
         return (
           <button
             onClick={onGoHome}
-            className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-ink text-white font-semibold hover:bg-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
             aria-label="Go to homepage"
           >
             <Home className="w-4 h-4" aria-hidden />
@@ -160,7 +160,7 @@ function ErrorDisplay({
           <button
             onClick={onRetry}
             disabled={isRetrying}
-            className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-ink text-white font-semibold hover:bg-ink disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
             aria-label={isRetrying ? 'Retrying' : 'Try again'}
           >
             <RefreshCw className={`w-4 h-4 ${isRetrying ? 'animate-spin' : ''}`} aria-hidden />
@@ -188,7 +188,7 @@ function ErrorDisplay({
           </div>
 
           {/* Title */}
-          <h2 className="text-xl font-bold text-center text-slate-900 dark:text-slate-100 mb-2">
+          <h2 className="text-xl font-semibold text-center text-slate-900 dark:text-slate-100 mb-2">
             Something went wrong
           </h2>
 
@@ -318,7 +318,7 @@ const PageErrorFallback = ({
       <p className="mt-2 text-sm text-slate-600">{message}</p>
       <button
         onClick={onRefresh}
-        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         aria-label="Refresh page"
       >
         <RefreshCw className="h-4 w-4" />

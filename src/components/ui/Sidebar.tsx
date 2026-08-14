@@ -101,7 +101,7 @@ export function Sidebar({
 
                 {/* Badge */}
                 {link.badge !== undefined && link.badge > 0 && (
-                  <span className="relative z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-white">
+                  <span className="relative z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1.5 text-[10px] font-semibold text-white">
                     {link.badge > 99 ? '99+' : link.badge}
                   </span>
                 )}

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Eye } from 'lucide-react';
 import { useAuth, type AuthUser } from '../../context/AuthProvider';
@@ -34,7 +35,12 @@ type RegisterFormState = {
   agree: boolean;
 };
 type RegisterTouchedState = Partial<Record<keyof RegisterFormState, boolean>>;
-const TAGS = ['Certified', 'Private', 'Verified'];
+/** What an account actually gets you — the reason to finish this form. */
+const ACCOUNT_BENEFITS = [
+  'Save listings and get alerts when prices change',
+  'Message agents without sharing your phone number',
+  'Book viewings and keep a record of every visit',
+];
 type RedirectState = {
   from?: {
     pathname?: string;
@@ -108,9 +114,9 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
 
   const strength = passwordScore(registerForm.password);
   const strengthBars = [
-    strength >= 2 ? 'bg-green-500' : 'bg-zinc-100',
-    strength >= 4 ? 'bg-green-500' : 'bg-zinc-100',
-    strength >= 5 ? 'bg-green-500' : 'bg-zinc-100',
+    strength >= 2 ? 'bg-[var(--color-accent)]' : 'bg-line',
+    strength >= 4 ? 'bg-[var(--color-accent)]' : 'bg-line',
+    strength >= 5 ? 'bg-[var(--color-accent)]' : 'bg-line',
   ];
 
   const markLoginTouched = useCallback((field: keyof LoginTouched) => {
@@ -235,58 +241,61 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
   }, [loginCooldownSec]);
 
   return (
-    <div className="flex min-h-svh bg-white font-body text-zinc-900 selection:bg-green-500 selection:text-white">
+    <div className="flex min-h-svh bg-white text-ink selection:bg-accent-wash">
       {/* LEFT PANEL: Branding & Visuals */}
-      <div className="hidden md:flex md:w-[45%] bg-zinc-950 relative flex-col justify-between p-16 text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop"
-            alt="Modern Interior"
-            className="w-full h-full object-cover opacity-70"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-        </div>
+      {/* Brand panel: the animated mark rather than a stock interior — the same
+          artwork the home page uses, so signing up looks like the same product. */}
+      <div className="hidden md:flex md:w-[45%] bg-ink relative flex-col justify-between p-16 text-white overflow-hidden">
+        <div aria-hidden="true" className="zeni-diagonals-on-dark absolute inset-0 z-0" />
 
         <div className="relative z-10">
-          <Link
-            to="/"
-            className="text-2xl font-bold tracking-tighter hover:opacity-80 transition-opacity"
-          >
-            ZENI<span className="text-green-500">.</span>
+          <Link to="/" className="inline-flex hover:opacity-80 transition-opacity">
+            <ZeniMark size={44} title="Zeni" className="text-white" />
           </Link>
         </div>
 
+        <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+          <ZeniMark size={280} className="zeni-float text-white/[0.10]" />
+        </div>
+
         <div className="relative z-10">
-          <div className="mb-8 w-16 h-px bg-green-500/60" />
-          <h2 className="text-7xl font-extralight tracking-[0.15em] uppercase mb-4 drop-shadow-2xl">
-            EXQUISITE
+          <h2 className="text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-white">
+            Search verified homes in Nairobi
           </h2>
-          <p className="text-[10px] font-medium uppercase tracking-[0.5em] text-white/60 ml-1">
-            The New Standard of Living
-          </p>
-          <div className="mt-16 flex flex-wrap gap-4">
-            {TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="bg-white/5 backdrop-blur-lg border border-white/20 px-6 py-2 text-[9px] uppercase tracking-[0.2em] rounded-full shadow-xl"
-              >
-                {tag}
-              </span>
+          <ul className="mt-8 space-y-4">
+            {ACCOUNT_BENEFITS.map((benefit) => (
+              <li key={benefit} className="flex items-start gap-3 text-sm text-white/75">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="mt-0.5 h-4 w-4 flex-shrink-0 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12l4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {benefit}
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-8 text-sm text-white/50">Free — no card required.</p>
         </div>
       </div>
 
       {/* RIGHT PANEL: Auth Forms */}
       <div className="w-full md:w-[55%] flex flex-col justify-center items-center relative bg-white border-l border-zinc-100 overflow-y-auto min-h-svh">
         <div className="w-full max-w-md px-10 py-12">
-          <div className="mb-14 text-center md:text-left">
-            <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-green-600 mb-3 block">
-              {isLogin ? 'Authentication' : 'Registration'}
-            </span>
-            <h1 className="text-4xl font-serif italic tracking-tight text-zinc-900">
-              {isLogin ? 'Welcome Back' : 'Create Account'}
+          <div className="mb-12 text-center md:text-left">
+            <span className="eyebrow mb-3 block">{isLogin ? 'Log in' : 'Sign up'}</span>
+            <h1 className="text-[2rem] font-semibold tracking-[-0.02em] text-ink">
+              {isLogin ? 'Welcome back' : 'Create a free account'}
             </h1>
+            <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
+              {isLogin
+                ? 'Pick up where you left off.'
+                : 'Takes a minute. Free for buyers and renters.'}
+            </p>
           </div>
 
           <div className="relative">
@@ -318,34 +327,34 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
                   <button
                     type="button"
                     onClick={() => setShowLoginPassword(!showLoginPassword)}
-                    className="absolute right-0 bottom-3 text-zinc-400 hover:text-green-600 transition-colors"
+                    className="absolute right-0 bottom-3 text-[var(--color-text-muted)] hover:text-ink transition-colors"
                     aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                   >
                     <Eye size={16} strokeWidth={1.5} />
                   </button>
                 </div>
 
-                <div className="flex justify-between items-center text-[10px] uppercase tracking-widest font-bold">
-                  <label className="flex items-center gap-3 cursor-pointer text-zinc-500 hover:text-green-600 transition-colors">
+                <div className="flex justify-between items-center text-sm">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-text-secondary)] hover:text-ink transition-colors">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-3.5 h-3.5 border-zinc-300 accent-green-600 rounded-none"
+                      className="w-4 h-4 border-zinc-300 accent-[var(--color-accent)] rounded-sm"
                     />
                     Keep me logged in
                   </label>
                   <button
                     type="button"
                     onClick={() => navigate('/forgot')}
-                    className="text-zinc-400 hover:text-green-600 border-b border-transparent hover:border-green-600 transition-all pb-0.5"
+                    className="text-[var(--color-text-secondary)] hover:text-ink transition-colors"
                   >
                     Forgot Password?
                   </button>
                 </div>
 
                 {loginError && (
-                  <div className="text-[10px] uppercase tracking-widest font-bold text-red-500 text-center">
+                  <div className="text-sm text-[var(--color-destructive)] text-center">
                     {loginError}
                   </div>
                 )}
@@ -353,25 +362,25 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
                 <button
                   type="submit"
                   disabled={loginLoading || loginCooldownSec !== null}
-                  className="w-full bg-green-500 text-white py-5 text-[11px] uppercase tracking-[0.3em] font-bold hover:bg-green-600 transition-all flex justify-center items-center group active:scale-[0.98] shadow-lg shadow-green-100 disabled:opacity-50"
+                  className="w-full rounded-md bg-ink text-white py-4 text-sm font-medium hover:bg-ink-hover transition-all flex justify-center items-center group active:scale-[0.99] disabled:opacity-50"
                 >
                   {loginLoading
                     ? 'Processing...'
                     : loginCooldownSec
                       ? `Retry in ${loginCooldownSec}s`
-                      : 'Secure Sign In'}
+                      : 'Log in'}
                   <ArrowRight className="ml-3 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>
 
               <div className="text-center mt-12">
-                <p className="text-zinc-400 text-[11px] uppercase tracking-widest font-medium">
+                <p className="text-sm text-[var(--color-text-secondary)]">
                   New to Zeni?
                   <button
                     onClick={() => handleModeChange('register')}
-                    className="text-green-600 font-bold ml-2 hover:underline underline-offset-4 decoration-2"
+                    className="ml-2 font-medium text-[var(--color-accent)] hover:underline underline-offset-4"
                   >
-                    Request Membership
+                    Create one
                   </button>
                 </p>
               </div>
@@ -419,7 +428,7 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
                   <button
                     type="button"
                     onClick={() => setShowRegisterPassword(!showRegisterPassword)}
-                    className="absolute right-0 bottom-3 text-zinc-400 hover:text-green-600 transition-colors"
+                    className="absolute right-0 bottom-3 text-[var(--color-text-muted)] hover:text-ink transition-colors"
                     aria-label={showRegisterPassword ? 'Hide password' : 'Show password'}
                   >
                     <Eye size={16} strokeWidth={1.5} />
@@ -442,21 +451,21 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
                     checked={registerForm.agree}
                     onChange={(e) => updateRegisterField('agree', e.target.checked)}
                     onBlur={() => markRegisterTouched('agree')}
-                    className="mt-1 mr-3 accent-green-600 w-4 h-4 rounded-none"
+                    className="mt-0.5 mr-3 accent-[var(--color-accent)] w-4 h-4 rounded-sm"
                   />
-                  <span className="text-[10px] uppercase tracking-widest text-zinc-400 leading-relaxed font-bold">
+                  <span className="text-sm text-[var(--color-text-secondary)] leading-normal">
                     Accept{' '}
-                    <span className="text-green-600 underline cursor-pointer">Terms & Privacy</span>
+                    <span className="text-[var(--color-accent)] underline cursor-pointer">
+                      Terms & Privacy
+                    </span>
                   </span>
                 </div>
                 {registerTouched.agree && registerErrors.agree && (
-                  <p className="text-[9px] text-red-500 uppercase tracking-tighter">
-                    {registerErrors.agree}
-                  </p>
+                  <p className="text-xs text-[var(--color-destructive)]">{registerErrors.agree}</p>
                 )}
 
                 {registerError && (
-                  <div className="text-[10px] uppercase tracking-widest font-bold text-red-500 text-center">
+                  <div className="text-sm text-[var(--color-destructive)] text-center">
                     {registerError}
                   </div>
                 )}
@@ -464,20 +473,20 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
                 <button
                   type="submit"
                   disabled={registerLoading}
-                  className="w-full bg-green-500 text-white py-5 text-[11px] uppercase tracking-[0.3em] font-bold hover:bg-green-600 transition-all shadow-lg shadow-green-100 disabled:opacity-50"
+                  className="w-full rounded-md bg-ink text-white py-4 text-sm font-medium hover:bg-ink-hover transition-all disabled:opacity-50"
                 >
-                  {registerLoading ? 'Processing...' : 'Register Membership'}
+                  {registerLoading ? 'Processing...' : 'Create account'}
                 </button>
               </form>
 
               <div className="text-center mt-12">
-                <p className="text-zinc-400 text-[11px] uppercase tracking-widest font-medium">
-                  Already a member?
+                <p className="text-sm text-[var(--color-text-secondary)]">
+                  Already have an account?
                   <button
                     onClick={() => handleModeChange('login')}
-                    className="text-green-600 font-bold ml-2 hover:underline underline-offset-4 decoration-2"
+                    className="ml-2 font-medium text-[var(--color-accent)] hover:underline underline-offset-4"
                   >
-                    Return to Login
+                    Log in
                   </button>
                 </p>
               </div>
@@ -489,8 +498,8 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-zinc-100" />
             </div>
-            <div className="relative flex justify-center text-[9px] uppercase tracking-[0.4em] bg-white px-6 text-zinc-400 font-bold">
-              Or authenticate with
+            <div className="relative flex justify-center text-xs bg-white px-4 text-[var(--color-text-muted)]">
+              Or continue with
             </div>
           </div>
 
@@ -503,13 +512,13 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
             />
           </div>
           {googleError && (
-            <p className="text-[10px] text-red-500 text-center uppercase tracking-widest mb-4 font-bold">
+            <p className="text-sm text-[var(--color-destructive)] text-center mb-4">
               {googleError}
             </p>
           )}
 
-          <div className="text-center text-[9px] uppercase tracking-[0.3em] text-zinc-400 font-bold">
-            Concierge <span className="text-green-600 ml-1">zeniapp.ke@gmail.com</span>
+          <div className="text-center text-sm text-[var(--color-text-muted)]">
+            Need help? <span className="ml-1 text-[var(--color-accent)]">zeniapp.ke@gmail.com</span>
           </div>
         </div>
       </div>
@@ -526,11 +535,12 @@ const FloatingInput = ({
   onBlur,
   error,
 }: FloatingInputProps) => (
-  <div className="relative border-b border-zinc-200 focus-within:border-green-500 transition-all duration-500">
+  <div className="relative border-b border-line transition-colors duration-200 focus-within:border-[var(--color-accent)]">
     <input
       type={type}
       id={id}
-      className="peer w-full py-3 bg-transparent outline-none text-sm text-zinc-900 placeholder-transparent"
+      /* 16px prevents iOS from zooming the viewport on focus. */
+      className="peer w-full bg-transparent py-3 text-base text-ink outline-none placeholder-transparent"
       placeholder={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -540,14 +550,14 @@ const FloatingInput = ({
     />
     <label
       htmlFor={id}
-      className="absolute left-0 -top-4 text-[9px] uppercase tracking-[0.2em] font-bold text-green-600 transition-all peer-placeholder-shown:text-xs peer-placeholder-shown:top-3 peer-placeholder-shown:font-medium peer-placeholder-shown:tracking-normal peer-placeholder-shown:text-zinc-400 peer-focus:-top-4 peer-focus:text-[9px] peer-focus:font-bold peer-focus:tracking-[0.2em] peer-focus:text-green-600"
+      className="absolute left-0 -top-2.5 text-xs font-medium text-[var(--color-accent)] transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-[var(--color-text-muted)] peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-[var(--color-accent)]"
     >
       {label}
     </label>
     {error && (
       <p
         id={`${id}-error`}
-        className="absolute left-0 -bottom-5 text-[9px] text-red-500 uppercase tracking-tighter font-bold"
+        className="absolute left-0 -bottom-6 text-xs text-[var(--color-destructive)]"
       >
         {error}
       </p>

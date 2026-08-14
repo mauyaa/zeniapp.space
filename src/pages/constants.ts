@@ -2,11 +2,14 @@
  * Shared constants for Zeni landing page (menu, services, FAQ, etc.)
  */
 
+import { NEIGHBORHOOD_NAMES } from '../constants/neighborhoods';
+
 export const MENU_ITEMS = [
   { label: 'Home', href: '#hero', type: 'anchor' as const },
   { label: 'Listings', href: '#projects', type: 'anchor' as const },
-  { label: 'Neighborhoods', href: '#neighborhoods', type: 'anchor' as const },
-  { label: 'Philosophy', href: '#about', type: 'anchor' as const },
+  { label: 'Map', href: '#neighborhoods', type: 'anchor' as const },
+  { label: 'Areas', href: '#areas', type: 'anchor' as const },
+  { label: 'Why Zeni', href: '#about', type: 'anchor' as const },
   { label: 'Services', href: '#services', type: 'anchor' as const },
   { label: 'Insights', href: '#insights', type: 'anchor' as const },
   { label: 'FAQ', href: '#faq', type: 'anchor' as const },
@@ -18,32 +21,23 @@ export const SERVICES = [
   {
     id: '01',
     title: 'Map-First Search',
-    desc: "Search across Kenya on the map. Filter by KES price, beds, and amenities—see what's really available.",
+    desc: 'Search on the map. Filter by KES price, beds, and amenities.',
   },
   {
     id: '02',
     title: 'Verified Agents',
-    desc: 'Every agent is identity-checked and vetted. No fake listings or imposters on Zeni.',
+    desc: 'Every agent is ID-checked before they can post. No imposters.',
   },
   {
     id: '03',
     title: 'Kenya Market Data',
-    desc: 'Real-time KES price trends and demand by neighborhood so you invest with clarity.',
+    desc: 'See price trends and demand by neighbourhood before you commit.',
   },
   {
     id: '04',
     title: 'Secure Viewings',
-    desc: 'Book and track viewings in-app. Confirmations and reminders so every visit is accountable.',
+    desc: 'Book viewings in-app. Confirmations, reminders, and a record of every visit.',
   },
-];
-
-export const AREAS_WE_COVER = [
-  'Westlands',
-  'Kilimani',
-  'Karen',
-  'Lavington',
-  'Riverside',
-  'Ngong Road',
 ];
 
 export const TOOLBOX = [
@@ -116,27 +110,39 @@ export const CTA_LINK_CLASSES = {
 
 export const FAQS = [
   {
-    q: 'How do you verify listings in Kenya?',
-    a: 'We verify agent identity, property documents, and title deeds, and match listings to on-site details before they go live.',
+    q: 'Is Zeni free?',
+    a: 'Yes. Browsing, saving, messaging agents, and booking viewings cost you nothing.',
   },
   {
-    q: 'Do I need to pay to use ZENI?',
-    a: 'No. ZENI is completely free to use — browsing, saving, scheduling viewings, and messaging agents are all at no cost.',
-  },
-  {
-    q: 'How are viewings scheduled?',
-    a: 'Schedule in-app and receive confirmations, reminders, and location details for safe, tracked viewings.',
-  },
-  {
-    q: 'Can I save listings and get alerts?',
-    a: 'Yes. Save listings and get alerts when prices change or similar homes in your chosen areas appear.',
+    q: 'How do you verify listings?',
+    a: 'We check the agent’s identity before they can post, and our team reviews each listing before it goes live. We do not yet run an independent land-registry search on every property, so always view the home and see the original documents before paying anything.',
   },
   {
     q: 'What areas do you cover?',
-    a: 'We focus on Kenya—starting with Kenya (Westlands, Kilimani, Karen, Lavington, Riverside, Ngong Road) and expanding across the country as we verify more supply.',
+    a: `Nairobi first — ${NEIGHBORHOOD_NAMES.join(', ')} — expanding as we verify more supply.`,
+  },
+  {
+    q: 'How do viewings work?',
+    a: 'Book in the app. You get a confirmation, a reminder, and the exact location, and the visit is tracked.',
+  },
+  {
+    q: 'Can I get alerts for new homes?',
+    a: 'Yes. Save a listing or a search and we’ll email you when prices change or matching homes appear.',
   },
   {
     q: 'How do I list my property?',
-    a: 'Create an account, upload your documents and photos, and our team will guide you on KES pricing and listing prep.',
+    a: 'Create an account, upload your documents and photos, and we’ll review it and help you price it.',
+  },
+  {
+    q: 'If it’s free for me, how does Zeni make money?',
+    a: 'Agents and landlords pay to promote listings. Buyers and renters are never charged, and we don’t sell your contact details.',
+  },
+  {
+    q: 'What if a listing turns out to be fake anyway?',
+    a: 'Report it from the listing page. We suspend it while we re-check the documents, and we remove the agent if the listing was misrepresented. Verification lowers the risk — it doesn’t make us infallible, so still never send money before you have viewed a property and seen the papers.',
+  },
+  {
+    q: 'Should I pay a viewing fee?',
+    a: 'No. Agents on Zeni book viewings through the app at no cost to you. Anyone asking you to send money before a viewing should be reported.',
   },
 ];

@@ -78,9 +78,7 @@ export function OnboardingBanner() {
       >
         <div className="flex items-start justify-between mb-5">
           <div>
-            <h2 className="text-lg font-serif font-semibold text-zeni-foreground">
-              Welcome to Zeni
-            </h2>
+            <h2 className="text-lg font-semibold text-zeni-foreground">Welcome to Zeni</h2>
             <p className="text-sm text-zinc-600 mt-0.5">
               Here's how to get started with your property search.
             </p>

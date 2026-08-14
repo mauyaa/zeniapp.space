@@ -29,34 +29,36 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   children: React.ReactNode;
 }
 
+/**
+ * Buttons are slate ink, never the accent — the accent is reserved for
+ * eyebrows, links, pills and focus rings. That restraint is what keeps a page
+ * calm, so `primary` here is deliberately not green.
+ */
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-green-600 text-white hover:bg-green-700 active:bg-green-800 focus-visible:ring-green-500 shadow-sm border border-green-600',
+    'bg-ink text-white border border-ink hover:bg-ink-hover hover:border-ink-hover hover:-translate-y-px hover:shadow-sm focus-visible:ring-ink',
   secondary:
-    'bg-white text-black hover:bg-black/5 active:bg-black/10 focus-visible:ring-black/20 border border-black/10',
-  outline:
-    'border border-black/20 text-black hover:bg-black/5 active:bg-black/10 focus-visible:ring-black/20 bg-transparent',
-  ghost:
-    'text-black/70 hover:bg-black/5 hover:text-black focus-visible:ring-black/20 bg-transparent',
+    'bg-white text-ink border border-line hover:bg-subtle active:bg-line focus-visible:ring-ink/30',
+  outline: 'bg-transparent text-ink border border-line hover:bg-subtle focus-visible:ring-ink/30',
+  ghost: 'bg-transparent text-ink/70 hover:bg-subtle hover:text-ink focus-visible:ring-ink/30',
   danger:
-    'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus-visible:ring-rose-500 shadow-sm shadow-rose-900/10',
+    'bg-[var(--color-destructive)] text-white border border-[var(--color-destructive)] hover:opacity-90 focus-visible:ring-[var(--color-destructive)]',
   'zeni-primary':
-    'bg-zeni-foreground text-white border border-zeni-foreground rounded transition-colors duration-200 hover:bg-white hover:text-zeni-foreground hover:border-zinc-200 focus-visible:ring-zinc-400',
+    'bg-ink text-white border border-ink hover:bg-ink-hover hover:border-ink-hover focus-visible:ring-ink',
   'zeni-secondary':
-    'bg-white text-zeni-foreground border border-zinc-200 rounded transition-colors duration-200 hover:bg-zeni-foreground hover:text-white hover:border-zeni-foreground focus-visible:ring-zinc-400',
+    'bg-white text-ink border border-line hover:bg-subtle focus-visible:ring-ink/30',
   'admin-primary':
-    'bg-black text-white border border-black hover:bg-black/90 hover:border-black/90 focus-visible:ring-black',
+    'bg-ink text-white border border-ink hover:bg-ink-hover hover:border-ink-hover focus-visible:ring-ink',
 };
 
-/* Primary buttons: same height (h-11) and weight (font-semibold) across portals */
+/* 8px radius on buttons per the design system; cards and panels get 12px. */
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3 text-xs gap-1.5 rounded-xl',
-  md: 'h-11 px-4 text-sm gap-2 rounded-xl',
-  lg: 'h-11 px-5 text-base gap-2.5 rounded-xl',
-  xl: 'h-11 px-6 text-lg gap-3 rounded-xl',
-  'zeni-sm':
-    'h-9 px-3 text-[10px] font-mono font-semibold uppercase tracking-widest gap-1.5 rounded-xl',
-  'zeni-md': 'h-11 px-5 text-xs font-mono font-semibold uppercase tracking-widest gap-2 rounded-xl',
+  sm: 'h-9 px-3.5 text-sm gap-1.5 rounded-md',
+  md: 'h-11 px-[18px] text-sm gap-2 rounded-md',
+  lg: 'h-12 px-6 text-sm gap-2.5 rounded-md',
+  xl: 'h-[52px] px-7 text-base gap-3 rounded-md',
+  'zeni-sm': 'h-9 px-3.5 text-sm gap-1.5 rounded-md',
+  'zeni-md': 'h-11 px-[18px] text-sm gap-2 rounded-md',
 };
 
 const iconSizes: Record<ButtonSize, string> = {
@@ -97,8 +99,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         aria-live={loading ? 'polite' : undefined}
         className={clsx(
-          // Base: same height/weight, single radius (rounded-xl)
-          'inline-flex items-center justify-center font-semibold',
+          // Base: weight stops at 500 for UI labels — the system never goes above 600.
+          'inline-flex items-center justify-center font-medium',
           'transition-all duration-200 ease-out',
           'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950',
           'active:enabled:[transform:scale(0.98)]',

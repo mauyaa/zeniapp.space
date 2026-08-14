@@ -1,27 +1,114 @@
+/* ==========================================================================
+   Zeni design tokens — Product Light.
+   Accent is the property/real-world-asset green; buttons are slate ink, never
+   the accent. Reference tokens by name; do not hardcode hex in components.
+   ========================================================================== */
 :root {
-  --bg: 250 250 250;
+  /* surface */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-bg-muted: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+
+  /* text — secondary is the ink at 70%, not a separate grey */
+  --color-text-primary: #1e293b;
+  --color-text-secondary: rgba(30, 41, 59, 0.7);
+  --color-text-muted: rgba(30, 41, 59, 0.5);
+  --color-text-inverse: #ffffff;
+
+  /* action — buttons are slate ink, NOT the accent */
+  --color-action: #1e293b;
+  --color-action-hover: #0f172a;
+
+  /* accent — eyebrows, links, pills, focus, tinted shadows */
+  --color-accent: #3b723e;
+  --color-accent-wash: #e1f0e1;
+  --color-accent-line: rgba(59, 114, 62, 0.15);
+  --color-success: #059669;
+  --color-destructive: #b13600;
+
+  /* type */
+  --font-sans: 'Instrument Sans', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 4rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.1;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  /* space + geometry */
+  --max-width: 1200px;
+  --max-width-narrow: 900px;
+  --max-width-prose: 700px;
+  --nav-height: 73px;
+  --section-y: 120px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 100px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 2px 8px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 4px 24px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 12px 32px rgba(30, 41, 59, 0.12);
+
+  /* ------------------------------------------------------------------
+     Warm layer.
+
+     Borrowed from the design system's Editorial palette rather than
+     invented, so the page still runs on one accent. Used for the
+     story/context sections so the product breathes between the white
+     utility surfaces instead of reading as one flat sheet.
+     ------------------------------------------------------------------ */
+  --color-bone: #f3f2ee;
+  --color-bone-raised: #fbfaf7;
+  --color-bone-border: #d8d6cf;
+
+  /* Entrances settle rather than stop dead — the swing in the motion. */
+  --ease-swing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+
+  /* legacy aliases — existing app/admin/pay screens still reference these */
+  --bg: 255 255 255;
   --surface: 255 255 255;
-  --surface2: 246 245 242;
+  --surface2: 248 250 252;
   --border: 226 232 240;
-  --text: 26 26 26;
-  --muted: 107 114 128;
-  --accent: 16 185 129;
-  --accent2: 20 184 166;
-  --color-bg: #f9fafb;
-  --color-text-main: #1a1a1a;
-  --color-text-muted: #6b7280;
-  --color-accent: #2c3e50;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Inter', sans-serif;
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
-  --font-pay: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* Zeni Landing: High-end palette (Stark White, Deep Forest Green, Burnt Orange, Ink Black) */
+  --text: 30 41 59;
+  --muted: 100 116 139;
+  --accent: 59 114 62;
+  --accent2: 5 150 105;
+  --color-text-main: var(--color-text-primary);
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-pay: var(--font-sans);
   --color-white: #ffffff;
-  --color-black: #0a0a0a;
-  --color-green: #004d40;
-  --color-orange: #ff4f00;
-  --font-mono-zeni: 'Space Mono', monospace;
+  --color-black: #1e293b;
+  --color-green: var(--color-accent);
+  --color-orange: #b13600;
+  --font-mono-zeni: var(--font-mono);
+  --zeni-black: var(--color-text-primary);
+  --zeni-green: var(--color-accent);
+  --zeni-orange: #b13600;
+  --zeni-white: #ffffff;
 }
 
 [data-theme='dark'] {
@@ -37,17 +124,221 @@
 
 body {
   background-color: var(--color-bg);
-  color: var(--color-text-main);
-  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* All headings carry negative tracking — bigger text, tighter. Never above 600. */
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-heading);
-  font-weight: 600;
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
   letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: var(--leading-snug);
+}
+
+/* The signature move: a small accent label opening every major section. */
+.eyebrow {
+  font-size: 12px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Stat sub-labels, e.g. "ACROSS ALL LISTINGS". */
+.micro-caption {
+  font-size: 9px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ====================================================================
+   Warm surface + texture
+   ==================================================================== */
+
+.surface-bone {
+  background-color: var(--color-bone);
+}
+
+/**
+ * A barely-there analog grain over warm sections — the paper tooth of a
+ * record sleeve rather than a visible pattern. Kept under 4% opacity so it
+ * reads as warmth, never as noise, and it sits behind content via a
+ * pseudo-element so text stays perfectly crisp.
+ */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::before {
+    display: none;
+  }
+}
+
+/**
+ * Numbered eyebrow, set like liner notes on a sleeve: the index sits in the
+ * accent, the label carries the tracking.
+ */
+.eyebrow-numbered {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.eyebrow-numbered > .idx {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+  opacity: 0.55;
+}
+
+/* ====================================================================
+   Brand motion — the mark as the artwork instead of stock photography.
+   Transforms and opacity only, so it stays on the compositor.
+   ==================================================================== */
+
+/** Signal rings leaving the mark: verified homes propagating outward. */
+@keyframes zeni-ping {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/** The mark itself, breathing. */
+@keyframes zeni-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/** Industrial diagonals, travelling slowly like a conveyor. */
+@keyframes zeni-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 96px 0;
+  }
+}
+
+/** Nodes waking one after another, not in unison. */
+@keyframes zeni-node {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zeni-ping {
+  animation: zeni-ping 4.5s var(--ease-out) infinite;
+}
+
+.zeni-float {
+  animation: zeni-float 7s ease-in-out infinite;
+}
+
+.zeni-node {
+  animation: zeni-node 3.6s ease-in-out infinite;
+}
+
+/** Hazard-tape diagonals in ink — one accent, no new colour. */
+.zeni-diagonals {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(30, 41, 59, 0.05) 0 2px,
+    transparent 2px 12px
+  );
+  background-size: 96px 96px;
+  animation: zeni-drift 14s linear infinite;
+}
+
+/** Same field on an ink surface. Inverting the ink version yields a near-white
+    wash rather than fine lines, so the dark case gets its own ramp. */
+.zeni-diagonals-on-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.06) 0 2px,
+    transparent 2px 12px
+  );
+  background-size: 96px 96px;
+  animation: zeni-drift 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zeni-ping,
+  .zeni-float,
+  .zeni-node,
+  .zeni-diagonals,
+  .zeni-diagonals-on-dark {
+    animation: none;
+  }
+  .zeni-ping {
+    opacity: 0.12;
+  }
+  .zeni-node {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .font-display {

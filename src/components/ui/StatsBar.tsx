@@ -47,7 +47,7 @@ export function StatsBar({ items, variant = 'zeni', loading = false, className }
         >
           <p
             className={cn(
-              'text-[10px] font-bold uppercase tracking-[0.15em] mb-1',
+              'text-[10px] font-semibold uppercase tracking-[0.15em] mb-1',
               isZeni ? 'text-zinc-400' : 'text-slate-500'
             )}
           >
@@ -66,8 +66,7 @@ export function StatsBar({ items, variant = 'zeni', loading = false, className }
               {item.dot && <span className={cn('h-2 w-2 rounded-full flex-shrink-0', item.dot)} />}
               <p
                 className={cn(
-                  'text-xl font-semibold tabular-nums',
-                  isZeni ? 'font-serif' : 'font-mono',
+                  'text-xl font-semibold tabular-nums tracking-[-0.02em]',
                   item.muted
                     ? isZeni
                       ? 'text-zinc-300'

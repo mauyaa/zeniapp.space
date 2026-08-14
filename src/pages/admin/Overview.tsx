@@ -123,7 +123,7 @@ export function OverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-serif text-black mb-2">Overview</h1>
+        <h1 className="text-3xl text-black mb-2">Overview</h1>
         <p className="text-sm text-gray-500">
           Monitor platform health, verification queues, risk indicators, and daily activity.
         </p>
@@ -156,7 +156,7 @@ export function OverviewPage() {
                   <span className="flex h-2.5 w-2.5 rounded-full bg-amber-500 animate-pulse" />
                 )}
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+              <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                 {m.label}
               </div>
               <div className="text-2xl font-semibold text-black mt-1">{m.value}</div>
@@ -217,7 +217,7 @@ export function OverviewPage() {
         <div className="lg:col-span-3 rounded-sm border border-gray-200 bg-white shadow-sm p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+              <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                 Traffic health
               </div>
               <div className="text-base font-semibold text-black">Rate-limit telemetry</div>
@@ -235,7 +235,7 @@ export function OverviewPage() {
                 className="flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50/50 px-4 py-3"
               >
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                  <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                     {k.replace(/_/g, ' ')}
                   </div>
                   <div className="text-lg font-semibold text-black mt-0.5">{v}</div>
@@ -258,7 +258,7 @@ export function OverviewPage() {
         </div>
 
         <div className="lg:col-span-2 rounded-sm border border-gray-200 bg-white shadow-sm p-6">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-3">
             Risk status
           </div>
           <div className="flex items-center gap-3 mb-4">

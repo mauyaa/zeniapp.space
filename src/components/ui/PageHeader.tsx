@@ -78,7 +78,7 @@ export function PageHeader({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.4, 0, 0.2, 1] }}
       className={clsx(
-        'relative overflow-hidden rounded-3xl border p-5 shadow-[0_18px_45px_rgba(17,24,39,0.08)]',
+        'relative overflow-hidden rounded-lg border p-5 shadow-[0_18px_45px_rgba(17,24,39,0.08)]',
         isDark
           ? 'border-slate-800 bg-slate-950/80 text-slate-100 shadow-[0_20px_60px_rgba(0,0,0,0.45)]'
           : 'border-[#E9E2D8] bg-[#FFFCFA] text-slate-900',

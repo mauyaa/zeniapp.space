@@ -30,7 +30,7 @@ export function ListingHeaderCard({ listing, listingId, onView, agent }: Listing
   };
 
   return (
-    <div className="sticky top-0 z-10 rounded-3xl border border-[#E9E2D8] bg-[#FFFBF7]/90 p-4 shadow-[0_20px_50px_rgba(17,24,39,0.08)] backdrop-blur dark:border-slate-800/80 dark:bg-[#0F1914]/80">
+    <div className="sticky top-0 z-10 rounded-lg border border-[#E9E2D8] bg-[#FFFBF7]/90 p-4 shadow-[0_20px_50px_rgba(17,24,39,0.08)] backdrop-blur dark:border-slate-800/80 dark:bg-[#0F1914]/80">
       <div className="flex gap-4">
         <img
           src={listing.thumbUrl}
@@ -67,7 +67,7 @@ export function ListingHeaderCard({ listing, listingId, onView, agent }: Listing
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           onClick={onView}
-          className="inline-flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-600"
+          className="inline-flex items-center gap-1 rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-ink"
         >
           <ExternalLink className="h-4 w-4" />
           View Listing

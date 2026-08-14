@@ -69,7 +69,7 @@ export function NotificationDrawer({ open, onClose }: { open: boolean; onClose: 
                 <Bell className="h-4 w-4" aria-hidden="true" />
                 <span>Notifications</span>
                 {unreadCount > 0 && (
-                  <span className="inline-flex min-w-[1.2rem] items-center justify-center rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="inline-flex min-w-[1.2rem] items-center justify-center rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                     {unreadCount}
                   </span>
                 )}

@@ -32,14 +32,14 @@ export const DrawerPropertyInfo = React.memo(function DrawerPropertyInfo({
       {/* Title and price */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1">
-          <h3 className="text-xl font-bold text-slate-900">{property.title}</h3>
+          <h3 className="text-xl font-semibold text-slate-900">{property.title}</h3>
           <div className="mt-1 flex items-center gap-1 text-sm text-slate-500">
             <MapPin className="h-4 w-4" />
             {property.location.neighborhood}, {property.location.city}
           </div>
         </div>
         <div className="text-right">
-          <div className="text-2xl font-bold text-emerald-700">
+          <div className="text-2xl font-semibold text-emerald-700">
             {formatCurrency(property.price, property.currency)}
           </div>
           {property.isVerified && (
@@ -119,7 +119,7 @@ export const DrawerPropertyInfo = React.memo(function DrawerPropertyInfo({
               href={property.catalogueUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow hover:bg-emerald-700 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow hover:bg-ink transition"
             >
               <BookOpen className="h-4 w-4" />
               Open catalogue
