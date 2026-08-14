@@ -279,7 +279,7 @@ export function ViewingsPage() {
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.key)}
               className={cn(
-                'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all',
+                'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-widest transition-all',
                 isActive
                   ? 'bg-white text-zinc-900 shadow-sm border border-zinc-200'
                   : 'text-zinc-500 hover:text-zinc-700 hover:bg-zinc-100 border border-transparent'
@@ -289,7 +289,7 @@ export function ViewingsPage() {
               {tab.label}
               <span
                 className={cn(
-                  'inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold',
+                  'inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-semibold',
                   isActive ? 'bg-zinc-900 text-white' : 'bg-zinc-200 text-zinc-600'
                 )}
               >
@@ -365,7 +365,7 @@ export function ViewingsPage() {
                     />
                     <div
                       className={cn(
-                        'absolute top-3 left-3 flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest',
+                        'absolute top-3 left-3 flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest',
                         config.bg,
                         config.text,
                         config.border

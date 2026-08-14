@@ -107,7 +107,7 @@ export function ReportsPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm p-6">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Open reports
           </div>
           <div className="mt-2 flex items-center gap-2 text-2xl font-semibold text-amber-700">
@@ -116,7 +116,7 @@ export function ReportsPage() {
           <div className="mt-1 text-xs text-gray-500">Awaiting review</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm p-6">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Resolved
           </div>
           <div className="mt-2 flex items-center gap-2 text-2xl font-semibold text-green-700">
@@ -125,7 +125,9 @@ export function ReportsPage() {
           <div className="mt-1 text-xs text-gray-500">Total in list</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm p-6">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Total</div>
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
+            Total
+          </div>
           <div className="mt-2 flex items-center gap-2 text-2xl font-semibold text-gray-900">
             <FileBarChart2 className="h-5 w-5" /> {loading ? '--' : reports.length}
           </div>
@@ -135,7 +137,7 @@ export function ReportsPage() {
 
       <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 border-b border-gray-200 bg-gray-50">
-          <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Report list
           </h3>
           <div className="flex flex-wrap items-center gap-2">
@@ -197,7 +199,7 @@ export function ReportsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-gray-50 text-[10px] font-bold uppercase tracking-widest text-gray-500 border-b border-gray-200">
+              <thead className="bg-gray-50 text-[10px] font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="py-3 px-4">Target</th>
                   <th className="py-3 px-4">Category</th>
@@ -220,14 +222,14 @@ export function ReportsPage() {
                     <td className="py-3 px-4 text-gray-700">{r.category}</td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${r.severity === 'high' ? 'bg-red-50 text-red-700 border-red-200' : r.severity === 'medium' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-gray-100 text-gray-700 border-gray-200'}`}
+                        className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${r.severity === 'high' ? 'bg-red-50 text-red-700 border-red-200' : r.severity === 'medium' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-gray-100 text-gray-700 border-gray-200'}`}
                       >
                         {r.severity}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${r.status === 'resolved' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
+                        className={`inline-block px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase border ${r.status === 'resolved' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}
                       >
                         {r.status}
                       </span>

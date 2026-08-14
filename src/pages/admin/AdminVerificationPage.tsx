@@ -274,7 +274,7 @@ export function AdminVerificationPage() {
                     {formatTimestamp(item.timestamp)}
                   </div>
                   <div className="col-span-2 flex justify-end items-center gap-2">
-                    <span className="bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest">
+                    <span className="bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-widest">
                       {item.status}
                     </span>
                     <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -415,7 +415,7 @@ export function AdminVerificationPage() {
                                 Registration: {String(item.payload.earbRegistrationNumber)}
                               </span>
                               {item.payload.earbVerifiedAt ? (
-                                <span className="bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-sm text-[10px] font-bold">
+                                <span className="bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-sm text-[10px] font-semibold">
                                   Verified{' '}
                                   {new Date(
                                     String(item.payload.earbVerifiedAt)

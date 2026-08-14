@@ -188,7 +188,7 @@ function ErrorDisplay({
           </div>
 
           {/* Title */}
-          <h2 className="text-xl font-bold text-center text-slate-900 dark:text-slate-100 mb-2">
+          <h2 className="text-xl font-semibold text-center text-slate-900 dark:text-slate-100 mb-2">
             Something went wrong
           </h2>
 

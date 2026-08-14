@@ -107,17 +107,19 @@ export function AgentViewingsPage() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Total</div>
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
+            Total
+          </div>
           <div className="text-2xl font-semibold text-black mt-1">{loading ? '—' : total}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Requested
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{loading ? '—' : requested}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Confirmed
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{loading ? '—' : confirmed}</div>
@@ -147,7 +149,7 @@ export function AgentViewingsPage() {
         />
       ) : (
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden">
-          <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Viewing requests
           </div>
           <div className="divide-y divide-gray-200">

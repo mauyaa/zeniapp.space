@@ -218,7 +218,7 @@ export function SavedPage() {
             <button
               type="button"
               onClick={() => navigate('/app/explore')}
-              className="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 hover:opacity-70 transition-opacity"
+              className="text-xs font-semibold uppercase tracking-widest border-b border-black pb-1 hover:opacity-70 transition-opacity"
             >
               Create New List
             </button>
@@ -446,13 +446,13 @@ export function SavedPage() {
                             alt=""
                             className="w-full h-full object-cover rounded-tr-xl"
                           />
-                          <div className="bg-gray-100 rounded-br-xl flex items-center justify-center text-xs font-bold text-gray-400">
+                          <div className="bg-gray-100 rounded-br-xl flex items-center justify-center text-xs font-semibold text-gray-400">
                             {itemCount > 2 ? `+${itemCount - 2}` : itemCount === 1 ? '1' : '2'}
                           </div>
                         </div>
                       </div>
                       <div className="p-4">
-                        <h3 className="text-lg font-bold text-black group-hover:underline truncate">
+                        <h3 className="text-lg font-semibold text-black group-hover:underline truncate">
                           {search.name}
                         </h3>
                         <p className="text-xs text-gray-500 mt-0.5">

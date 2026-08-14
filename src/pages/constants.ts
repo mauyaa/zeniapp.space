@@ -133,4 +133,16 @@ export const FAQS = [
     q: 'How do I list my property?',
     a: 'Create an account, upload your documents and photos, and we’ll review it and help you price it.',
   },
+  {
+    q: 'If it’s free for me, how does Zeni make money?',
+    a: 'Agents and landlords pay to promote listings. Buyers and renters are never charged, and we don’t sell your contact details.',
+  },
+  {
+    q: 'What if a listing turns out to be fake anyway?',
+    a: 'Report it from the listing page. We suspend it while we re-check the documents, and we remove the agent if the listing was misrepresented. Verification lowers the risk — it doesn’t make us infallible, so still never send money before you have viewed a property and seen the papers.',
+  },
+  {
+    q: 'Should I pay a viewing fee?',
+    a: 'No. Agents on Zeni book viewings through the app at no cost to you. Anyone asking you to send money before a viewing should be reported.',
+  },
 ];

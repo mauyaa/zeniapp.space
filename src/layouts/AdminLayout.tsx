@@ -79,10 +79,10 @@ function AdminShell() {
       <aside className="hidden xl:flex w-64 flex-col justify-between border-r border-white/10 bg-black text-white py-6 z-20 flex-shrink-0">
         <div>
           <div className="px-6 mb-12">
-            <span className="text-2xl font-serif font-bold tracking-tight text-white">
+            <span className="text-2xl font-serif font-semibold tracking-tight text-white">
               ZENI<span className="text-green-400">.</span>
             </span>
-            <span className="text-[9px] font-bold uppercase tracking-widest block mt-1 text-white/60">
+            <span className="text-[9px] font-semibold uppercase tracking-widest block mt-1 text-white/60">
               Admin Console
             </span>
           </div>
@@ -105,16 +105,16 @@ function AdminShell() {
                   }`}
                 >
                   <Icon className="w-4 h-4 flex-shrink-0" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.15em] flex-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.15em] flex-1">
                     {item.label}
                   </span>
                   {showBadge && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white">
+                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white">
                       12
                     </span>
                   )}
                   {showMsgBadge && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white">
+                    <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-sm bg-orange-500 text-white">
                       {unread > 99 ? '99+' : unread}
                     </span>
                   )}
@@ -126,11 +126,11 @@ function AdminShell() {
 
         <div className="px-6 pt-6 border-t border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-white/20 overflow-hidden flex-shrink-0 flex items-center justify-center text-xs font-bold text-white">
+            <div className="w-8 h-8 rounded-full bg-white/20 overflow-hidden flex-shrink-0 flex items-center justify-center text-xs font-semibold text-white">
               {user?.name?.charAt(0) || 'A'}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wide truncate text-white">
+              <p className="text-xs font-semibold uppercase tracking-wide truncate text-white">
                 {user?.name || 'Admin'}
               </p>
               <p className="text-[10px] text-white/50">Super Admin</p>
@@ -142,7 +142,7 @@ function AdminShell() {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-white">
         {/* Header — white, black/green/orange */}
         <header className="h-16 bg-white border-b border-black/10 flex items-center justify-between px-6 lg:px-8 flex-shrink-0">
-          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-black/50">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50">
             <span>Workspace</span>
             <ChevronRight className="w-3 h-3" />
             <span className="text-black">{routeMeta.title}</span>
@@ -174,7 +174,7 @@ function AdminShell() {
             >
               <Bell className="w-4 h-4" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[1rem] flex items-center justify-center rounded-full bg-orange-500 text-white text-[10px] font-bold">
+                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[1rem] flex items-center justify-center rounded-full bg-orange-500 text-white text-[10px] font-semibold">
                   {unreadNotifications > 9 ? '9+' : unreadNotifications}
                 </span>
               )}
@@ -182,7 +182,7 @@ function AdminShell() {
             <button
               type="button"
               onClick={logout}
-              className="hidden lg:inline-flex items-center gap-2 bg-black text-white border border-black px-4 py-2 rounded-sm text-[10px] font-bold uppercase tracking-widest hover:bg-black/90 transition-colors"
+              className="hidden lg:inline-flex items-center gap-2 bg-black text-white border border-black px-4 py-2 rounded-sm text-[10px] font-semibold uppercase tracking-widest hover:bg-black/90 transition-colors"
             >
               <LogOut className="w-3 h-3" />
               Logout

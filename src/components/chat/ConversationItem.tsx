@@ -165,7 +165,7 @@ export function ConversationItem({
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white shadow"
+              className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-semibold text-white shadow"
             >
               {conversation.unreadCount > 9 ? '9+' : conversation.unreadCount}
             </motion.span>
@@ -180,7 +180,7 @@ export function ConversationItem({
               <h3
                 className={`truncate text-sm font-semibold ${
                   isDark ? 'text-slate-100' : 'text-slate-900'
-                } font-display ${unread ? 'font-bold' : ''}`}
+                } font-display ${unread ? 'font-semibold' : ''}`}
               >
                 {titleText}
               </h3>

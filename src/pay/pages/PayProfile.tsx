@@ -52,7 +52,7 @@ export function PayProfile() {
                 key={tab}
                 type="button"
                 onClick={() => setActive(tab)}
-                className={`rounded-sm px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-colors ${
+                className={`rounded-sm px-4 py-2 text-[10px] font-semibold uppercase tracking-widest transition-colors ${
                   active === tab
                     ? 'bg-emerald-500 text-black border border-emerald-500'
                     : 'border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-600'
@@ -87,7 +87,7 @@ export function PayProfile() {
                         </div>
                       </div>
                       <span
-                        className={`rounded-sm px-3 py-1 text-[10px] font-bold uppercase ${
+                        className={`rounded-sm px-3 py-1 text-[10px] font-semibold uppercase ${
                           account.status === 'active'
                             ? 'bg-emerald-900/30 text-emerald-400 border border-emerald-800'
                             : 'bg-amber-900/30 text-amber-400 border border-amber-800'
@@ -98,7 +98,7 @@ export function PayProfile() {
                     </div>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+                        <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-2">
                           Default method
                         </label>
                         <select
@@ -121,7 +121,7 @@ export function PayProfile() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+                        <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-2">
                           Default currency
                         </label>
                         <select
@@ -163,7 +163,7 @@ export function PayProfile() {
                           setSaving(false);
                         }
                       }}
-                      className="mt-4 rounded-sm bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-black hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+                      className="mt-4 rounded-sm bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-black hover:bg-emerald-400 disabled:opacity-60 transition-colors"
                       disabled={saving}
                     >
                       {saving ? 'Saving...' : 'Save defaults'}
@@ -221,7 +221,7 @@ export function PayProfile() {
                             setStepUpMessage(e instanceof Error ? e.message : 'Step-up failed');
                           }
                         }}
-                        className="rounded-sm border border-zinc-700 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors"
+                        className="rounded-sm border border-zinc-700 px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors"
                       >
                         Verify
                       </button>
@@ -259,7 +259,7 @@ export function PayProfile() {
                   <button
                     type="button"
                     onClick={handleLogoutAll}
-                    className="mt-4 rounded-sm border border-red-900/50 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-red-400 hover:bg-red-900/20 transition-colors"
+                    className="mt-4 rounded-sm border border-red-900/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-red-400 hover:bg-red-900/20 transition-colors"
                   >
                     Sign out of all sessions
                   </button>
@@ -287,7 +287,7 @@ function Input({
 }) {
   return (
     <div>
-      <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2">
+      <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-2">
         {label}
       </label>
       <input

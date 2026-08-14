@@ -82,7 +82,7 @@ export function ListingsPage() {
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden overflow-x-auto">
           <table className="w-full min-w-[800px] text-left text-sm">
             <thead>
-              <tr className="border-b border-gray-200 bg-gray-50 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+              <tr className="border-b border-gray-200 bg-gray-50 text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                 <th className="py-3 pl-4 pr-2 font-mono w-28">ID</th>
                 <th className="py-3 px-2">Title</th>
                 <th className="py-3 px-2 font-mono w-32">Price</th>
@@ -126,7 +126,7 @@ export function ListingsPage() {
         <div className="rounded-sm border border-gray-200 bg-white shadow-sm overflow-hidden overflow-x-auto">
           <div className="overflow-y-auto max-h-[70vh]">
             <table className="w-full min-w-[800px] text-left text-sm">
-              <thead className="sticky top-0 z-10 bg-gray-50 text-[10px] font-bold uppercase tracking-widest text-gray-500 border-b border-gray-200">
+              <thead className="sticky top-0 z-10 bg-gray-50 text-[10px] font-semibold uppercase tracking-widest text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="py-3 pl-4 pr-2 font-mono w-28">ID</th>
                   <th className="py-3 px-2">Title</th>
@@ -152,7 +152,7 @@ export function ListingsPage() {
                         '—'}
                     </td>
                     <td className="py-3 px-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-amber-700">
+                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-amber-700">
                         <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
                         Pending
                       </span>

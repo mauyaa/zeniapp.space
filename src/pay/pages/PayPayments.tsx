@@ -81,7 +81,7 @@ function CardForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
+        <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-3">
           Card details
         </label>
         <div className="bg-black border border-zinc-700 rounded-sm p-4 focus-within:border-emerald-500 transition-colors">
@@ -91,7 +91,7 @@ function CardForm({
       <button
         type="submit"
         disabled={!stripe || loading}
-        className="w-full bg-white text-black py-4 text-xs font-bold uppercase tracking-widest hover:bg-emerald-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed rounded-sm"
+        className="w-full bg-white text-black py-4 text-xs font-semibold uppercase tracking-widest hover:bg-emerald-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed rounded-sm"
       >
         {loading ? 'Processing...' : `Pay KES ${amountNum.toLocaleString()}`}
       </button>
@@ -366,7 +366,7 @@ export function PayPayments() {
               {propertyPrice > 0 && isPropertyPurchase && (
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                    <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
                       Payment plan (simulation)
                     </label>
                     <span className="text-[11px] text-zinc-500">
@@ -431,7 +431,7 @@ export function PayPayments() {
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                  <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
                     Payment Amount
                   </label>
                   {selectedPlan && selectedPlan.key !== 'custom' && (
@@ -453,7 +453,7 @@ export function PayPayments() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-3">
                   Select Method
                 </label>
                 <div className="grid grid-cols-3 gap-4">
@@ -468,7 +468,9 @@ export function PayPayments() {
                           : 'border-zinc-700 bg-black opacity-60 hover:opacity-100 hover:border-white'
                       }`}
                     >
-                      <span className="text-xl font-bold text-white">{METHOD_LABELS[m].name}</span>
+                      <span className="text-xl font-semibold text-white">
+                        {METHOD_LABELS[m].name}
+                      </span>
                       <span
                         className={`text-[9px] uppercase tracking-widest ${method === m ? 'text-emerald-400' : 'text-zinc-500'}`}
                       >
@@ -481,7 +483,7 @@ export function PayPayments() {
 
               {method === 'mpesa_stk' && (
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
+                  <label className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 mb-3">
                     M-Pesa phone number
                   </label>
                   <input
@@ -522,7 +524,7 @@ export function PayPayments() {
                   )}
                   {bankRef && (
                     <div className="mt-4 pt-4 border-t border-zinc-700 space-y-2">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                         Bank transfer details
                       </p>
                       <p className="text-xs text-zinc-300 font-mono">Bank: {bankName}</p>
@@ -574,7 +576,7 @@ export function PayPayments() {
                 disabled={
                   status === 'pending' || amountNum < 1 || (method === 'mpesa_stk' && !phone.trim())
                 }
-                className="w-full bg-white text-black py-4 text-xs font-bold uppercase tracking-widest hover:bg-emerald-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed rounded-sm"
+                className="w-full bg-white text-black py-4 text-xs font-semibold uppercase tracking-widest hover:bg-emerald-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed rounded-sm"
               >
                 {status === 'pending'
                   ? 'Processing...'

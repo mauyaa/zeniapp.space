@@ -79,7 +79,7 @@ export function StatCard({
           <span className={cn('text-[10px] font-semibold', colors[tone])}>{trend}</span>
         )}
       </div>
-      <div className={cn('text-xl font-bold', colors[tone])}>{value}</div>
+      <div className={cn('text-xl font-semibold', colors[tone])}>{value}</div>
     </div>
   );
 }

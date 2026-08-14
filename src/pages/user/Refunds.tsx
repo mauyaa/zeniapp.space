@@ -178,7 +178,7 @@ export function RefundsPage() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">
                 Payment to refund
               </label>
               {loadingEligible ? (
@@ -213,7 +213,7 @@ export function RefundsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">
                 Reason (min 10 characters)
               </label>
               <textarea
@@ -303,7 +303,7 @@ export function RefundsPage() {
                       </span>
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold uppercase tracking-widest',
+                          'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold uppercase tracking-widest',
                           config.border,
                           config.text
                         )}

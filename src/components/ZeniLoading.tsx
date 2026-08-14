@@ -15,7 +15,7 @@ export function ZeniLoading() {
     >
       <div className="relative flex h-[400px] w-[400px] items-center justify-center">
         {/* Brand centered on top */}
-        <div className="absolute z-10 flex items-baseline bg-white p-2.5 text-[56px] font-black tracking-tight text-black">
+        <div className="absolute z-10 flex items-baseline bg-white p-2.5 text-[56px] font-semibold tracking-tight text-black">
           ZENI<span className="ml-0.5 text-[64px] leading-none text-green-500">.</span>
         </div>
 

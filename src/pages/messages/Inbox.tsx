@@ -241,7 +241,7 @@ export function InboxPage() {
                         {preview}
                       </span>
                       {conversation.unreadCount > 0 && (
-                        <span className="flex-shrink-0 rounded-full bg-[rgba(240,138,50,0.18)] px-2 py-0.5 text-[10px] font-bold text-[var(--zeni-orange)]">
+                        <span className="flex-shrink-0 rounded-full bg-[rgba(240,138,50,0.18)] px-2 py-0.5 text-[10px] font-semibold text-[var(--zeni-orange)]">
                           {conversation.unreadCount}
                         </span>
                       )}

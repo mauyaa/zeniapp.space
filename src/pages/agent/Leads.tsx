@@ -66,19 +66,19 @@ export function LeadsPage() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Total leads
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{totalLeads}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Hot leads
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{hotLeads}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             In viewing
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{inViewing}</div>
@@ -100,7 +100,7 @@ export function LeadsPage() {
                 className="border-b md:border-b-0 md:border-r border-gray-200 last:md:border-r-0"
               >
                 <div className="bg-gray-50 px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-gray-500">
                     {col.stage}
                   </span>
                   <span className="text-sm font-semibold text-black">{col.items.length}</span>

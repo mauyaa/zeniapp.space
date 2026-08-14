@@ -5,15 +5,15 @@ import { payApi, PayTransaction } from '../payApi';
 import { formatCurrency } from '../../lib/format';
 
 const STATUS_STYLE: Record<string, string> = {
-  paid: 'text-[9px] font-bold uppercase bg-emerald-900/30 text-emerald-400 px-2 py-1 rounded-sm border border-emerald-900',
+  paid: 'text-[9px] font-semibold uppercase bg-emerald-900/30 text-emerald-400 px-2 py-1 rounded-sm border border-emerald-900',
   completed:
-    'text-[9px] font-bold uppercase bg-emerald-900/30 text-emerald-400 px-2 py-1 rounded-sm border border-emerald-900',
+    'text-[9px] font-semibold uppercase bg-emerald-900/30 text-emerald-400 px-2 py-1 rounded-sm border border-emerald-900',
   pending:
-    'text-[9px] font-bold uppercase bg-amber-900/30 text-amber-400 px-2 py-1 rounded-sm border border-amber-900',
+    'text-[9px] font-semibold uppercase bg-amber-900/30 text-amber-400 px-2 py-1 rounded-sm border border-amber-900',
   failed:
-    'text-[9px] font-bold uppercase bg-red-900/30 text-red-400 px-2 py-1 rounded-sm border border-red-900',
+    'text-[9px] font-semibold uppercase bg-red-900/30 text-red-400 px-2 py-1 rounded-sm border border-red-900',
   reversed:
-    'text-[9px] font-bold uppercase bg-zinc-700/30 text-zinc-400 px-2 py-1 rounded-sm border border-zinc-700',
+    'text-[9px] font-semibold uppercase bg-zinc-700/30 text-zinc-400 px-2 py-1 rounded-sm border border-zinc-700',
 };
 
 function formatDateOnly(value?: string) {
@@ -73,7 +73,7 @@ export function PayTransactions() {
           <button
             type="button"
             onClick={() => setStatusFilter('')}
-            className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-colors ${
+            className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-widest rounded-sm transition-colors ${
               statusFilter === ''
                 ? 'border border-emerald-500 text-emerald-400 bg-emerald-900/10'
                 : 'border border-zinc-700 text-zinc-400 hover:text-white bg-transparent'
@@ -84,7 +84,7 @@ export function PayTransactions() {
           <button
             type="button"
             onClick={() => setStatusFilter('pending')}
-            className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-colors ${
+            className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-widest rounded-sm transition-colors ${
               statusFilter === 'pending'
                 ? 'border border-emerald-500 text-emerald-400 bg-emerald-900/10'
                 : 'border border-zinc-700 text-zinc-400 hover:text-white bg-transparent'
@@ -95,7 +95,7 @@ export function PayTransactions() {
           <button
             type="button"
             onClick={() => setStatusFilter('failed')}
-            className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-colors ${
+            className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-widest rounded-sm transition-colors ${
               statusFilter === 'failed'
                 ? 'border border-emerald-500 text-emerald-400 bg-emerald-900/10'
                 : 'border border-zinc-700 text-zinc-400 hover:text-white bg-transparent'
@@ -108,7 +108,7 @@ export function PayTransactions() {
           type="button"
           onClick={exportCsv}
           disabled={loading || filtered.length === 0}
-          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <Download className="w-4 h-4" />
           Export CSV
@@ -116,7 +116,7 @@ export function PayTransactions() {
       </div>
 
       <div className="border border-zinc-800 bg-[#18181B] rounded-sm overflow-hidden">
-        <div className="grid grid-cols-6 p-4 border-b border-zinc-800 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+        <div className="grid grid-cols-6 p-4 border-b border-zinc-800 text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
           <div className="col-span-1">Date</div>
           <div className="col-span-2">Narration</div>
           <div className="col-span-1">Reference</div>

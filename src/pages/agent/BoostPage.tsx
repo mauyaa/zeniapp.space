@@ -46,7 +46,7 @@ export function BoostPage() {
       <button
         type="button"
         onClick={() => navigate('/agent/dashboard')}
-        className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 hover:text-black transition-colors"
+        className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500 hover:text-black transition-colors"
       >
         <ArrowLeft className="w-3 h-3" />
         Back to dashboard
@@ -75,7 +75,7 @@ export function BoostPage() {
         className="bg-white border border-gray-200 rounded-lg p-6 space-y-6"
       >
         <div>
-          <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">
+          <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-3">
             Choose a listing to promote
           </label>
           {isLoading ? (

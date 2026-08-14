@@ -61,7 +61,7 @@ export const ActivityFeed = React.memo(function ActivityFeed({ items }: Activity
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-start gap-2">
-                  <h3 className="font-bold text-sm mb-0.5 truncate">{item.title}</h3>
+                  <h3 className="font-semibold text-sm mb-0.5 truncate">{item.title}</h3>
                   <span className="text-[10px] font-mono text-zinc-400 flex-shrink-0">
                     {item.time}
                   </span>

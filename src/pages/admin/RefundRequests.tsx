@@ -150,7 +150,7 @@ export function RefundRequestsPage() {
           aria-selected={filter === 'pending'}
           onClick={() => setFilter('pending')}
           className={cn(
-            'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all',
+            'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-widest transition-all',
             filter === 'pending'
               ? 'bg-white text-zinc-900 shadow-sm border border-zinc-200'
               : 'text-zinc-500 hover:text-zinc-700 border border-transparent'
@@ -159,7 +159,7 @@ export function RefundRequestsPage() {
           <Clock className="w-3.5 h-3.5" />
           Pending
           {pendingCount > 0 && (
-            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 text-white px-1.5 text-[10px] font-bold">
+            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 text-white px-1.5 text-[10px] font-semibold">
               {pendingCount}
             </span>
           )}
@@ -170,7 +170,7 @@ export function RefundRequestsPage() {
           aria-selected={filter === 'all'}
           onClick={() => setFilter('all')}
           className={cn(
-            'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all',
+            'flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-widest transition-all',
             filter === 'all'
               ? 'bg-white text-zinc-900 shadow-sm border border-zinc-200'
               : 'text-zinc-500 hover:text-zinc-700 border border-transparent'
@@ -219,7 +219,7 @@ export function RefundRequestsPage() {
                       </span>
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold uppercase tracking-widest',
+                          'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold uppercase tracking-widest',
                           config.border,
                           config.text
                         )}
@@ -302,7 +302,7 @@ export function RefundRequestsPage() {
                 ? 'This will reverse the payment. The tenant will be notified.'
                 : 'The tenant will be notified. You can add a note for your records.'}
             </p>
-            <label className="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-2">
               Notes (optional)
             </label>
             <textarea

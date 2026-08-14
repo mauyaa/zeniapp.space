@@ -228,7 +228,7 @@ export function NeighborhoodPage() {
       <header>
         <div className="flex items-center gap-2 mb-3">
           <span
-            className={`px-2 py-1 text-[10px] font-mono font-bold uppercase tracking-widest rounded-md ${purpose === 'buy' ? 'bg-zinc-900 text-white' : 'bg-emerald-600 text-white'}`}
+            className={`px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-md ${purpose === 'buy' ? 'bg-zinc-900 text-white' : 'bg-emerald-600 text-white'}`}
           >
             For {purposeLabel}
           </span>

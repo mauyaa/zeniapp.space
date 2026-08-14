@@ -47,7 +47,7 @@ export function StatsBar({ items, variant = 'zeni', loading = false, className }
         >
           <p
             className={cn(
-              'text-[10px] font-bold uppercase tracking-[0.15em] mb-1',
+              'text-[10px] font-semibold uppercase tracking-[0.15em] mb-1',
               isZeni ? 'text-zinc-400' : 'text-slate-500'
             )}
           >

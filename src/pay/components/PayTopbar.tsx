@@ -42,7 +42,7 @@ export function PayTopbar({
       </div>
       <div className="flex items-center gap-4">
         <div className="text-right hidden sm:block">
-          <p className="text-xs font-bold text-white uppercase">{user?.name || 'User'}</p>
+          <p className="text-xs font-semibold text-white uppercase">{user?.name || 'User'}</p>
           <p className="text-[10px] text-zinc-500">
             {roleLabel}
             {unitLabel ? ` • ${unitLabel}` : ''}

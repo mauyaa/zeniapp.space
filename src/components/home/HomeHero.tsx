@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { KENYA_HOME_IMAGES } from '../../constants/images';
+import { Pill } from '../ds';
 
 type Purpose = 'rent' | 'buy';
 
@@ -9,7 +9,12 @@ const TABS: { value: Purpose; label: string }[] = [
   { value: 'buy', label: 'For sale' },
 ];
 
-const HERO_IMAGE = KENYA_HOME_IMAGES[0];
+/** The three fastest objections, answered before they are asked. */
+const TRUST_POINTS = [
+  'Title deeds and property papers checked',
+  'Every agent ID-verified before posting',
+  'Free — buyers and renters never pay us',
+];
 
 /**
  * The product's front door: choose intent, type a place, search.
@@ -31,28 +36,18 @@ export function HomeHero() {
   };
 
   return (
-    <section id="intro" className="relative isolate">
-      <img
-        src={HERO_IMAGE}
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/45 to-black/65"
-      />
+    <section id="intro" className="border-b border-line bg-white pb-16 pt-16 md:pb-24 md:pt-24">
+      <div className="mx-auto max-w-narrow px-6 text-center">
+        <Pill>Free for buyers and renters</Pill>
 
-      <div className="mx-auto flex min-h-[560px] max-w-4xl flex-col items-center justify-center px-4 py-24 text-center">
-        <h1 className="font-sans text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          Find your next home in Nairobi
-        </h1>
-        <p className="mt-4 max-w-xl text-base text-white/80">
-          Every listing checked. Every agent ID-verified. Free to search.
+        <h1 className="mt-6 text-ink">Verified homes for rent and sale in Nairobi</h1>
+
+        <p className="mx-auto mt-5 max-w-prose text-[var(--color-text-secondary)]">
+          We check the title deed and the agent&apos;s ID before a listing goes live, so the home
+          you travel to see is the home that was advertised.
         </p>
 
-        <div className="mt-10 w-full max-w-2xl text-left">
+        <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-2xl text-left">
           <div className="flex gap-1" role="group" aria-label="Rent or buy">
             {TABS.map((tab) => {
               const active = tab.value === purpose;
@@ -62,10 +57,10 @@ export function HomeHero() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setPurpose(tab.value)}
-                  className={`rounded-t-lg px-6 py-3 text-sm font-medium transition-colors ${
+                  className={`rounded-t-md px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
                     active
-                      ? 'bg-white text-[var(--zeni-black)]'
-                      : 'bg-black/30 text-white/80 hover:bg-black/40 hover:text-white'
+                      ? 'border border-b-0 border-line bg-white text-ink'
+                      : 'text-[var(--color-text-secondary)] hover:text-ink'
                   }`}
                 >
                   {tab.label}
@@ -74,10 +69,7 @@ export function HomeHero() {
             })}
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col gap-2 rounded-b-xl rounded-tr-xl bg-white p-2 shadow-2xl sm:flex-row"
-          >
+          <div className="flex flex-col gap-2 rounded-lg rounded-tl-none border border-line bg-white p-2 shadow-sm sm:flex-row">
             <label htmlFor="home-hero-place" className="sr-only">
               City, neighbourhood, or area
             </label>
@@ -88,18 +80,18 @@ export function HomeHero() {
               onChange={(event) => setPlace(event.target.value)}
               placeholder="City, neighbourhood, or area"
               autoComplete="address-level2"
-              className="flex-1 bg-transparent px-4 py-3.5 text-base text-[var(--zeni-black)] outline-none placeholder:text-[var(--zeni-black)]/40"
+              className="flex-1 rounded-md bg-transparent px-4 py-3 text-base text-ink outline-none transition-shadow placeholder:text-[var(--color-text-muted)] focus:shadow-[0_0_0_1.5px_var(--color-success)]"
             />
             <button
               type="submit"
-              className="flex items-center justify-center gap-2 rounded-lg bg-[var(--zeni-green)] px-8 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
             >
               <svg
                 viewBox="0 0 24 24"
                 className="h-4 w-4"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 aria-hidden="true"
               >
                 <circle cx="11" cy="11" r="7" />
@@ -107,17 +99,38 @@ export function HomeHero() {
               </svg>
               Search
             </button>
-          </form>
-
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link to="/map" className="text-white/85 underline-offset-4 hover:underline">
-              Search on map →
-            </Link>
-            <Link to="/register" className="text-white/85 underline-offset-4 hover:underline">
-              Create a free account →
-            </Link>
           </div>
+        </form>
+
+        <div className="mt-5">
+          <Link
+            to="/map"
+            className="text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
+          >
+            Search on map →
+          </Link>
         </div>
+
+        <ul className="mx-auto mt-12 flex max-w-3xl flex-col gap-3 sm:flex-row sm:justify-center sm:gap-8">
+          {TRUST_POINTS.map((point) => (
+            <li
+              key={point}
+              className="flex items-center justify-center gap-2 text-sm text-[var(--color-text-secondary)]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 flex-shrink-0 text-[var(--color-accent)]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M5 12l4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {point}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

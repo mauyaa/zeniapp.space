@@ -110,7 +110,7 @@ export function ListingsPage() {
           <button
             type="button"
             onClick={() => setTab('active')}
-            className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-colors ${
+            className={`px-3 py-1.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest transition-colors ${
               tab === 'active'
                 ? 'bg-white border border-gray-200 text-black'
                 : 'bg-transparent border border-transparent text-gray-400 hover:text-black'
@@ -121,7 +121,7 @@ export function ListingsPage() {
           <button
             type="button"
             onClick={() => setTab('drafts')}
-            className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-colors ${
+            className={`px-3 py-1.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest transition-colors ${
               tab === 'drafts'
                 ? 'bg-white border border-gray-200 text-black'
                 : 'bg-transparent border border-transparent text-gray-400 hover:text-black'
@@ -132,7 +132,7 @@ export function ListingsPage() {
           <button
             type="button"
             onClick={() => setTab('sold')}
-            className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-colors ${
+            className={`px-3 py-1.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest transition-colors ${
               tab === 'sold'
                 ? 'bg-white border border-gray-200 text-black'
                 : 'bg-transparent border border-transparent text-gray-400 hover:text-black'
@@ -264,7 +264,7 @@ function ListingCard({
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale-[20%] group-hover:grayscale-0"
         />
         <div
-          className={`absolute top-3 left-3 px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border ${statusClass}`}
+          className={`absolute top-3 left-3 px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest border ${statusClass}`}
         >
           {statusLabel}
         </div>
@@ -276,7 +276,7 @@ function ListingCard({
               <h3 className="text-xl font-serif font-medium text-black group-hover:underline decoration-1 underline-offset-4 truncate">
                 {listing.title}
               </h3>
-              <p className="text-xs text-gray-500 font-bold uppercase tracking-widest mt-1 flex items-center">
+              <p className="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-1 flex items-center">
                 <span className="w-1.5 h-1.5 bg-gray-300 rounded-full mr-2 flex-shrink-0" />
                 <span className="truncate">{location}</span>
               </p>
@@ -366,14 +366,14 @@ function ListingCard({
           </div>
           <div className="flex-1 text-right">
             {isSold ? (
-              <span className="text-[10px] font-bold uppercase tracking-widest text-green-600">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-green-600">
                 Deal Closed
               </span>
             ) : (
               <button
                 type="button"
                 onClick={onManage}
-                className="text-[10px] font-bold uppercase tracking-widest hover:underline decoration-1 underline-offset-4"
+                className="text-[10px] font-semibold uppercase tracking-widest hover:underline decoration-1 underline-offset-4"
               >
                 Manage
               </button>

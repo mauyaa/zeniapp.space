@@ -1,37 +1,100 @@
+/* ==========================================================================
+   Zeni design tokens — Product Light.
+   Accent is the property/real-world-asset green; buttons are slate ink, never
+   the accent. Reference tokens by name; do not hardcode hex in components.
+   ========================================================================== */
 :root {
-  --bg: 250 250 250;
-  --surface: 255 255 255;
-  --surface2: 246 245 242;
-  --border: 226 232 240;
-  --text: 26 26 26;
-  --muted: 107 114 128;
-  --accent: 16 185 129;
-  --accent2: 20 184 166;
-  --color-bg: #f9fafb;
-  --color-text-main: #1a1a1a;
-  --color-text-muted: #6b7280;
-  --color-accent: #2c3e50;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Inter', sans-serif;
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
-  --font-pay: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* Zeni Landing: High-end palette (Stark White, Deep Forest Green, Burnt Orange, Ink Black) */
-  --color-white: #ffffff;
-  --color-black: #0a0a0a;
-  --color-green: #004d40;
-  --color-orange: #ff4f00;
-  --font-mono-zeni: 'Space Mono', monospace;
+  /* surface */
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-bg-muted: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
 
-  /* Zeni brand tokens.
-     These were previously declared inside ZeniLanding's scoped <style> block,
-     so any page that was not the landing page resolved them to nothing and
-     rendered transparent buttons. They are global design tokens — keep them
-     here so every route can use them. */
-  --zeni-black: #0a0a0a;
-  --zeni-green: #059669;
-  --zeni-orange: #ff4500;
-  --zeni-white: #fcfcfc;
+  /* text — secondary is the ink at 70%, not a separate grey */
+  --color-text-primary: #1e293b;
+  --color-text-secondary: rgba(30, 41, 59, 0.7);
+  --color-text-muted: rgba(30, 41, 59, 0.5);
+  --color-text-inverse: #ffffff;
+
+  /* action — buttons are slate ink, NOT the accent */
+  --color-action: #1e293b;
+  --color-action-hover: #0f172a;
+
+  /* accent — eyebrows, links, pills, focus, tinted shadows */
+  --color-accent: #3b723e;
+  --color-accent-wash: #e1f0e1;
+  --color-accent-line: rgba(59, 114, 62, 0.15);
+  --color-success: #059669;
+  --color-destructive: #b13600;
+
+  /* type */
+  --font-sans: 'Instrument Sans', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 4rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.1;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  /* space + geometry */
+  --max-width: 1200px;
+  --max-width-narrow: 900px;
+  --max-width-prose: 700px;
+  --nav-height: 73px;
+  --section-y: 120px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 100px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 2px 8px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 4px 24px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 12px 32px rgba(30, 41, 59, 0.12);
+
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+
+  /* legacy aliases — existing app/admin/pay screens still reference these */
+  --bg: 255 255 255;
+  --surface: 255 255 255;
+  --surface2: 248 250 252;
+  --border: 226 232 240;
+  --text: 30 41 59;
+  --muted: 100 116 139;
+  --accent: 59 114 62;
+  --accent2: 5 150 105;
+  --color-text-main: var(--color-text-primary);
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-pay: var(--font-sans);
+  --color-white: #ffffff;
+  --color-black: #1e293b;
+  --color-green: var(--color-accent);
+  --color-orange: #b13600;
+  --font-mono-zeni: var(--font-mono);
+  --zeni-black: var(--color-text-primary);
+  --zeni-green: var(--color-accent);
+  --zeni-orange: #b13600;
+  --zeni-white: #ffffff;
 }
 
 [data-theme='dark'] {
@@ -47,17 +110,64 @@
 
 body {
   background-color: var(--color-bg);
-  color: var(--color-text-main);
-  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* All headings carry negative tracking — bigger text, tighter. Never above 600. */
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-heading);
-  font-weight: 600;
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
   letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  line-height: var(--leading-snug);
+}
+
+/* The signature move: a small accent label opening every major section. */
+.eyebrow {
+  font-size: 12px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Stat sub-labels, e.g. "ACROSS ALL LISTINGS". */
+.micro-caption {
+  font-size: 9px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .font-display {

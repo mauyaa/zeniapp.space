@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Map as MapIcon, List } from 'lucide-react';
 import { PropertyMap } from '../components/PropertyMap';
@@ -74,8 +74,34 @@ export function PropertyListingsPage() {
   const { isAuthed, user } = useAuth();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isMapOpen, setIsMapOpen] = useState(false); // For mobile toggle
-  const [searchTerm, setSearchTerm] = useState('');
+  /**
+   * The home page and the neighbourhood pages link here with `q` and `purpose`
+   * in the query string, so those are the source of truth for the initial
+   * search — otherwise arriving from a search box showed unfiltered results.
+   */
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get('q') ?? '';
+  const urlPurpose = searchParams.get('purpose');
+  const purpose: 'rent' | 'buy' | undefined =
+    urlPurpose === 'rent' || urlPurpose === 'buy' ? urlPurpose : undefined;
+  const [searchTerm, setSearchTerm] = useState(urlQuery);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+
+  // Keep state in step with back/forward navigation and in-app links.
+  useEffect(() => {
+    setSearchTerm(urlQuery);
+  }, [urlQuery]);
+
+  const resultsHeading = useMemo(() => {
+    const what =
+      purpose === 'buy' ? 'Homes for sale' : purpose === 'rent' ? 'Homes to rent' : 'Properties';
+    const where = searchTerm.trim();
+    return where ? `${what} in ${where}` : `${what} in Kenya`;
+  }, [purpose, searchTerm]);
+
+  useEffect(() => {
+    document.title = `${resultsHeading} — Zeni`;
+  }, [resultsHeading]);
   const [listings, setListings] = useState<Property[]>(DEV_FALLBACK_PROPERTIES);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -98,6 +124,7 @@ export function PropertyListingsPage() {
     searchListings(
       {
         q: searchTerm,
+        purpose,
         verifiedOnly: verifiedOnly || undefined,
         limit: isAuthed ? 50 : 6,
         availabilityOnly: true,
@@ -137,7 +164,7 @@ export function PropertyListingsPage() {
       controller.abort();
       clearTimeout(softTimeout);
     };
-  }, [searchTerm, verifiedOnly, isAuthed, refreshTrigger]);
+  }, [searchTerm, purpose, verifiedOnly, isAuthed, refreshTrigger]);
 
   // Socket updates
   useEffect(() => {
@@ -177,6 +204,12 @@ export function PropertyListingsPage() {
 
   const handleSearch = (term: string) => {
     setSearchTerm(term);
+    // Mirror the search into the URL so results can be shared, bookmarked, and
+    // reached with the browser's back button.
+    const next = new URLSearchParams(searchParams);
+    if (term.trim()) next.set('q', term.trim());
+    else next.delete('q');
+    setSearchParams(next, { replace: true });
   };
 
   const handleFilter = () => {
@@ -189,7 +222,7 @@ export function PropertyListingsPage() {
       <header className="bg-white/90 backdrop-blur-xl border-b border-gray-200 z-20 flex-shrink-0">
         <div className="max-w-[1920px] mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex flex-col gap-0.5">
-            <div className="text-2xl font-serif font-bold tracking-tight leading-none cursor-pointer">
+            <div className="text-2xl font-serif font-semibold tracking-tight leading-none cursor-pointer">
               <Link to="/" className="hover:opacity-90 transition-opacity" aria-label="Zeni Home">
                 ZENI<span className="text-[var(--zeni-green)]">.</span>
               </Link>
@@ -226,13 +259,13 @@ export function PropertyListingsPage() {
             <div className="flex items-center gap-6">
               <button
                 onClick={() => navigate('/login')}
-                className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-gray-700 hover:text-black transition-colors"
+                className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-gray-700 hover:text-black transition-colors"
               >
                 Login
               </button>
               <button
                 onClick={() => navigate('/register')}
-                className="bg-black text-white px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-gray-800 transition-all rounded-sm"
+                className="bg-black text-white px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-gray-800 transition-all rounded-sm"
               >
                 Create account
               </button>
@@ -279,7 +312,7 @@ export function PropertyListingsPage() {
           <div className="p-4 md:p-6 lg:p-8 max-w-3xl mx-auto">
             <div className="mb-6 flex items-baseline justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-900 mb-1">Properties in Kenya</h1>
+                <h1 className="text-2xl font-semibold text-gray-900 mb-1">{resultsHeading}</h1>
                 <p className="text-gray-500 text-sm">
                   {loading ? (
                     'Searching...'
@@ -363,13 +396,13 @@ export function PropertyListingsPage() {
                 <div className="flex justify-center gap-4">
                   <button
                     onClick={() => navigate('/register')}
-                    className="bg-black text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-gray-800 transition-all rounded-sm"
+                    className="bg-black text-white px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-gray-800 transition-all rounded-sm"
                   >
                     Create account
                   </button>
                   <button
                     onClick={() => navigate('/login')}
-                    className="border border-black px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all rounded-sm"
+                    className="border border-black px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all rounded-sm"
                   >
                     Login
                   </button>

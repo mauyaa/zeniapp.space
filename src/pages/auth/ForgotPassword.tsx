@@ -82,7 +82,7 @@ export function ForgotPasswordPage() {
               {status === 'sent' && (
                 <Link
                   to={`/reset?token=${message.split(': ').pop()}`}
-                  className="block mt-2 font-bold underline"
+                  className="block mt-2 font-semibold underline"
                 >
                   Click here to set new password now →
                 </Link>
@@ -93,7 +93,7 @@ export function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full rounded-2xl bg-black text-white py-3 text-xs font-bold uppercase tracking-widest hover:bg-slate-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full rounded-2xl bg-black text-white py-3 text-xs font-semibold uppercase tracking-widest hover:bg-slate-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {status === 'loading' ? 'Sending...' : 'Send reset link'}
           </button>

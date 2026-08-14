@@ -4,13 +4,17 @@
    the entire page until the remote stylesheet downloads.
    The <link rel="stylesheet" media="print" onload="this.media='all'"> trick in
    index.html loads fonts asynchronously while the page renders instantly. */
-@import './styles/theme.css';
-
 /* PLEASE NOTE: THESE TAILWIND IMPORTS SHOULD NEVER BE DELETED - DO NOT DELETE THIS COMMENT */
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 /* DO NOT DELETE THESE TAILWIND IMPORTS, OTHERWISE THE STYLING WILL NOT RENDER AT ALL - DO NOT DELETE THIS COMMENT */
+
+/* Design tokens and base typography load AFTER Tailwind's preflight on purpose.
+   Preflight resets h1-h6 to `font-size: inherit; font-weight: inherit`, so
+   importing this first left every heading at body size. Utilities are classes
+   and still outrank these element selectors where a component sets its own. */
+@import './styles/theme.css';
 
 /* ==========================================================================
    CSS Reset — consistent cross-browser defaults

@@ -5,77 +5,94 @@ import { NEIGHBORHOODS_COVERED } from '../../constants/neighborhoods';
 const CONTACT_EMAIL =
   (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || 'zeniapp.ke@gmail.com';
 
+const SEARCH_LINKS = [
+  { label: 'Homes for rent', to: '/explore?purpose=rent' },
+  { label: 'Homes for sale', to: '/explore?purpose=buy' },
+  { label: 'Search on map', to: '/map' },
+];
+
+const COMPANY_LINKS = [
+  { label: 'For agents', to: '/agentlogin' },
+  { label: 'Create a free account', to: '/register' },
+  { label: 'Log in', to: '/login' },
+];
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <nav aria-label={title}>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+        {title}
+      </h2>
+      <ul className="mt-5 space-y-3">{children}</ul>
+    </nav>
+  );
+}
+
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link
+        to={to}
+        className="text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink"
+      >
+        {children}
+      </Link>
+    </li>
+  );
+}
+
 export function SiteFooter() {
   return (
-    <footer id="contact" className="scroll-mt-24 bg-[var(--zeni-black)] py-14 text-white">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid gap-10 md:grid-cols-4">
+    <footer id="contact" className="scroll-mt-24 border-t border-line bg-white py-16">
+      <div className="mx-auto max-w-container px-6">
+        <div className="grid gap-12 md:grid-cols-4">
           <div>
-            <Link to="/" aria-label="Zeni home" className="text-2xl font-bold tracking-tight">
-              ZENI<span className="text-[var(--zeni-green)]">.</span>
+            <Link
+              to="/"
+              aria-label="Zeni home"
+              className="text-xl font-semibold tracking-[-0.02em] text-ink"
+            >
+              ZENI<span className="text-[var(--color-accent)]">.</span>
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">
+            <p className="mt-4 max-w-xs text-sm leading-normal text-[var(--color-text-secondary)]">
               Verified property listings across Kenya. Free for buyers and renters.
             </p>
           </div>
 
-          <nav aria-label="Search">
-            <h2 className="text-xs uppercase tracking-widest text-white/40">Search</h2>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link to="/explore?purpose=rent" className="text-white/70 hover:text-white">
-                  Homes for rent
-                </Link>
-              </li>
-              <li>
-                <Link to="/explore?purpose=buy" className="text-white/70 hover:text-white">
-                  Homes for sale
-                </Link>
-              </li>
-              <li>
-                <Link to="/map" className="text-white/70 hover:text-white">
-                  Search on map
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          <Column title="Search">
+            {SEARCH_LINKS.map((link) => (
+              <FooterLink key={link.label} to={link.to}>
+                {link.label}
+              </FooterLink>
+            ))}
+          </Column>
 
-          <nav aria-label="Areas">
-            <h2 className="text-xs uppercase tracking-widest text-white/40">Areas</h2>
-            <ul className="mt-4 space-y-2 text-sm">
-              {NEIGHBORHOODS_COVERED.map((area) => (
-                <li key={area.slug}>
-                  <Link to={`/rent/${area.slug}`} className="text-white/70 hover:text-white">
-                    {area.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Column title="Areas">
+            {NEIGHBORHOODS_COVERED.map((area) => (
+              <FooterLink key={area.slug} to={`/rent/${area.slug}`}>
+                {area.title}
+              </FooterLink>
+            ))}
+          </Column>
 
-          <nav aria-label="Company">
-            <h2 className="text-xs uppercase tracking-widest text-white/40">Zeni</h2>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link to="/agentlogin" className="text-white/70 hover:text-white">
-                  For agents
-                </Link>
-              </li>
-              <li>
-                <Link to="/register" className="text-white/70 hover:text-white">
-                  Create account
-                </Link>
-              </li>
-              <li>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/70 hover:text-white">
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
-            </ul>
-          </nav>
+          <Column title="Zeni">
+            {COMPANY_LINKS.map((link) => (
+              <FooterLink key={link.label} to={link.to}>
+                {link.label}
+              </FooterLink>
+            ))}
+            <li>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+          </Column>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-white/40">
+        <div className="mt-14 border-t border-line pt-6 text-sm text-[var(--color-text-muted)]">
           © {new Date().getFullYear()} Zeni. All rights reserved.
         </div>
       </div>

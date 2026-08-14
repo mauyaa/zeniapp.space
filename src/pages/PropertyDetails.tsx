@@ -475,13 +475,13 @@ export function PropertyDetailsPage() {
                 <div>
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
                     <span
-                      className={`px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest rounded-md ${
+                      className={`px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-md ${
                         isRent ? 'bg-emerald-600 text-white' : 'bg-zinc-900 text-white'
                       }`}
                     >
                       {isRent ? 'For Rent' : 'For Sale'}
                     </span>
-                    <span className="bg-zinc-100 text-zinc-600 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest rounded-md">
+                    <span className="bg-zinc-100 text-zinc-600 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-md">
                       {propertyType}
                     </span>
                   </div>

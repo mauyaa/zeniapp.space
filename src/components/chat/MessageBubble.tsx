@@ -86,7 +86,7 @@ export const MessageBubble = React.memo(function MessageBubble({
         <div className="space-y-2">
           <div
             className={clsx(
-              'text-[10px] uppercase tracking-wider font-bold',
+              'text-[10px] uppercase tracking-wider font-semibold',
               isMine ? 'text-amber-200' : 'text-amber-700'
             )}
           >
@@ -117,7 +117,7 @@ export const MessageBubble = React.memo(function MessageBubble({
         <div className="space-y-2">
           <div
             className={clsx(
-              'text-[10px] uppercase tracking-wider font-bold',
+              'text-[10px] uppercase tracking-wider font-semibold',
               isMine ? 'text-amber-200' : 'text-blue-600'
             )}
           >
@@ -214,7 +214,7 @@ export const MessageBubble = React.memo(function MessageBubble({
         {!isMine && isFirstInGroup && (
           <div
             className={clsx(
-              'text-[10px] uppercase tracking-wider font-bold mb-1',
+              'text-[10px] uppercase tracking-wider font-semibold mb-1',
               isBot
                 ? 'text-amber-600 dark:text-amber-300'
                 : 'text-emerald-600 dark:text-emerald-300'

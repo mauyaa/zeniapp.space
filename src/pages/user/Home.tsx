@@ -126,7 +126,7 @@ export function HomePage() {
         </div>
 
         <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-6">
-          <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-gray-700 mb-3">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-700 mb-3">
             Activity
           </h3>
           <ul className="space-y-3 text-sm text-gray-700">

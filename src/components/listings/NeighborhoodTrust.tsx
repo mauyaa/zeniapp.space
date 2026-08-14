@@ -169,7 +169,7 @@ function TrustRow({
             {label}
           </span>
           <span
-            className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${cfg.bg} ${cfg.color} flex items-center gap-1`}
+            className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded ${cfg.bg} ${cfg.color} flex items-center gap-1`}
           >
             <TierIcon className="w-3 h-3" />
             {tier === 'good' ? 'Good' : tier === 'ok' ? 'Moderate' : 'Limited'}

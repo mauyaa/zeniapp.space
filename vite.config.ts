@@ -64,9 +64,6 @@ export default defineConfig(({ mode }) => {
             if (id.includes('node_modules/framer-motion')) {
               return 'animation-vendor';
             }
-            if (id.includes('node_modules/gsap') || id.includes('node_modules/@gsap')) {
-              return 'gsap-vendor';
-            }
             // Map libraries
             if (id.includes('node_modules/leaflet') || id.includes('node_modules/react-leaflet')) {
               return 'map-vendor';

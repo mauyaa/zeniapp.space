@@ -108,7 +108,7 @@ export function AnalyticsPage() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Viewings
           </div>
           <div className="text-2xl font-semibold text-black mt-1">
@@ -116,7 +116,7 @@ export function AnalyticsPage() {
           </div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Lead → Viewing
           </div>
           <div className="text-2xl font-semibold text-black mt-1">
@@ -127,7 +127,7 @@ export function AnalyticsPage() {
           )}
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Viewing → Offer
           </div>
           <div className="text-2xl font-semibold text-black mt-1">
@@ -183,7 +183,7 @@ export function AnalyticsPage() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                      <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                         {item.label}
                       </div>
                       <div className="mt-1 text-2xl font-semibold text-black">{item.value}</div>
@@ -205,7 +205,7 @@ export function AnalyticsPage() {
             <div className="lg:col-span-3 rounded-sm border border-gray-200 bg-white shadow-sm p-5">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                  <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                     Momentum
                   </div>
                   <div className="text-base font-semibold text-black">
@@ -264,7 +264,7 @@ export function AnalyticsPage() {
             <div className="lg:col-span-2 rounded-sm border border-gray-200 bg-white shadow-sm p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                  <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
                     Pipeline health
                   </div>
                   <div className="text-base font-semibold text-black">Current funnel</div>
@@ -313,7 +313,7 @@ export function AnalyticsPage() {
                                 ? `${Math.round((item.count / totalPipeline) * 100)}%`
                                 : '0%'}
                             </span>
-                            <span className="font-bold text-black w-6 text-right tabular-nums">
+                            <span className="font-semibold text-black w-6 text-right tabular-nums">
                               {item.count}
                             </span>
                           </div>

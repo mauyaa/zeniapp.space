@@ -38,7 +38,7 @@ export function SectionHeader({
       {eyebrow && (
         <span
           className={cn(
-            'inline-block py-1 px-3 text-[10px] font-bold uppercase tracking-[0.2em] rounded-sm border',
+            'inline-block py-1 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] rounded-sm border',
             isZeni
               ? 'border-zinc-200 text-zinc-500 bg-white'
               : 'border-slate-700 text-slate-400 bg-slate-900/60'

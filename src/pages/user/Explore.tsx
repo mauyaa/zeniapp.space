@@ -736,21 +736,21 @@ export function ExplorePage() {
           <button
             type="button"
             onClick={() => setFilters((p) => ({ ...p, minPrice: undefined, maxPrice: undefined }))}
-            className="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold uppercase tracking-wide hover:border-black transition-colors"
+            className="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-semibold uppercase tracking-wide hover:border-black transition-colors"
           >
             Price Range
           </button>
           <button
             type="button"
             onClick={() => setFilters((p) => ({ ...p, beds: undefined }))}
-            className="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold uppercase tracking-wide hover:border-black transition-colors"
+            className="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-semibold uppercase tracking-wide hover:border-black transition-colors"
           >
             Bedrooms
           </button>
           <button
             type="button"
             onClick={() => setFilters((p) => ({ ...p, type: undefined }))}
-            className="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-bold uppercase tracking-wide hover:border-black transition-colors"
+            className="px-4 py-2 bg-white border border-gray-200 rounded-full text-xs font-semibold uppercase tracking-wide hover:border-black transition-colors"
           >
             Amenities
           </button>
@@ -758,7 +758,7 @@ export function ExplorePage() {
             type="button"
             onClick={() => setFilters((p) => ({ ...p, verifiedOnly: !p.verifiedOnly }))}
             className={cn(
-              'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide border transition-colors',
+              'px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wide border transition-colors',
               filters.verifiedOnly
                 ? 'bg-black text-white border-black'
                 : 'bg-white border-gray-200 hover:border-black'
@@ -812,7 +812,7 @@ export function ExplorePage() {
                 type="button"
                 onClick={() => setFiltersOpen((o) => !o)}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-xl border px-3 sm:px-4 py-2 text-xs font-bold uppercase tracking-widest transition-colors',
+                  'inline-flex items-center gap-2 rounded-xl border px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-colors',
                   filtersOpen
                     ? 'bg-black text-white border-black'
                     : 'bg-white border-gray-200 text-gray-700 hover:border-gray-400'
@@ -824,7 +824,7 @@ export function ExplorePage() {
                 {activeChips.length > 0 && (
                   <span
                     className={cn(
-                      'min-w-[1.25rem] h-5 px-1.5 rounded-full flex items-center justify-center text-[10px] font-bold',
+                      'min-w-[1.25rem] h-5 px-1.5 rounded-full flex items-center justify-center text-[10px] font-semibold',
                       filtersOpen ? 'bg-white/20' : 'bg-gray-200 text-gray-700'
                     )}
                   >
@@ -841,7 +841,7 @@ export function ExplorePage() {
               <button
                 type="button"
                 onClick={handleSaveSearch}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 px-3 py-2 text-xs font-bold uppercase tracking-widest text-gray-500 hover:border-gray-400 hover:text-gray-800 transition-colors bg-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-gray-500 hover:border-gray-400 hover:text-gray-800 transition-colors bg-white"
                 title="Save this search"
               >
                 <Bookmark className="w-3.5 h-3.5" />
@@ -852,7 +852,7 @@ export function ExplorePage() {
                 <button
                   type="button"
                   onClick={() => setCompareOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold uppercase tracking-widest text-emerald-700 hover:bg-emerald-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-emerald-700 hover:bg-emerald-100 transition-colors"
                 >
                   <GitCompare className="w-3.5 h-3.5" />
                   <span className="hidden xs:inline">({compareIds.length})</span>
@@ -943,7 +943,7 @@ export function ExplorePage() {
           <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-1.5">
                   Purpose
                 </label>
                 <select
@@ -963,7 +963,7 @@ export function ExplorePage() {
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-1.5">
                   Property type
                 </label>
                 <select
@@ -984,7 +984,7 @@ export function ExplorePage() {
               </div>
               {/* Price Range Slider — replaces two separate number inputs */}
               <div className="col-span-2">
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-3">
                   Price range (KES)
                 </label>
                 <PriceRangeSlider
@@ -1004,7 +1004,7 @@ export function ExplorePage() {
             </div>
             <div className="flex flex-wrap items-end gap-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-1.5">
                   Bedrooms
                 </label>
                 <select
@@ -1027,7 +1027,7 @@ export function ExplorePage() {
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-1.5">
                   Bathrooms
                 </label>
                 <select
@@ -1055,7 +1055,7 @@ export function ExplorePage() {
                   setFilters((prev) => ({ ...prev, verifiedOnly: !prev.verifiedOnly }))
                 }
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold uppercase tracking-widest transition-colors',
+                  'inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold uppercase tracking-widest transition-colors',
                   filters.verifiedOnly
                     ? 'border-black bg-black text-white'
                     : 'border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-400'
@@ -1069,7 +1069,7 @@ export function ExplorePage() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="ml-auto text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black underline"
+                  className="ml-auto text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-black underline"
                 >
                   Reset all
                 </button>
@@ -1078,7 +1078,7 @@ export function ExplorePage() {
 
             {/* Amenities — Kenya-specific (DSQ, borehole, generator, fiber…) */}
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">
+              <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-2">
                 Amenities
               </label>
               <div className="flex flex-wrap gap-2">
@@ -1121,7 +1121,7 @@ export function ExplorePage() {
       {/* For You carousel always first */}
       {recommended.length > 0 && (
         <div className="mb-4">
-          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-3">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500 mb-3">
             <Sparkles className="w-4 h-4 text-amber-600" /> For you (based on your current filters)
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -1204,7 +1204,7 @@ export function ExplorePage() {
             {/* Recently viewed strip */}
             {recentlyViewed.length > 0 && !loading && (
               <div className="mb-6">
-                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 mb-3">
+                <p className="text-[10px] font-mono font-semibold uppercase tracking-widest text-gray-400 mb-3">
                   Recently viewed
                 </p>
                 <div className="flex gap-3 overflow-x-auto pb-2 snap-x">
@@ -1437,7 +1437,7 @@ export function ExplorePage() {
 
               {recommended.length > 0 && !loadingRecommended && (
                 <div className="mb-4">
-                  <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-3">
+                  <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500 mb-3">
                     <Sparkles className="w-4 h-4 text-amber-600" /> For you (based on your current
                     filters)
                   </div>

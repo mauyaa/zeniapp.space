@@ -332,17 +332,19 @@ export function ListingEditorPage() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Completeness
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{completeness}%</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Mode</div>
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
+            Mode
+          </div>
           <div className="text-2xl font-semibold text-black mt-1">{isEdit ? 'Editing' : 'New'}</div>
         </div>
         <div className="rounded-sm border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
+          <div className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">
             Currency
           </div>
           <div className="text-2xl font-semibold text-black mt-1">{form.currency}</div>

@@ -68,7 +68,7 @@ export function MortgageCalculator({ price }: MortgageCalculatorProps) {
             <p className="text-[10px] font-mono uppercase tracking-widest text-green-700 mb-1">
               Est. monthly payment
             </p>
-            <p className="text-2xl font-bold font-mono text-green-800">{formatKES(monthly)}</p>
+            <p className="text-2xl font-semibold font-mono text-green-800">{formatKES(monthly)}</p>
             <p className="text-[10px] text-green-600 mt-1">
               Loan: {formatKES(loanAmount)} · Interest: {formatKES(totalInterest)}
             </p>
@@ -77,7 +77,7 @@ export function MortgageCalculator({ price }: MortgageCalculatorProps) {
           {/* Deposit % */}
           <div>
             <div className="flex justify-between mb-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                 Deposit
               </label>
               <span className="text-[10px] font-mono font-semibold text-zeni-foreground">
@@ -103,7 +103,7 @@ export function MortgageCalculator({ price }: MortgageCalculatorProps) {
           {/* Term */}
           <div>
             <div className="flex justify-between mb-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                 Loan term
               </label>
               <span className="text-[10px] font-mono font-semibold text-zeni-foreground">
@@ -129,7 +129,7 @@ export function MortgageCalculator({ price }: MortgageCalculatorProps) {
           {/* Rate */}
           <div>
             <div className="flex justify-between mb-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
                 Interest rate
               </label>
               <span className="text-[10px] font-mono font-semibold text-zeni-foreground">

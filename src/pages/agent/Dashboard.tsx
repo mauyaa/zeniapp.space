@@ -174,34 +174,34 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="col-span-1 md:col-span-3 grid grid-cols-3 gap-0">
           <div className="bg-white p-6 border border-gray-200">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2">
               Total Listings
             </p>
             <div className="flex items-end justify-between">
               <h4 className="text-3xl font-serif text-black">{totalListings}</h4>
-              <span className="text-xs font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
+              <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
                 +2
               </span>
             </div>
           </div>
           <div className="bg-white p-6 border border-gray-200 border-l-0">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2">
               Active Leads
             </p>
             <div className="flex items-end justify-between">
               <h4 className="text-3xl font-serif text-black">{activeLeads}</h4>
-              <span className="text-xs font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
+              <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
                 +12%
               </span>
             </div>
           </div>
           <div className="bg-white p-6 border border-gray-200 border-l-0">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2">
               Total Views
             </p>
             <div className="flex items-end justify-between">
               <h4 className="text-3xl font-serif text-black">{totalViews}</h4>
-              <span className="text-xs font-bold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
+              <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-sm">
                 +8%
               </span>
             </div>
@@ -213,7 +213,7 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={() => navigate('/agent/boost')}
-            className="text-[10px] font-bold uppercase tracking-widest border-b border-white pb-1 hover:text-gray-300 hover:border-gray-300 transition-colors"
+            className="text-[10px] font-semibold uppercase tracking-widest border-b border-white pb-1 hover:text-gray-300 hover:border-gray-300 transition-colors"
           >
             Start Campaign
           </button>
@@ -228,7 +228,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setPortfolioTab('active')}
-              className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest transition-colors ${
                 portfolioTab === 'active'
                   ? 'bg-white border border-gray-200 text-black'
                   : 'bg-transparent border border-transparent text-gray-400 hover:text-black'
@@ -239,7 +239,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setPortfolioTab('drafts')}
-              className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest transition-colors ${
                 portfolioTab === 'drafts'
                   ? 'bg-white border border-gray-200 text-black'
                   : 'bg-transparent border border-transparent text-gray-400 hover:text-black'
@@ -250,7 +250,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setPortfolioTab('sold')}
-              className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-colors ${
+              className={`px-3 py-1.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest transition-colors ${
                 portfolioTab === 'sold'
                   ? 'bg-white border border-gray-200 text-black'
                   : 'bg-transparent border border-transparent text-gray-400 hover:text-black'
@@ -383,7 +383,7 @@ export function DashboardPage() {
                   </div>
                   <div className="flex items-center gap-3 flex-shrink-0 ml-3">
                     <span className="text-[10px] text-gray-400">{a.timeAgo}</span>
-                    <span className="text-xs font-bold uppercase tracking-widest text-gray-500 group-hover:text-black transition-colors">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-gray-500 group-hover:text-black transition-colors">
                       {a.cta}
                     </span>
                   </div>
@@ -431,7 +431,7 @@ export function DashboardPage() {
                   />
                   <span className="text-xs font-semibold text-gray-700">{p.stage}</span>
                 </div>
-                <span className="text-sm font-bold text-black">{p.count}</span>
+                <span className="text-sm font-semibold text-black">{p.count}</span>
               </div>
             ))}
           </div>
@@ -530,7 +530,7 @@ function ListingPortfolioCard({
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale-[20%] group-hover:grayscale-0"
         />
         <div
-          className={`absolute top-3 left-3 px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border ${statusClass}`}
+          className={`absolute top-3 left-3 px-2 py-0.5 rounded-sm text-[10px] font-semibold uppercase tracking-widest border ${statusClass}`}
         >
           {statusLabel}
         </div>
@@ -542,7 +542,7 @@ function ListingPortfolioCard({
               <h3 className="text-xl font-serif font-medium text-black group-hover:underline decoration-1 underline-offset-4 truncate">
                 {listing.title}
               </h3>
-              <p className="text-xs text-gray-500 font-bold uppercase tracking-widest mt-1 flex items-center">
+              <p className="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-1 flex items-center">
                 <span className="w-1.5 h-1.5 bg-gray-300 rounded-full mr-2 flex-shrink-0" />
                 <span className="truncate">{location}</span>
               </p>
@@ -572,11 +572,11 @@ function ListingPortfolioCard({
           </div>
           <div className="flex-1 text-right">
             {isSold ? (
-              <span className="text-[10px] font-bold uppercase tracking-widest text-green-600">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-green-600">
                 Deal Closed
               </span>
             ) : (
-              <span className="text-[10px] font-bold uppercase tracking-widest hover:underline decoration-1 underline-offset-4">
+              <span className="text-[10px] font-semibold uppercase tracking-widest hover:underline decoration-1 underline-offset-4">
                 Manage
               </span>
             )}

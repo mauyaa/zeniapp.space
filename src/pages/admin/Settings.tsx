@@ -83,7 +83,7 @@ export function SettingsPage() {
               </div>
             </div>
             <span
-              className={`rounded-sm px-3 py-1 text-[11px] font-bold uppercase border ${mfaEnabled ? 'bg-green-50 text-green-700 border-green-200' : 'bg-gray-100 text-gray-600 border-gray-200'}`}
+              className={`rounded-sm px-3 py-1 text-[11px] font-semibold uppercase border ${mfaEnabled ? 'bg-green-50 text-green-700 border-green-200' : 'bg-gray-100 text-gray-600 border-gray-200'}`}
             >
               {mfaEnabled ? 'Enabled' : 'Disabled'}
             </span>

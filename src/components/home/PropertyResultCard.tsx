@@ -33,24 +33,24 @@ export function PropertyResultCard({ listing }: Props) {
   return (
     <Link
       to={`/listing/${listing.id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-[var(--zeni-black)]/10 bg-white transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--zeni-green)]"
+      className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--zeni-black)]/5">
+      <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
         <img
           src={primaryImage(listing)}
           alt={listing.title || 'Property'}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-[400ms] group-hover:scale-[1.03]"
         />
         {listing.verified && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[var(--zeni-green)] shadow-sm">
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-pill border border-accent-line bg-white/95 px-3 py-1 text-xs font-medium text-ink backdrop-blur-sm">
             <svg
               viewBox="0 0 24 24"
-              className="h-3 w-3"
+              className="h-3.5 w-3.5 text-[var(--color-accent)]"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.5"
+              strokeWidth="2.25"
               aria-hidden="true"
             >
               <path d="M5 12l4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -60,17 +60,17 @@ export function PropertyResultCard({ listing }: Props) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <div className="text-lg font-semibold text-[var(--zeni-black)]">
+      <div className="flex flex-1 flex-col p-5">
+        <div className="tabular text-xl font-semibold tracking-[-0.01em] text-ink">
           {formatKesPrice(listing.price, isRental)}
         </div>
-        <div className="mt-1 line-clamp-1 text-sm font-medium text-[var(--zeni-black)]/85">
+        <h3 className="mt-1.5 line-clamp-1 text-base font-medium text-ink">
           {listing.title || 'Property'}
-        </div>
-        <div className="mt-0.5 text-sm text-[var(--zeni-black)]/50">{locationLabel(listing)}</div>
+        </h3>
+        <div className="mt-1 text-sm text-[var(--color-text-muted)]">{locationLabel(listing)}</div>
 
         {facts.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--zeni-black)]/8 pt-3 text-xs text-[var(--zeni-black)]/55">
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-sm text-[var(--color-text-secondary)]">
             {facts.map((fact) => (
               <span key={fact}>{fact}</span>
             ))}

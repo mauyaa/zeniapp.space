@@ -57,7 +57,7 @@ function SidebarItem({ icon: Icon, label, to, active, badge }: SidebarItemProps)
           <span className="absolute -top-0.5 right-0 w-2 h-2 bg-orange-500 rounded-full border-2 border-white animate-pulse" />
         )}
       </div>
-      <span className="text-[11px] font-bold uppercase tracking-[0.15em] hidden lg:block">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.15em] hidden lg:block">
         {label}
       </span>
     </NavLink>
@@ -154,7 +154,7 @@ export function UserLayout() {
             to="/app/home"
             className="px-6 mb-12 flex items-center gap-3 justify-center lg:justify-start"
           >
-            <span className="text-3xl font-serif font-bold tracking-tight text-black">
+            <span className="text-3xl font-serif font-semibold tracking-tight text-black">
               ZENI<span className="text-green-500">.</span>
             </span>
           </NavLink>
@@ -178,7 +178,7 @@ export function UserLayout() {
             className="w-full flex items-center gap-4 px-4 py-3 rounded-lg text-black/60 hover:bg-black/5 hover:text-black transition-all mb-2"
           >
             <LogOut className="w-5 h-5 flex-shrink-0" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.15em] hidden lg:block">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] hidden lg:block">
               Log out
             </span>
           </button>
@@ -187,7 +187,7 @@ export function UserLayout() {
               {initial}
             </div>
             <div className="hidden lg:block min-w-0">
-              <p className="text-xs font-bold text-black uppercase tracking-wide truncate">
+              <p className="text-xs font-semibold text-black uppercase tracking-wide truncate">
                 {displayName}
               </p>
             </div>
@@ -202,7 +202,7 @@ export function UserLayout() {
       >
         <header className="h-16 bg-white border-b border-black/10 flex items-center justify-between px-6 lg:px-8 flex-shrink-0 z-20 gap-8">
           {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-black/50 flex-shrink-0">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50 flex-shrink-0">
             <span>Workspace</span>
             <ChevronRight className="w-3 h-3" />
             <span className="text-black">{activeLabel}</span>

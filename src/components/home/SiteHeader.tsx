@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+/** Four links maximum, then one primary CTA. */
 const NAV = [
   { label: 'For rent', to: '/explore?purpose=rent' },
   { label: 'For sale', to: '/explore?purpose=buy' },
   { label: 'Map', to: '/map' },
-  { label: 'Areas', to: '/#areas' },
+  { label: 'For agents', to: '/agentlogin' },
 ];
 
 export function SiteHeader() {
@@ -21,42 +22,40 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors ${
-        scrolled
-          ? 'border-b border-[var(--zeni-black)]/10 bg-white/95 backdrop-blur'
-          : 'border-b border-transparent bg-white'
+      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-[12px] transition-colors duration-200 ${
+        scrolled ? 'border-b border-line' : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-        <Link to="/" aria-label="Zeni home" className="text-2xl font-bold tracking-tight">
-          <span className="text-[var(--zeni-black)]">ZENI</span>
-          <span className="text-[var(--zeni-green)]">.</span>
+      <div className="mx-auto flex h-[73px] max-w-container items-center justify-between px-6">
+        <Link to="/" aria-label="Zeni home" className="text-xl font-semibold tracking-[-0.02em]">
+          <span className="text-ink">ZENI</span>
+          <span className="text-[var(--color-accent)]">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {NAV.map((item) => (
             <Link
               key={item.label}
               to={item.to}
-              className="text-sm text-[var(--zeni-black)]/70 transition-colors hover:text-[var(--zeni-black)]"
+              className="text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           <Link
             to="/login"
-            className="text-sm text-[var(--zeni-black)]/70 transition-colors hover:text-[var(--zeni-black)]"
+            className="text-sm font-medium text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink"
           >
             Log in
           </Link>
           <Link
             to="/register"
-            className="rounded-lg bg-[var(--zeni-green)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="rounded-md bg-ink px-[18px] py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
           >
-            Sign up free
+            Create a free account
           </Link>
         </div>
 
@@ -65,14 +64,15 @@ export function SiteHeader() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-label="Toggle menu"
-          className="md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
         >
           <svg
             viewBox="0 0 24 24"
-            className="h-6 w-6 text-[var(--zeni-black)]"
+            className="h-6 w-6 text-ink"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.75"
+            aria-hidden="true"
           >
             {open ? (
               <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -84,27 +84,31 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-[var(--zeni-black)]/10 bg-white px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Mobile">
+        <div className="border-t border-line bg-white px-6 py-5 md:hidden">
+          <nav className="flex flex-col gap-4" aria-label="Mobile">
             {NAV.map((item) => (
               <Link
                 key={item.label}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="text-sm text-[var(--zeni-black)]/75"
+                className="py-1 text-sm font-medium text-[var(--color-text-secondary)]"
               >
                 {item.label}
               </Link>
             ))}
-            <Link to="/login" onClick={() => setOpen(false)} className="text-sm">
+            <Link
+              to="/login"
+              onClick={() => setOpen(false)}
+              className="py-1 text-sm font-medium text-[var(--color-text-secondary)]"
+            >
               Log in
             </Link>
             <Link
               to="/register"
               onClick={() => setOpen(false)}
-              className="rounded-lg bg-[var(--zeni-green)] px-4 py-2.5 text-center text-sm font-medium text-white"
+              className="rounded-md bg-ink px-[18px] py-3 text-center text-sm font-medium text-white"
             >
-              Sign up free
+              Create a free account
             </Link>
           </nav>
         </div>
