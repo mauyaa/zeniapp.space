@@ -840,14 +840,12 @@ export function ZeniLanding() {
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Outfit:wght@400;500&family=Space+Mono:wght@400;700&display=swap');
+        /* Brand colour tokens now live globally in src/styles/theme.css so every
+           route can use them; only this page's ring geometry stays local. */
         :root {
           --ring-width: 180px;
           --ring-height: 250px;
           --radius: 320px;
-          --zeni-black: #0a0a0a;
-          --zeni-green: #059669;
-          --zeni-orange: #FF4500;
-          --zeni-white: #fcfcfc;
           --active-color: var(--zeni-green);
         }
         .font-sans { font-family: 'Inter', sans-serif; }

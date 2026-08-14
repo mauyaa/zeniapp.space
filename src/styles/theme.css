@@ -22,6 +22,16 @@
   --color-green: #004d40;
   --color-orange: #ff4f00;
   --font-mono-zeni: 'Space Mono', monospace;
+
+  /* Zeni brand tokens.
+     These were previously declared inside ZeniLanding's scoped <style> block,
+     so any page that was not the landing page resolved them to nothing and
+     rendered transparent buttons. They are global design tokens — keep them
+     here so every route can use them. */
+  --zeni-black: #0a0a0a;
+  --zeni-green: #059669;
+  --zeni-orange: #ff4500;
+  --zeni-white: #fcfcfc;
 }
 
 [data-theme='dark'] {

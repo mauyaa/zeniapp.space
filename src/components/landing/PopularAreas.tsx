@@ -26,12 +26,12 @@ export function PopularAreas() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest zeni-orange-text line-below mb-4 inline-block">
-              Areas
-            </span>
-            <h2 className="mt-6 text-4xl md:text-5xl font-light tracking-tight text-[var(--zeni-black)]">
-              Popular <span className="font-medium">neighbourhoods.</span>
+            <h2 className="font-sans text-2xl font-semibold tracking-tight text-[var(--zeni-black)] sm:text-3xl">
+              Popular neighbourhoods
             </h2>
+            <p className="mt-1 text-sm text-[var(--zeni-black)]/55">
+              Browse verified homes area by area.
+            </p>
           </div>
           <div className="flex gap-1" role="group" aria-label="Rent or buy">
             {TABS.map((tab) => {
