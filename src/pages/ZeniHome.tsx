@@ -9,7 +9,7 @@ import { TrustBand } from '../components/home/TrustBand';
 import { Segments } from '../components/home/Segments';
 import { PopularAreas } from '../components/home/PopularAreas';
 import { ClosingCta } from '../components/home/ClosingCta';
-import { Section, Eyebrow } from '../components/ds';
+import { Section, EyebrowNumbered } from '../components/ds';
 import { FAQS } from './constants';
 
 /** Single-open accordion; the chevron rotates rather than the row jumping. */
@@ -17,8 +17,8 @@ function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <Section id="faq" width="narrow">
-      <Eyebrow>FAQ</Eyebrow>
+    <Section id="faq" width="narrow" tone="bone">
+      <EyebrowNumbered index="07">FAQ</EyebrowNumbered>
       <h2 className="mt-4">Common questions</h2>
 
       <dl className="mt-10 border-t border-line">

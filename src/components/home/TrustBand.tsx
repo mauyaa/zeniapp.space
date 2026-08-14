@@ -1,5 +1,5 @@
 import React from 'react';
-import { Section, Eyebrow, Card } from '../ds';
+import { Section, EyebrowNumbered, Card } from '../ds';
 
 const POINTS = [
   {
@@ -38,8 +38,8 @@ function ShieldIcon() {
 
 export function TrustBand() {
   return (
-    <Section id="trust">
-      <Eyebrow>Trust &amp; safety</Eyebrow>
+    <Section id="trust" tone="bone">
+      <EyebrowNumbered index="04">Trust &amp; safety</EyebrowNumbered>
       <h2 className="mt-4">Built to stop scams before they reach you</h2>
       <p className="mt-4 max-w-prose text-[var(--color-text-secondary)]">
         Most property fraud in Kenya starts with a fake listing or a fake agent. We check both.

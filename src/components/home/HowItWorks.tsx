@@ -1,5 +1,5 @@
 import React from 'react';
-import { Section, Eyebrow } from '../ds';
+import { Section, EyebrowNumbered } from '../ds';
 
 const STEPS = [
   {
@@ -26,8 +26,8 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" tone="subtle">
-      <Eyebrow>How it works</Eyebrow>
+    <Section id="how-it-works" tone="bone">
+      <EyebrowNumbered index="02">How it works</EyebrowNumbered>
       <h2 className="mt-4">Four steps to your next home</h2>
 
       <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

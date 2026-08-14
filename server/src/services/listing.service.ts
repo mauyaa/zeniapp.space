@@ -460,6 +460,24 @@ export function getListing(id: string) {
   return ListingModel.findById(id).populate('agentId', 'name role').lean();
 }
 
+/**
+ * Published listings for the XML sitemap.
+ *
+ * The static public/sitemap.xml covers the fixed pages but no listings, so
+ * individual property pages were never submitted for indexing — the pages most
+ * likely to match what someone actually searches for.
+ */
+export function getSitemapListings(limit = 5000) {
+  return ListingModel.find({
+    status: 'live',
+    title: { $not: /^Zeni Support$/i },
+  })
+    .select('_id updatedAt')
+    .sort({ updatedAt: -1 })
+    .limit(limit)
+    .lean();
+}
+
 /** Statuses a listing must be in before anyone outside the owner/admin can read it. */
 const PUBLICLY_VISIBLE_STATUSES = ['live'];
 

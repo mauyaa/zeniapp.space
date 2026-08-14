@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useFeaturedListings } from '../../hooks/useFeaturedListings';
 import { PropertyResultCard } from './PropertyResultCard';
-import { Section, Eyebrow } from '../ds';
+import { Section, EyebrowNumbered } from '../ds';
 
 function CardSkeleton() {
   return (
@@ -24,7 +24,7 @@ export function FeaturedListings() {
     <Section id="listings">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Eyebrow>Listings</Eyebrow>
+          <EyebrowNumbered index="01">Listings</EyebrowNumbered>
           <h2 className="mt-4">Verified homes, available now</h2>
           {total !== null && total > 0 && (
             <p className="micro-caption mt-3">

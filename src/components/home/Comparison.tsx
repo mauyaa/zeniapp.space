@@ -1,5 +1,5 @@
 import React from 'react';
-import { Section, Eyebrow } from '../ds';
+import { Section, EyebrowNumbered } from '../ds';
 
 const ROWS: { label: string; zeni: string; other: string }[] = [
   { label: 'Listing reviewed before it appears', zeni: 'yes', other: 'No' },
@@ -30,7 +30,7 @@ function Check() {
 export function Comparison() {
   return (
     <Section id="compare">
-      <Eyebrow>Why it&apos;s different</Eyebrow>
+      <EyebrowNumbered index="03">Why it&apos;s different</EyebrowNumbered>
       <h2 className="mt-4">Compared with classifieds and WhatsApp groups</h2>
 
       <div className="mt-10 overflow-x-auto">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Section, Eyebrow, Card } from '../ds';
+import { Section, EyebrowNumbered, Card } from '../ds';
 
 const SEGMENTS = [
   {
@@ -25,8 +25,8 @@ const SEGMENTS = [
 
 export function Segments() {
   return (
-    <Section id="segments" tone="subtle">
-      <Eyebrow>Who it&apos;s for</Eyebrow>
+    <Section id="segments">
+      <EyebrowNumbered index="05">Who it&apos;s for</EyebrowNumbered>
       <h2 className="mt-4">Built for both sides of the deal</h2>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">

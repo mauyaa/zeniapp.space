@@ -49,7 +49,8 @@ export function Section({
   id?: string;
   children: React.ReactNode;
   width?: 'container' | 'narrow' | 'prose';
-  tone?: 'default' | 'subtle';
+  /** `bone` is the warm, grained surface used for story sections. */
+  tone?: 'default' | 'subtle' | 'bone';
   className?: string;
 }) {
   const maxWidth = {
@@ -64,11 +65,27 @@ export function Section({
       className={clsx(
         'scroll-mt-24 py-16 md:py-[120px]',
         tone === 'subtle' && 'bg-subtle',
+        tone === 'bone' && 'surface-bone grain border-y border-[var(--color-bone-border)]',
         className
       )}
     >
       <div className={clsx('mx-auto px-6', maxWidth)}>{children}</div>
     </section>
+  );
+}
+
+/**
+ * Eyebrow with a track number, set like the liner notes on a sleeve.
+ * Gives a run of sections an audible count rather than a flat repeat.
+ */
+export function EyebrowNumbered({ index, children }: { index: string; children: React.ReactNode }) {
+  return (
+    <div className="eyebrow eyebrow-numbered">
+      <span className="idx" aria-hidden="true">
+        {index}
+      </span>
+      <span>{children}</span>
+    </div>
   );
 }
 

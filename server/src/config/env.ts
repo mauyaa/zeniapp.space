@@ -41,6 +41,8 @@ export const env = {
   corsOrigin:
     process.env.CORS_ORIGIN ||
     'http://localhost:5173,http://localhost:4173,http://localhost:5175,capacitor://localhost',
+  /** Canonical public origin, used to build absolute URLs in the sitemap. */
+  publicSiteUrl: (process.env.PUBLIC_SITE_URL || 'https://zeniapp.space').replace(/\/$/, ''),
   nodeEnv,
   enableCrons: parseBoolean(process.env.ENABLE_CRONS, nodeEnv === 'production'),
   trustProxy: parseTrustProxy(process.env.TRUST_PROXY),

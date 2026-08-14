@@ -12,6 +12,30 @@ export interface AuthRequest extends Request {
   requestId?: string;
 }
 
+/**
+ * Populates `req.user` when a valid token is present, and continues anonymously
+ * when it is not.
+ *
+ * For public routes that show more to the right person — an agent opening their
+ * own unpublished listing, an admin reviewing one — without turning the route
+ * into an authenticated one. A bad or expired token is treated as anonymous
+ * rather than rejected, so it can never make a public page fail to load.
+ */
+export async function optionalAuth(req: AuthRequest, _res: Response, next: NextFunction) {
+  const header = req.headers.authorization;
+  if (!header?.startsWith('Bearer ')) return next();
+  try {
+    const payload = jwt.verify(header.slice(7), env.jwtSecret) as { sub: string };
+    const user = await UserModel.findById(payload.sub);
+    if (user && user.status !== 'banned' && user.status !== 'suspended') {
+      req.user = user;
+    }
+  } catch {
+    // fall through as anonymous
+  }
+  next();
+}
+
 export async function auth(req: AuthRequest, res: Response, next: NextFunction) {
   const header = req.headers.authorization;
   if (!header?.startsWith('Bearer '))
