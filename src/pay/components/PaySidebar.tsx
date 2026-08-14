@@ -2,16 +2,6 @@ import React from 'react';
 import { ZeniMark } from '../../components/brand/ZeniMark';
 import { NavLink, Link } from 'react-router-dom';
 import { LayoutDashboard, CreditCard, List, User, LogOut, ShieldCheck } from 'lucide-react';
-
-function ZeniLogo({ className }: { className?: string }) {
-  return (
-    <div
-      className={`flex items-center justify-center rounded-lg bg-emerald-800 ${className ?? 'w-10 h-10'}`}
-    >
-      <ShieldCheck className="w-5 h-5 text-white" strokeWidth={2.5} />
-    </div>
-  );
-}
 import { usePayAuth } from '../PayAuthContext';
 
 type NavItem = {
@@ -52,15 +42,11 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
       <div>
         <Link
           to="/pay/dashboard"
-          className="px-6 mb-12 flex items-start gap-3 hover:opacity-90 transition-opacity"
+          onClick={onClose}
+          aria-label="Zeni payments dashboard"
+          className="mx-6 mb-12 inline-flex transition-opacity hover:opacity-80"
         >
-          <ZeniLogo className="w-10 h-10 shrink-0" />
-          <div>
-            <ZeniMark size={32} title="Zeni" className="text-white" />
-            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] block mt-1 text-zinc-500">
-              SECURE GATEWAY
-            </span>
-          </div>
+          <ZeniMark size={40} className="text-white" />
         </Link>
 
         <nav className="space-y-1 px-3">
@@ -141,6 +127,15 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
 
   return (
     <>
+      {!open && (
+        <Link
+          to="/pay/dashboard"
+          aria-label="Zeni payments dashboard"
+          className="fixed right-[4.5rem] top-[26px] z-30 inline-flex text-white transition-opacity hover:opacity-80 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 lg:hidden"
+        >
+          <ZeniMark size={24} className="text-white" />
+        </Link>
+      )}
       {open && (
         <button
           type="button"

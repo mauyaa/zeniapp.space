@@ -5,6 +5,7 @@ import { Map as MapIcon, List } from 'lucide-react';
 import { PropertyMap } from '../components/PropertyMap';
 import { PropertyCard } from '../components/PropertyCard';
 import { SearchBar, type SearchBarFilters } from '../components/SearchBar';
+import { ZeniMark } from '../components/brand/ZeniMark';
 
 /** The API sorts newest-first and takes no sort argument, so price is sorted here. */
 type SortOption = 'newest' | 'price_asc' | 'price_desc';
@@ -260,11 +261,13 @@ export function PropertyListingsPage() {
       <header className="bg-white/90 backdrop-blur-xl border-b border-gray-200 z-20 flex-shrink-0">
         <div className="max-w-[1920px] mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex flex-col gap-0.5">
-            <div className="text-2xl font-semibold tracking-tight leading-none cursor-pointer">
-              <Link to="/" className="hover:opacity-90 transition-opacity" aria-label="Zeni Home">
-                ZENI<span className="text-[var(--zeni-green)]">.</span>
-              </Link>
-            </div>
+            <Link
+              to="/"
+              className="w-fit text-[var(--zeni-black)] transition-opacity hover:opacity-90"
+              aria-label="Zeni home"
+            >
+              <ZeniMark size={36} />
+            </Link>
             <span className="text-[10px] sm:text-[11px] font-sans font-extralight uppercase tracking-[0.25em] text-[var(--zeni-black)]/70">
               Real Estate System
             </span>

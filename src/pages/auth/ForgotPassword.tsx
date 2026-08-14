@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 import { forgotPassword } from '../../lib/api';
 
 export function ForgotPasswordPage() {
@@ -34,13 +35,22 @@ export function ForgotPasswordPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900 flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-md space-y-8">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-black transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back
-        </button>
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-black transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
+          <Link
+            to="/"
+            aria-label="Zeni home"
+            className="inline-flex text-black transition-opacity hover:opacity-80"
+          >
+            <ZeniMark size={44} title="Zeni" className="text-black" />
+          </Link>
+        </div>
 
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">

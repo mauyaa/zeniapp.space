@@ -28,6 +28,8 @@ server/verify_restore.json
 .vscode/*
 !.vscode/extensions.json
 .idea
+.claude/
+.codex/
 .DS_Store
 *.suo
 *.ntvs*

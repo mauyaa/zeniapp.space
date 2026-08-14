@@ -9,6 +9,7 @@ import { prefetchRoute } from '../../lib/prefetch';
 import { ApiError } from '../../types/api';
 
 import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 
 type RoleTab = 'user' | 'agent' | 'admin';
 
@@ -186,11 +187,8 @@ export function LoginPage({
           Restricted Area
         </span>
 
-        <div
-          className="mb-10 flex items-baseline text-[48px] font-semibold tracking-tight"
-          style={{ letterSpacing: '-3px' }}
-        >
-          ZENI<span className="ml-0.5 text-[54px] leading-none text-green-500">.</span>
+        <div className="mb-10">
+          <ZeniMark size={64} title="Zeni" className="text-black" />
         </div>
 
         <form
@@ -319,11 +317,11 @@ export function LoginPage({
   const agentSecureLayout = (
     <div className="flex h-screen w-screen flex-col overflow-y-auto overflow-x-hidden md:flex-row md:overflow-hidden font-outfit">
       {/* Left: Brand & context (black) */}
-      <div className="flex flex-1 flex-col justify-between bg-black p-6 text-white md:p-[60px]">
+      <div className="flex flex-1 flex-col bg-black p-6 text-white md:p-[60px]">
         <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-red-500">
           Internal System Access
         </div>
-        <div>
+        <div className="my-auto">
           <h1
             className="m-0 text-[clamp(40px,8vw,100px)] font-semibold leading-[0.85] tracking-[-4px]"
             style={{ letterSpacing: '-4px' }}
@@ -336,7 +334,6 @@ export function LoginPage({
             Listings | Leads | Messages
           </p>
         </div>
-        <div className="font-mono text-[10px] tracking-wide text-zinc-600">ZENI_CORE_AUTH_v2.6</div>
       </div>
 
       {/* Right: Form (white) */}
@@ -348,8 +345,8 @@ export function LoginPage({
             aria-busy={loading}
             aria-describedby={error ? 'login-error' : undefined}
           >
-            <div className="mb-10 flex items-baseline text-[28px] font-semibold tracking-tight">
-              ZENI<span className="text-[32px] leading-none text-green-500">.</span>
+            <div className="mb-10">
+              <ZeniMark size={48} title="Zeni" className="text-black" />
             </div>
 
             <div className="mb-12">

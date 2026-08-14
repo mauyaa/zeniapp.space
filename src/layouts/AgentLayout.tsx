@@ -80,10 +80,13 @@ export function AgentLayout() {
       <aside className="hidden xl:flex w-64 flex-col justify-between border-r border-black/10 bg-white py-6 z-20 flex-shrink-0">
         <div>
           <div className="px-6 mb-12">
-            <ZeniMark size={36} title="Zeni" className="text-ink" />
-            <span className="text-[9px] font-semibold uppercase tracking-widest block mt-1 text-black/60">
-              Partner Portal
-            </span>
+            <NavLink
+              to="/agent/dashboard"
+              aria-label="Zeni agent dashboard"
+              className="inline-flex transition-opacity hover:opacity-80"
+            >
+              <ZeniMark size={36} className="text-ink" />
+            </NavLink>
           </div>
 
           <nav className="space-y-1 px-3" aria-label="Main sidebar navigation">
@@ -143,10 +146,19 @@ export function AgentLayout() {
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Header — white, breadcrumb + search + bell + Create Listing */}
         <header className="h-16 bg-white border-b border-black/10 flex items-center justify-between px-6 lg:px-8 flex-shrink-0">
-          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50">
-            <span>Workspace</span>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-black">{routeMeta.title}</span>
+          <div className="flex min-w-0 items-center gap-3">
+            <NavLink
+              to="/agent/dashboard"
+              aria-label="Zeni agent dashboard"
+              className="inline-flex flex-shrink-0 transition-opacity hover:opacity-80 xl:hidden"
+            >
+              <ZeniMark size={26} className="text-ink" />
+            </NavLink>
+            <div className="flex min-w-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/50">
+              <span>Workspace</span>
+              <ChevronRight className="w-3 h-3 flex-shrink-0" />
+              <span className="truncate text-black">{routeMeta.title}</span>
+            </div>
           </div>
 
           <div className="flex items-center gap-3">

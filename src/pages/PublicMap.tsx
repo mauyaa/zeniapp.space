@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PropertyMap } from '../components/PropertyMap';
+import { ZeniMark } from '../components/brand/ZeniMark';
 import { Map as MapIcon, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthProvider';
 import { searchListings, type ListingCard } from '../lib/api/listings';
@@ -152,9 +153,7 @@ export function PublicMapPage() {
     <div className="min-h-screen bg-white text-slate-900">
       <header className="flex items-center justify-between px-6 h-16 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="flex items-center gap-3">
-          <div className="text-2xl font-semibold tracking-tight">
-            ZENI<span className="text-green-500">.</span>
-          </div>
+          <ZeniMark size={36} title="Zeni" className="text-slate-900" />
           <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400 hidden sm:inline-block">
             Public Map Preview
           </span>

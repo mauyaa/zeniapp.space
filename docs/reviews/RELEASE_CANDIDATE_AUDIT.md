@@ -16,7 +16,7 @@ alert routing is proven, CSP is validated, and payment readiness is verified.
 
 | Item | Finding | Release impact |
 | --- | --- | --- |
-| Release branch | `codex/local-pc-release-certification` | Current local-source branch. |
+| Release branch | `release/local-pc-release-certification` | Current local-source branch. |
 | Reviewed P0 checkpoint | `357b3f8aabab54acb422c40fae1c4d2c99dcd652` | Used as the safe baseline after local triage. |
 | Original dirty workspace backup | `.release-backups/local-pc-source-20260604-115514` | Preserved before cleanup; do not delete. |
 | Pre-clean backup | `.release-backups/clean-rc-prep-20260604-122245` | Captures the dirty tree immediately before reset/clean. |
@@ -233,14 +233,14 @@ The local-source preservation and branch preparation steps have been completed:
 # Preserved local source-of-truth backups:
 # .release-backups/local-pc-source-20260604-115514
 # .release-backups/clean-rc-prep-20260604-122245
-git switch codex/local-pc-release-certification
+git switch release/local-pc-release-certification
 # Unsafe/regressive, generated/runtime, and unrelated changes were excluded after classification.
 ```
 
 Remaining external release procedure:
 
 ```powershell
-git push -u origin codex/local-pc-release-certification
+git push -u origin release/local-pc-release-certification
 # Require green CI on the exact pushed SHA.
 # Deploy that exact SHA to staging.
 # Execute STAGING_CERTIFICATION_PLAN.md and attach evidence.

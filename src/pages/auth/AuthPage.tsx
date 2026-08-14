@@ -249,7 +249,11 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
         <div aria-hidden="true" className="zeni-diagonals-on-dark absolute inset-0 z-0" />
 
         <div className="relative z-10">
-          <Link to="/" className="inline-flex hover:opacity-80 transition-opacity">
+          <Link
+            to="/"
+            aria-label="Zeni home"
+            className="inline-flex hover:opacity-80 transition-opacity"
+          >
             <ZeniMark size={44} title="Zeni" className="text-white" />
           </Link>
         </div>
@@ -286,6 +290,16 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
       {/* RIGHT PANEL: Auth Forms */}
       <div className="w-full md:w-[55%] flex flex-col justify-center items-center relative bg-white border-l border-zinc-100 overflow-y-auto min-h-svh">
         <div className="w-full max-w-md px-10 py-12">
+          <div className="mb-10 flex justify-center md:hidden">
+            <Link
+              to="/"
+              aria-label="Zeni home"
+              className="inline-flex text-ink transition-opacity hover:opacity-80"
+            >
+              <ZeniMark size={48} title="Zeni" className="text-ink" />
+            </Link>
+          </div>
+
           <div className="mb-12 text-center md:text-left">
             <span className="eyebrow mb-3 block">{isLogin ? 'Log in' : 'Sign up'}</span>
             <h1 className="text-[2rem] font-semibold tracking-[-0.02em] text-ink">

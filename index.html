@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" href="/brand/zeni-mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="manifest" href="/manifest.json" />
@@ -21,10 +21,7 @@
     <meta property="og:site_name" content="Zeni" />
     <meta property="og:locale" content="en_KE" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Houses & Apartments for Rent and Sale in Nairobi | Zeni"
-    />
+    <meta name="twitter:title" content="Houses & Apartments for Rent and Sale in Nairobi | Zeni" />
     <meta
       name="twitter:description"
       content="Every listing checked. Every agent ID-verified. Search verified homes across Nairobi — free."
@@ -65,7 +62,7 @@
   </head>
   <body>
     <div id="root">
-      <!-- Shown until React mounts; prevents white screen on reload. Matches ZeniLoading component. -->
+      <!-- Shown until React mounts; prevents white screen on reload. Matches ZeniLoading. -->
       <div
         class="zeni-load-root"
         style="
@@ -85,144 +82,15 @@
         aria-live="polite"
         aria-label="Loading"
       >
-        <div
-          style="
-            position: relative;
-            width: 400px;
-            height: 400px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-          "
-        >
-          <div
-            style="
-              position: absolute;
-              z-index: 10;
-              font-size: 56px;
-              font-weight: 900;
-              letter-spacing: -3px;
-              color: #000;
-              display: flex;
-              align-items: baseline;
-              background: #fff;
-              padding: 10px;
-            "
-          >
-            ZENI<span style="color: #22c55e; font-size: 64px; line-height: 0; margin-left: 2px"
-              >.</span
-            >
-          </div>
-          <div style="width: 300px; height: 300px; position: relative; z-index: 1">
-            <div
-              style="
-                width: 6px;
-                height: 100px;
-                position: absolute;
-                left: 30%;
-                background: #22c55e;
-                animation: zeni-move-h 2s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
-                opacity: 0.8;
-              "
-            ></div>
-            <div
-              style="
-                width: 6px;
-                height: 120px;
-                position: absolute;
-                top: 40%;
-                transform: rotate(90deg);
-                background: #000;
-                animation: zeni-move-v 2.5s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
-                opacity: 0.6;
-              "
-            ></div>
-            <div
-              style="
-                position: absolute;
-                top: 15%;
-                left: 15%;
-                width: 24px;
-                height: 24px;
-                background: #000;
-                animation: zeni-rot 2s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
-              "
-            ></div>
-            <div
-              style="
-                position: absolute;
-                bottom: 20%;
-                right: 20%;
-                width: 20px;
-                height: 20px;
-                border-radius: 50%;
-                background: #22c55e;
-                animation: zeni-scale 1.5s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
-              "
-            ></div>
-          </div>
-        </div>
+        <img
+          src="/brand/zeni-mark.png"
+          alt=""
+          width="112"
+          height="112"
+          style="width: 112px; height: 112px; object-fit: contain"
+        />
       </div>
     </div>
-    <style>
-      @keyframes zeni-move-h {
-        0% {
-          top: -50%;
-          opacity: 0;
-        }
-        30% {
-          opacity: 1;
-        }
-        70% {
-          opacity: 1;
-        }
-        100% {
-          top: 120%;
-          opacity: 0;
-        }
-      }
-      @keyframes zeni-move-v {
-        0% {
-          left: -50%;
-          opacity: 0;
-        }
-        30% {
-          opacity: 1;
-        }
-        70% {
-          opacity: 1;
-        }
-        100% {
-          left: 120%;
-          opacity: 0;
-        }
-      }
-      @keyframes zeni-rot {
-        0% {
-          transform: rotate(0deg);
-        }
-        50% {
-          transform: rotate(180deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes zeni-scale {
-        0% {
-          scale: 1;
-          opacity: 0.5;
-        }
-        50% {
-          scale: 2.2;
-          opacity: 1;
-        }
-        100% {
-          scale: 1;
-          opacity: 0.5;
-        }
-      }
-    </style>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

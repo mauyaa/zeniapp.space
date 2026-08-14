@@ -1,7 +1,7 @@
 # Local Source Change Classification
 
 Date: 2026-06-04 (Africa/Nairobi)
-Branch: `codex/local-pc-release-certification`
+Branch: `release/local-pc-release-certification`
 Preserved backup: `.release-backups/local-pc-source-20260604-115514`
 Pre-clean backup: `.release-backups/clean-rc-prep-20260604-122245`
 

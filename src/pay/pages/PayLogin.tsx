@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AlertCircle, Lock, ArrowLeft } from 'lucide-react';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 import { usePayAuth } from '../PayAuthContext';
 
 export function PayLogin() {
@@ -92,15 +93,10 @@ export function PayLogin() {
 
             <Link
               to="/"
-              className="flex items-center gap-2 transition-opacity hover:opacity-80"
+              className="inline-flex text-[#1c1917] transition-opacity hover:opacity-80"
               aria-label="Go to Zeni landing page"
             >
-              <div className="flex h-6 w-6 items-center justify-center rounded-sm bg-[#0f5132]">
-                <div className="h-2 w-2 rounded-full bg-white" />
-              </div>
-              <span className="text-lg font-semibold tracking-tight text-[#1c1917]">
-                ZENI<span className="text-green-500">.</span>
-              </span>
+              <ZeniMark size={40} title="Zeni" className="text-[#1c1917]" />
             </Link>
           </div>
 

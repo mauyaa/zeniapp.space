@@ -1,14 +1,11 @@
 # Brand assets
 
-## zeni-mark
+## `zeni-mark.png`
 
-Drop the master logo file here as **`zeni-mark.svg`** (preferred) or
-`zeni-mark.png` at 512×512 with a transparent background.
+This is the transparent master mark supplied for the product. Keep the file
+name stable because it is used by the shared React logo component, the initial
+HTML loading screen, the favicon, and the web app manifest.
 
-Once the file is present, point `src/components/brand/ZeniMark.tsx` at it. Until
-then that component draws a vector reconstruction of the mark, which is a close
-stand-in but is not the original artwork.
-
-Prefer SVG: it stays sharp at every size, recolours with `currentColor`, and is
-a fraction of the weight of a PNG at the sizes used in the nav and on the
-auth screens.
+`src/components/brand/ZeniMark.tsx` applies the PNG as a CSS mask. That keeps
+the exact supplied silhouette while allowing each surface to recolour it with
+`currentColor` for light and dark backgrounds.

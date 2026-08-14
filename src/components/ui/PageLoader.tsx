@@ -1,5 +1,5 @@
-import React from 'react';
 import { Loader2 } from 'lucide-react';
+import { ZeniMark } from '../brand/ZeniMark';
 import { cn } from '../../utils/cn';
 
 interface PageLoaderProps {
@@ -30,14 +30,7 @@ export function PageLoader({
       aria-live="polite"
       aria-label={message}
     >
-      {fullPage && (
-        <div
-          className="text-2xl font-semibold tracking-tight text-zeni-foreground dark:text-white mb-2"
-          aria-hidden="true"
-        >
-          ZENI<span className="text-green-500">.</span>
-        </div>
-      )}
+      {fullPage && <ZeniMark size={56} className="mb-2 text-zeni-foreground dark:text-white" />}
       <div className="relative">
         <Loader2
           className="h-8 w-8 animate-spin text-zeni-muted dark:text-slate-500"
