@@ -38,7 +38,7 @@ export function Segments() {
             </p>
             <Link
               to={segment.to}
-              className="mt-6 text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
+              className="mt-6 inline-flex min-h-[44px] items-center md:min-h-0 text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
             >
               {segment.cta} →
             </Link>

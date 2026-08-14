@@ -37,7 +37,7 @@ export function useListingSEO(listing: ListingSEO | null) {
     const imageUrl = listing.imageUrl?.trim() || undefined;
     const url = typeof window !== 'undefined' ? window.location.href : '';
 
-    document.title = 'Zeni — Where Kenya Lives';
+    document.title = 'Zeni — Verified homes for rent and sale in Nairobi';
 
     // Open Graph
     setOrCreate('meta[property="og:title"]', 'property=og:title', title);
@@ -86,7 +86,7 @@ export function useListingSEO(listing: ListingSEO | null) {
     scriptEl.textContent = JSON.stringify(jsonLd);
 
     return () => {
-      document.title = 'Zeni — Where Kenya Lives';
+      document.title = 'Zeni — Verified homes for rent and sale in Nairobi';
       document.getElementById('listing-jsonld')?.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

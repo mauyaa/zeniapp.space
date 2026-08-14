@@ -8,7 +8,7 @@ export function useDocumentTitle(title: string, options?: { skipSuffix?: boolean
     ? title
     : title
       ? `${title} — Zeni`
-      : 'Zeni — Where Kenya Lives';
+      : 'Zeni — Verified homes for rent and sale in Nairobi';
 
   useEffect(() => {
     const previous = document.title;

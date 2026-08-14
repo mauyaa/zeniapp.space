@@ -5,6 +5,8 @@ import { searchListings, type ListingCard } from '../lib/api/listings';
 import { getPublicSocket, disconnectPublicSocket } from '../lib/publicSocket';
 import { listingThumbUrl } from '../lib/cloudinary';
 import { resolveApiAssetUrl } from '../lib/runtime';
+import { SiteHeader } from '../components/home/SiteHeader';
+import { SiteFooter } from '../components/home/SiteFooter';
 
 const PUBLIC_FEED_KEY =
   (import.meta.env.VITE_PUBLIC_FEED_KEY as string | undefined) || 'public-demo-key';
@@ -144,7 +146,7 @@ export function NeighborhoodPage() {
     }
     el.setAttribute('content', desc);
     return () => {
-      document.title = 'Zeni — Where Kenya Lives';
+      document.title = 'Zeni — Verified homes for rent and sale in Nairobi';
     };
   }, [data?.title, neighborhood, purpose, purposeLabel]);
 
@@ -199,164 +201,174 @@ export function NeighborhoodPage() {
 
   if (!data) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4 px-4 text-center">
-        <p className="text-zinc-600">
-          We don't have a guide for <strong>{neighborhood}</strong> yet.
-        </p>
-        <Link to="/explore" className="text-sm text-emerald-600 underline">
-          Browse all listings
-        </Link>
+      <div className="min-h-screen bg-white">
+        <SiteHeader />
+        <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4 px-4 text-center">
+          <p className="text-[var(--color-text-secondary)]">
+            We don&apos;t have a guide for <strong>{neighborhood}</strong> yet.
+          </p>
+          <Link to="/explore" className="text-sm text-[var(--color-accent)] underline">
+            Browse all listings
+          </Link>
+        </div>
+        <SiteFooter />
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-10">
-      {/* Breadcrumb */}
-      <nav
-        className="flex items-center gap-2 text-xs font-mono text-zinc-400"
-        aria-label="Breadcrumb"
-      >
-        <Link to="/explore" className="hover:text-zinc-700 flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" /> Search
-        </Link>
-        <ChevronRight className="w-3 h-3" />
-        <span className="text-zinc-600">{data.title}</span>
-      </nav>
+    <div className="min-h-screen bg-white">
+      <SiteHeader />
+      <div className="max-w-4xl mx-auto px-6 py-16 space-y-10">
+        {/* Breadcrumb */}
+        <nav
+          className="flex items-center gap-2 text-xs font-mono text-zinc-400"
+          aria-label="Breadcrumb"
+        >
+          <Link to="/explore" className="hover:text-zinc-700 flex items-center gap-1">
+            <ArrowLeft className="w-3.5 h-3.5" /> Search
+          </Link>
+          <ChevronRight className="w-3 h-3" />
+          <span className="text-zinc-600">{data.title}</span>
+        </nav>
 
-      {/* Hero */}
-      <header>
-        <div className="flex items-center gap-2 mb-3">
-          <span
-            className={`px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-md ${purpose === 'buy' ? 'bg-zinc-900 text-white' : 'bg-emerald-600 text-white'}`}
-          >
-            For {purposeLabel}
-          </span>
-          <span className="flex items-center gap-1 text-xs font-mono text-zinc-500">
-            <MapPin className="w-3.5 h-3.5" /> {data.title}, Kenya
-          </span>
-        </div>
-        <h1 className="text-3xl md:text-4xl font-serif font-semibold text-zinc-900 mb-4">
-          {purpose === 'buy' ? 'Buy property' : 'Rent'} in {data.title}
-        </h1>
-        <p className="text-zinc-600 leading-relaxed max-w-2xl">{data.description}</p>
-      </header>
-
-      {/* Listings grid */}
-      <section>
-        <h2 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-4">
-          {loading
-            ? 'Loading listings…'
-            : loadError
-              ? 'Listings unavailable'
-              : `${listings.length} listings in ${data.title} `}
-        </h2>
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="rounded-xl bg-zinc-100 animate-pulse aspect-[4/3]" />
-            ))}
-          </div>
-        ) : loadError ? (
-          <div className="text-center py-16 text-zinc-500 text-sm font-mono">
-            Live listings are temporarily unavailable.{' '}
-            <button
-              type="button"
-              onClick={() => setRefreshTrigger((previous) => previous + 1)}
-              className="text-emerald-600 underline"
+        {/* Hero */}
+        <header>
+          <div className="flex items-center gap-2 mb-3">
+            <span
+              className={`px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-md ${purpose === 'buy' ? 'bg-zinc-900 text-white' : 'bg-emerald-600 text-white'}`}
             >
-              Retry
-            </button>
+              For {purposeLabel}
+            </span>
+            <span className="flex items-center gap-1 text-xs font-mono text-zinc-500">
+              <MapPin className="w-3.5 h-3.5" /> {data.title}, Kenya
+            </span>
           </div>
-        ) : listings.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {listings.map((l) => (
-              <Link
-                key={l.id}
-                to={`/listing/${l.id}`}
-                className="group block rounded-xl overflow-hidden border border-zinc-200 bg-white hover:border-emerald-400 hover:shadow-md transition-all"
-              >
-                <div className="aspect-[4/3] bg-zinc-100 overflow-hidden">
-                  <img
-                    src={listingThumbUrl(resolveApiAssetUrl(l.imageUrl), 400)}
-                    alt={l.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-3">
-                  <p className="text-sm font-semibold text-zinc-800 line-clamp-1">{l.title}</p>
-                  <div className="flex items-center justify-between mt-1">
-                    <span className="text-xs font-mono text-zinc-500 flex items-center gap-1">
-                      <BedDouble className="w-3 h-3" />
-                      {l.beds ?? '?'} bed
-                    </span>
-                    <span className="text-xs font-mono font-semibold text-zinc-800">
-                      {formatCompact(l.price, l.currency || 'KES', l.purpose)}
-                    </span>
-                  </div>
-                  {l.verified && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 mt-1">
-                      <ShieldCheck className="w-3 h-3" /> Verified
-                    </span>
-                  )}
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-16 text-zinc-400 text-sm font-mono">
-            No listings found right now—check back soon or{' '}
-            <Link to="/explore" className="text-emerald-600 underline">
-              browse all
-            </Link>
-            .
-          </div>
-        )}
-        {listings.length > 0 && (
-          <div className="mt-6 text-center">
-            <button
-              onClick={() =>
-                navigate(`/explore?q=${encodeURIComponent(neighborhood || '')}&purpose=${purpose}`)
-              }
-              className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-800 transition-colors"
-            >
-              See all listings in {data.title} <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-      </section>
+          <h1 className="text-3xl md:text-4xl font-serif font-semibold text-zinc-900 mb-4">
+            {purpose === 'buy' ? 'Buy property' : 'Rent'} in {data.title}
+          </h1>
+          <p className="text-zinc-600 leading-relaxed max-w-2xl">{data.description}</p>
+        </header>
 
-      {/* FAQs */}
-      {data.faqs.length > 0 && (
-        <section className="border-t border-zinc-200 pt-8">
-          <h2 className="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-5">
-            Frequently asked questions
+        {/* Listings grid */}
+        <section>
+          <h2 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-4">
+            {loading
+              ? 'Loading listings…'
+              : loadError
+                ? 'Listings unavailable'
+                : `${listings.length} listings in ${data.title} `}
           </h2>
-          <div className="space-y-4">
-            {data.faqs.map((faq, i) => (
-              <div key={i} className="bg-zinc-50 rounded-xl p-5">
-                <p className="font-semibold text-zinc-900 mb-2 text-sm">{faq.q}</p>
-                <p className="text-sm text-zinc-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="rounded-xl bg-zinc-100 animate-pulse aspect-[4/3]" />
+              ))}
+            </div>
+          ) : loadError ? (
+            <div className="text-center py-16 text-zinc-500 text-sm font-mono">
+              Live listings are temporarily unavailable.{' '}
+              <button
+                type="button"
+                onClick={() => setRefreshTrigger((previous) => previous + 1)}
+                className="text-emerald-600 underline"
+              >
+                Retry
+              </button>
+            </div>
+          ) : listings.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {listings.map((l) => (
+                <Link
+                  key={l.id}
+                  to={`/listing/${l.id}`}
+                  className="group block rounded-xl overflow-hidden border border-zinc-200 bg-white hover:border-emerald-400 hover:shadow-md transition-all"
+                >
+                  <div className="aspect-[4/3] bg-zinc-100 overflow-hidden">
+                    <img
+                      src={listingThumbUrl(resolveApiAssetUrl(l.imageUrl), 400)}
+                      alt={l.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-3">
+                    <p className="text-sm font-semibold text-zinc-800 line-clamp-1">{l.title}</p>
+                    <div className="flex items-center justify-between mt-1">
+                      <span className="text-xs font-mono text-zinc-500 flex items-center gap-1">
+                        <BedDouble className="w-3 h-3" />
+                        {l.beds ?? '?'} bed
+                      </span>
+                      <span className="text-xs font-mono font-semibold text-zinc-800">
+                        {formatCompact(l.price, l.currency || 'KES', l.purpose)}
+                      </span>
+                    </div>
+                    {l.verified && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 mt-1">
+                        <ShieldCheck className="w-3 h-3" /> Verified
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16 text-zinc-400 text-sm font-mono">
+              No listings found right now—check back soon or{' '}
+              <Link to="/explore" className="text-emerald-600 underline">
+                browse all
+              </Link>
+              .
+            </div>
+          )}
+          {listings.length > 0 && (
+            <div className="mt-6 text-center">
+              <button
+                onClick={() =>
+                  navigate(
+                    `/explore?q=${encodeURIComponent(neighborhood || '')}&purpose=${purpose}`
+                  )
+                }
+                className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-800 transition-colors"
+              >
+                See all listings in {data.title} <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </section>
-      )}
 
-      {/* Schema JSON-LD for neighborhood page */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            name: `${purposeLabel} in ${data.title} — Zeni`,
-            description: `Browse ${purpose === 'buy' ? 'properties for sale' : 'rentals'} in ${data.title}, Kenya.`,
-            url: typeof window !== 'undefined' ? window.location.href : '',
-          }),
-        }}
-      />
+        {/* FAQs */}
+        {data.faqs.length > 0 && (
+          <section className="border-t border-zinc-200 pt-8">
+            <h2 className="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-5">
+              Frequently asked questions
+            </h2>
+            <div className="space-y-4">
+              {data.faqs.map((faq, i) => (
+                <div key={i} className="bg-zinc-50 rounded-xl p-5">
+                  <p className="font-semibold text-zinc-900 mb-2 text-sm">{faq.q}</p>
+                  <p className="text-sm text-zinc-600 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Schema JSON-LD for neighborhood page */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebPage',
+              name: `${purposeLabel} in ${data.title} — Zeni`,
+              description: `Browse ${purpose === 'buy' ? 'properties for sale' : 'rentals'} in ${data.title}, Kenya.`,
+              url: typeof window !== 'undefined' ? window.location.href : '',
+            }),
+          }}
+        />
+      </div>
+      <SiteFooter />
     </div>
   );
 }

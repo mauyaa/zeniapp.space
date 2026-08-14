@@ -27,7 +27,11 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[73px] max-w-container items-center justify-between px-6">
-        <Link to="/" aria-label="Zeni home" className="text-xl font-semibold tracking-[-0.02em]">
+        <Link
+          to="/"
+          aria-label="Zeni home"
+          className="inline-flex min-h-[44px] items-center text-xl font-semibold tracking-[-0.02em]"
+        >
           <span className="text-ink">ZENI</span>
           <span className="text-[var(--color-accent)]">.</span>
         </Link>

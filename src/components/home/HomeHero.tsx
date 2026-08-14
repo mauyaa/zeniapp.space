@@ -57,7 +57,7 @@ export function HomeHero() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setPurpose(tab.value)}
-                  className={`rounded-t-md px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
+                  className={`min-h-[44px] rounded-t-md px-5 py-3 text-sm font-medium transition-colors duration-200 ${
                     active
                       ? 'border border-b-0 border-line bg-white text-ink'
                       : 'text-[var(--color-text-secondary)] hover:text-ink'
@@ -105,7 +105,7 @@ export function HomeHero() {
         <div className="mt-5">
           <Link
             to="/map"
-            className="text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
+            className="inline-flex min-h-[44px] items-center md:min-h-0 text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
           >
             Search on map →
           </Link>

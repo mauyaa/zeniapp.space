@@ -38,7 +38,7 @@ export function PopularAreas() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setPurpose(tab.value)}
-                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                className={`min-h-[44px] rounded-md px-4 py-2.5 text-sm font-medium transition-colors duration-200 ${
                   active
                     ? 'bg-ink text-white'
                     : 'border border-line text-[var(--color-text-secondary)] hover:bg-subtle hover:text-ink'

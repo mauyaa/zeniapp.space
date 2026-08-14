@@ -34,7 +34,7 @@ export function FeaturedListings() {
         </div>
         <Link
           to="/explore"
-          className="text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
+          className="inline-flex min-h-[44px] items-center md:min-h-0 text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
         >
           See all listings →
         </Link>
@@ -57,7 +57,7 @@ export function FeaturedListings() {
             <button
               type="button"
               onClick={refresh}
-              className="mt-5 rounded-md bg-ink px-[18px] py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
+              className="mt-5 min-h-[44px] rounded-md bg-ink px-[18px] py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
             >
               Try again
             </button>
@@ -71,7 +71,7 @@ export function FeaturedListings() {
             </p>
             <Link
               to="/register"
-              className="mt-5 inline-block rounded-md bg-ink px-[18px] py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
+              className="mt-5 inline-flex min-h-[44px] items-center rounded-md bg-ink px-[18px] py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
             >
               List a property
             </Link>

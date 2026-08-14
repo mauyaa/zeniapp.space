@@ -23,18 +23,19 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
       <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
         {title}
       </h2>
-      <ul className="mt-5 space-y-3">{children}</ul>
+      <ul className="mt-2 md:mt-5 md:space-y-3">{children}</ul>
     </nav>
   );
 }
 
+/* min-h on small screens keeps every link a 44px tap target; desktop stays tight. */
+const FOOTER_LINK_CLASSES =
+  'inline-flex min-h-[44px] items-center text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink md:min-h-0';
+
 function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link
-        to={to}
-        className="text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink"
-      >
+      <Link to={to} className={FOOTER_LINK_CLASSES}>
         {children}
       </Link>
     </li>
@@ -50,7 +51,7 @@ export function SiteFooter() {
             <Link
               to="/"
               aria-label="Zeni home"
-              className="text-xl font-semibold tracking-[-0.02em] text-ink"
+              className="inline-flex min-h-[44px] items-center text-xl font-semibold tracking-[-0.02em] text-ink"
             >
               ZENI<span className="text-[var(--color-accent)]">.</span>
             </Link>
@@ -82,10 +83,7 @@ export function SiteFooter() {
               </FooterLink>
             ))}
             <li>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-sm text-[var(--color-text-secondary)] transition-colors duration-200 hover:text-ink"
-              >
+              <a href={`mailto:${CONTACT_EMAIL}`} className={FOOTER_LINK_CLASSES}>
                 {CONTACT_EMAIL}
               </a>
             </li>
