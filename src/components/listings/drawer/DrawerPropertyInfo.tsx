@@ -119,7 +119,7 @@ export const DrawerPropertyInfo = React.memo(function DrawerPropertyInfo({
               href={property.catalogueUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow hover:bg-emerald-700 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow hover:bg-ink transition"
             >
               <BookOpen className="h-4 w-4" />
               Open catalogue

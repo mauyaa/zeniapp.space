@@ -222,7 +222,7 @@ function Section({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onResolve(tx)}
-                className="rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                className="rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-white hover:bg-ink"
               >
                 Resolve
               </button>

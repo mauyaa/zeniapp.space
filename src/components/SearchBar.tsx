@@ -470,7 +470,7 @@ export function SearchBar({
                   onFilter(filters);
                   setShowFilters(false);
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+                className="flex-1 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-ink transition-colors"
               >
                 Apply Filters
               </button>

@@ -353,7 +353,7 @@ export function ListingDrawer({
                 <button
                   type="button"
                   onClick={() => onBuy(property)}
-                  className="h-12 w-full rounded-2xl bg-emerald-600 px-4 text-[15px] font-semibold text-white hover:bg-emerald-700 transition-colors active:scale-[0.99]"
+                  className="h-12 w-full rounded-2xl bg-ink px-4 text-[15px] font-semibold text-white hover:bg-ink transition-colors active:scale-[0.99]"
                 >
                   {property.purpose === 'buy' ? 'Buy now — Pay for property' : 'Pay first month'}
                 </button>

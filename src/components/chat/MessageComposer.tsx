@@ -73,7 +73,7 @@ export function MessageComposer({ onSend, disabled, conversationId }: Props) {
       <button
         onClick={handleSend}
         disabled={!canSend}
-        className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60"
+        className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-ink disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
         Send

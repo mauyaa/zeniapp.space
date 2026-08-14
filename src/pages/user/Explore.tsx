@@ -725,7 +725,7 @@ export function ExplorePage() {
             <button
               type="button"
               onClick={() => setFetchKey((k) => k + 1)}
-              className="bg-green-500 text-white p-2 rounded-lg hover:bg-green-600 transition-colors"
+              className="bg-green-500 text-white p-2 rounded-lg hover:bg-ink transition-colors"
               aria-label="Search"
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

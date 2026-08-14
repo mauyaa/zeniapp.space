@@ -476,7 +476,7 @@ export function PropertyDetailsPage() {
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
                     <span
                       className={`px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-widest rounded-md ${
-                        isRent ? 'bg-emerald-600 text-white' : 'bg-zinc-900 text-white'
+                        isRent ? 'bg-ink text-white' : 'bg-zinc-900 text-white'
                       }`}
                     >
                       {isRent ? 'For Rent' : 'For Sale'}
@@ -595,7 +595,7 @@ export function PropertyDetailsPage() {
                       href={listing.catalogueUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono font-semibold uppercase tracking-widest rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono font-semibold uppercase tracking-widest rounded-lg bg-ink text-white hover:bg-ink transition-colors"
                     >
                       <BookOpen className="h-4 w-4" />
                       Open catalogue

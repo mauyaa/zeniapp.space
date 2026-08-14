@@ -184,7 +184,7 @@ export function FloatingAction({
         'rounded-full shadow-lg',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         variant === 'primary'
-          ? 'bg-green-600 text-white hover:bg-green-700 focus-visible:ring-green-500'
+          ? 'bg-ink text-white hover:bg-ink focus-visible:ring-green-500'
           : 'bg-white text-black border border-black/10 hover:bg-black/5 focus-visible:ring-black'
       )}
       aria-label={label}
