@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { ZeniMark } from '../components/brand/ZeniMark';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutGrid,
@@ -154,9 +155,7 @@ export function UserLayout() {
             to="/app/home"
             className="px-6 mb-12 flex items-center gap-3 justify-center lg:justify-start"
           >
-            <span className="text-3xl font-semibold tracking-tight text-black">
-              ZENI<span className="text-green-500">.</span>
-            </span>
+            <ZeniMark size={40} title="Zeni" className="text-ink" />
           </NavLink>
           <nav className="space-y-1 px-3">
             {visibleNavLinks.map((link) => (

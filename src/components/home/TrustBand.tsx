@@ -1,63 +1,66 @@
 import React from 'react';
-import { Section, EyebrowNumbered, Card } from '../ds';
+import { KENYA_HOME_IMAGES } from '../../constants/images';
 
 const POINTS = [
   {
-    title: 'Reviewed before publishing',
-    body: 'Our team checks every listing against the details and photos the agent supplies before it goes live.',
+    title: 'The agent is a real, checked person',
+    body: 'Everyone who posts on Zeni passes an identity check first. No anonymous sellers, and no photos borrowed from someone else’s listing.',
   },
   {
-    title: 'Agents identity-checked',
-    body: 'Every agent passes an identity check before they can post. No anonymous sellers.',
+    title: 'Someone reads the listing before you do',
+    body: 'We review the details and photos an agent supplies before it goes live. If it doesn’t add up, it doesn’t appear.',
   },
   {
-    title: 'Viewings on record',
-    body: 'Book in-app and get a confirmation, a reminder, and the exact location — with a record of who you dealt with.',
+    title: 'You keep your number until you want to share it',
+    body: 'Message in the app, agree a time, and go and see the place. Every viewing is on record.',
   },
 ];
 
-function ShieldIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      aria-hidden="true"
-    >
-      <path
-        d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
+/**
+ * Why you can trust what you're looking at, said plainly.
+ *
+ * This was three bordered cards with shield icons under a "Trust & safety"
+ * eyebrow — the visual language of a bank explaining its fraud policy. The
+ * substance was right and the framing was wrong: the worry here is personal,
+ * so it reads better as someone talking than as a compliance panel.
+ */
 export function TrustBand() {
   return (
-    <Section id="trust" tone="bone">
-      <EyebrowNumbered index="04">Trust &amp; safety</EyebrowNumbered>
-      <h2 className="mt-4">Built to stop scams before they reach you</h2>
-      <p className="mt-4 max-w-prose text-[var(--color-text-secondary)]">
-        Most property fraud in Kenya starts with a fake listing or a fake agent. We check both.
-      </p>
+    <section
+      id="trust"
+      className="surface-bone grain scroll-mt-24 border-y border-[var(--color-bone-border)] py-16 md:py-[120px]"
+    >
+      <div className="mx-auto grid max-w-container gap-12 px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="overflow-hidden rounded-lg">
+          <img
+            src={KENYA_HOME_IMAGES[2]}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] h-full w-full object-cover"
+          />
+        </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {POINTS.map((point) => (
-          <Card key={point.title}>
-            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-accent-wash text-[var(--color-accent)]">
-              <ShieldIcon />
-            </div>
-            <h3 className="mt-5 text-ink">{point.title}</h3>
-            <p className="mt-2 text-sm leading-normal text-[var(--color-text-secondary)]">
-              {point.body}
-            </p>
-          </Card>
-        ))}
+        <div>
+          <h2>Most property scams in Kenya start the same way</h2>
+          <p className="mt-4 text-[var(--color-text-secondary)]">
+            A listing that isn&apos;t real, or an agent who isn&apos;t who they say they are. Zeni
+            is built to catch both before you travel across Nairobi to find out.
+          </p>
+
+          <dl className="mt-10 space-y-8">
+            {POINTS.map((point) => (
+              <div key={point.title}>
+                <dt className="text-lg font-medium text-ink">{point.title}</dt>
+                <dd className="mt-2 leading-normal text-[var(--color-text-secondary)]">
+                  {point.body}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

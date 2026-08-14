@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useFeaturedListings } from '../../hooks/useFeaturedListings';
 import { PropertyResultCard } from './PropertyResultCard';
-import { Section, EyebrowNumbered } from '../ds';
+import { Section } from '../ds';
 
 function CardSkeleton() {
   return (
@@ -24,11 +24,12 @@ export function FeaturedListings() {
     <Section id="listings">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <EyebrowNumbered index="01">Listings</EyebrowNumbered>
-          <h2 className="mt-4">Verified homes, available now</h2>
+          <h2>Homes available now</h2>
+          {/* Plain sentence rather than an uppercase stat caption — this is a
+              count of places to live, not a dashboard metric. */}
           {total !== null && total > 0 && (
-            <p className="micro-caption mt-3">
-              {total.toLocaleString()} live listings across Nairobi
+            <p className="mt-3 text-[var(--color-text-secondary)]">
+              {total.toLocaleString()} verified {total === 1 ? 'home' : 'homes'} across Nairobi
             </p>
           )}
         </div>

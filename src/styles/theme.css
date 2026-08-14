@@ -235,6 +235,112 @@ h3 {
   opacity: 0.55;
 }
 
+/* ====================================================================
+   Brand motion — the mark as the artwork instead of stock photography.
+   Transforms and opacity only, so it stays on the compositor.
+   ==================================================================== */
+
+/** Signal rings leaving the mark: verified homes propagating outward. */
+@keyframes zeni-ping {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/** The mark itself, breathing. */
+@keyframes zeni-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/** Industrial diagonals, travelling slowly like a conveyor. */
+@keyframes zeni-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 96px 0;
+  }
+}
+
+/** Nodes waking one after another, not in unison. */
+@keyframes zeni-node {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zeni-ping {
+  animation: zeni-ping 4.5s var(--ease-out) infinite;
+}
+
+.zeni-float {
+  animation: zeni-float 7s ease-in-out infinite;
+}
+
+.zeni-node {
+  animation: zeni-node 3.6s ease-in-out infinite;
+}
+
+/** Hazard-tape diagonals in ink — one accent, no new colour. */
+.zeni-diagonals {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(30, 41, 59, 0.05) 0 2px,
+    transparent 2px 12px
+  );
+  background-size: 96px 96px;
+  animation: zeni-drift 14s linear infinite;
+}
+
+/** Same field on an ink surface. Inverting the ink version yields a near-white
+    wash rather than fine lines, so the dark case gets its own ramp. */
+.zeni-diagonals-on-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.06) 0 2px,
+    transparent 2px 12px
+  );
+  background-size: 96px 96px;
+  animation: zeni-drift 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zeni-ping,
+  .zeni-float,
+  .zeni-node,
+  .zeni-diagonals,
+  .zeni-diagonals-on-dark {
+    animation: none;
+  }
+  .zeni-ping {
+    opacity: 0.12;
+  }
+  .zeni-node {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .font-display {
   font-family: var(--font-display);
 }

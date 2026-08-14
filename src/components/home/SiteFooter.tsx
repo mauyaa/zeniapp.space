@@ -1,4 +1,5 @@
 import React from 'react';
+import { ZeniMark } from '../brand/ZeniMark';
 import { Link } from 'react-router-dom';
 import { NEIGHBORHOODS_COVERED } from '../../constants/neighborhoods';
 
@@ -53,7 +54,8 @@ export function SiteFooter() {
               aria-label="Zeni home"
               className="inline-flex min-h-[44px] items-center text-xl font-semibold tracking-[-0.02em] text-ink"
             >
-              ZENI<span className="text-[var(--color-accent)]">.</span>
+              <ZeniMark size={30} className="text-ink" />
+              <span>ZENI</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-normal text-[var(--color-text-secondary)]">
               Verified property listings across Kenya. Free for buyers and renters.

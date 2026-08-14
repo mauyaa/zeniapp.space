@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Pill } from '../ds';
+import { MarkStage } from '../brand/MarkStage';
 
 type Purpose = 'rent' | 'buy';
 
@@ -9,18 +9,12 @@ const TABS: { value: Purpose; label: string }[] = [
   { value: 'buy', label: 'For sale' },
 ];
 
-/** The three fastest objections, answered before they are asked. */
-const TRUST_POINTS = [
-  'Every listing reviewed before it goes live',
-  'Agents identity-checked before they can post',
-  'Free — buyers and renters never pay us',
-];
-
 /**
- * The product's front door: choose intent, type a place, search.
+ * Hero built from the brand mark rather than a photograph.
  *
- * Submits to /explore, which already reads `purpose` and `q`, so there is no
- * second search implementation to keep in sync.
+ * Stock interiors were doing the work here, and they were generic — the same
+ * borrowed apartment that appears on every property site. The animated mark is
+ * ours, weighs nothing, and never looks like someone else's home.
  */
 export function HomeHero() {
   const navigate = useNavigate();
@@ -36,101 +30,87 @@ export function HomeHero() {
   };
 
   return (
-    <section id="intro" className="border-b border-line bg-white pb-16 pt-16 md:pb-24 md:pt-24">
-      <div className="mx-auto max-w-narrow px-6 text-center">
-        <Pill>Free for buyers and renters</Pill>
+    <section id="intro" className="surface-bone grain border-b border-[var(--color-bone-border)]">
+      <div className="mx-auto grid max-w-container items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1.05fr,0.95fr] lg:gap-16">
+        <div>
+          {/* Meta-label: the thing, named as the thing. */}
+          <div className="eyebrow">&ldquo;FIND A HOME&rdquo;</div>
 
-        <h1 className="mt-6 text-ink">Verified homes for rent and sale in Nairobi</h1>
+          <h1 className="mt-5 text-ink">A home in Nairobi you can actually move into</h1>
 
-        <p className="mx-auto mt-5 max-w-prose text-[var(--color-text-secondary)]">
-          Agents are identity-checked before they can post, and our team reviews every listing
-          before it goes live.
-        </p>
+          <p className="mt-5 max-w-xl text-[var(--color-text-secondary)]">
+            Every agent is identity-checked and every listing is reviewed before it goes live.
+            Searching is free.
+          </p>
 
-        <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-2xl text-left">
-          <div className="flex gap-1" role="group" aria-label="Rent or buy">
-            {TABS.map((tab) => {
-              const active = tab.value === purpose;
-              return (
-                <button
-                  key={tab.value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setPurpose(tab.value)}
-                  className={`min-h-[44px] rounded-t-md px-5 py-3 text-sm font-medium transition-colors duration-200 ${
-                    active
-                      ? 'border border-b-0 border-line bg-white text-ink'
-                      : 'text-[var(--color-text-secondary)] hover:text-ink'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          <form onSubmit={handleSubmit} className="mt-10 max-w-2xl">
+            <div className="flex gap-1">
+              {TABS.map((tab) => {
+                const active = tab.value === purpose;
+                return (
+                  <button
+                    key={tab.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setPurpose(tab.value)}
+                    className={`min-h-[44px] rounded-t-lg px-6 py-3 text-sm font-medium transition-colors duration-200 ${
+                      active
+                        ? 'bg-white text-ink'
+                        : 'text-[var(--color-text-secondary)] hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="flex flex-col gap-2 rounded-lg rounded-tl-none border border-line bg-white p-2 shadow-sm sm:flex-row">
-            <label htmlFor="home-hero-place" className="sr-only">
-              City, neighbourhood, or area
-            </label>
-            <input
-              id="home-hero-place"
-              type="text"
-              value={place}
-              onChange={(event) => setPlace(event.target.value)}
-              placeholder="City, neighbourhood, or area"
-              autoComplete="address-level2"
-              className="flex-1 rounded-md bg-transparent px-4 py-3 text-base text-ink outline-none transition-shadow placeholder:text-[var(--color-text-muted)] focus:shadow-[0_0_0_1.5px_var(--color-success)]"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-ink-hover hover:shadow-sm"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                aria-hidden="true"
+            <div className="flex flex-col gap-2 rounded-lg rounded-tl-none border border-line bg-white p-2 shadow-sm sm:flex-row">
+              <label htmlFor="home-hero-place" className="sr-only">
+                Where do you want to live?
+              </label>
+              <input
+                id="home-hero-place"
+                type="text"
+                value={place}
+                onChange={(event) => setPlace(event.target.value)}
+                placeholder="Where do you want to live? Try Kilimani"
+                autoComplete="address-level2"
+                className="flex-1 rounded-md bg-transparent px-4 py-4 text-base text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:shadow-[0_0_0_1.5px_var(--color-success)]"
+              />
+              <button
+                type="submit"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md bg-ink px-8 text-base font-medium text-white transition-all duration-200 ease-[var(--ease-swing)] hover:-translate-y-px hover:bg-ink-hover"
               >
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
-              </svg>
-              Search
-            </button>
-          </div>
-        </form>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+                </svg>
+                Search
+              </button>
+            </div>
+          </form>
 
-        <div className="mt-5">
-          <Link
-            to="/map"
-            className="inline-flex min-h-[44px] items-center md:min-h-0 text-sm font-medium text-[var(--color-accent)] transition-colors hover:text-ink"
-          >
-            Search on map →
-          </Link>
+          <div className="mt-5">
+            <Link
+              to="/map"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-accent)] underline-offset-4 hover:text-ink hover:underline"
+            >
+              Or search on the map →
+            </Link>
+          </div>
         </div>
 
-        <ul className="mx-auto mt-12 flex max-w-3xl flex-col gap-3 sm:flex-row sm:justify-center sm:gap-8">
-          {TRUST_POINTS.map((point) => (
-            <li
-              key={point}
-              className="flex items-center justify-center gap-2 text-sm text-[var(--color-text-secondary)]"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 flex-shrink-0 text-[var(--color-accent)]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M5 12l4 4L19 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {point}
-            </li>
-          ))}
-        </ul>
+        <div className="flex justify-center lg:justify-end">
+          <MarkStage />
+        </div>
       </div>
     </section>
   );

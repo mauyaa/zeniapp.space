@@ -1,4 +1,5 @@
 import React from 'react';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 import { NavLink, Link } from 'react-router-dom';
 import { LayoutDashboard, CreditCard, List, User, LogOut, ShieldCheck } from 'lucide-react';
 
@@ -55,9 +56,7 @@ export function PaySidebar({ open, onClose }: { open: boolean; onClose: () => vo
         >
           <ZeniLogo className="w-10 h-10 shrink-0" />
           <div>
-            <span className="text-2xl font-semibold tracking-tight text-white">
-              ZENI<span className="text-green-500">.</span>
-            </span>
+            <ZeniMark size={32} title="Zeni" className="text-white" />
             <span className="text-[9px] font-semibold uppercase tracking-[0.2em] block mt-1 text-zinc-500">
               SECURE GATEWAY
             </span>

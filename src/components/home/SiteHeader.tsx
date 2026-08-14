@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ZeniMark } from '../brand/ZeniMark';
 import { Link } from 'react-router-dom';
 
 /** Four links maximum, then one primary CTA. */
@@ -32,8 +33,8 @@ export function SiteHeader() {
           aria-label="Zeni home"
           className="inline-flex min-h-[44px] items-center text-xl font-semibold tracking-[-0.02em]"
         >
+          <ZeniMark size={30} className="text-ink" />
           <span className="text-ink">ZENI</span>
-          <span className="text-[var(--color-accent)]">.</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">

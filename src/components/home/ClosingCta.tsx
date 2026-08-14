@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Eyebrow } from '../ds';
 
 /**
  * Closing band: restate the offer, repeat the primary CTA in the same words as
@@ -10,8 +9,7 @@ export function ClosingCta() {
   return (
     <section className="border-y border-line bg-subtle py-16 md:py-[120px]">
       <div className="mx-auto max-w-narrow px-6 text-center">
-        <Eyebrow>Get started</Eyebrow>
-        <h2 className="mt-4">Start with homes that are actually real</h2>
+        <h2>Start with homes that are actually real</h2>
         <p className="mx-auto mt-4 max-w-prose text-[var(--color-text-secondary)]">
           Search verified listings across Nairobi, message agents in-app, and book viewings with a
           record behind them.

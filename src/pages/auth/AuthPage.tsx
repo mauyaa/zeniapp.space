@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ZeniMark } from '../../components/brand/ZeniMark';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Eye } from 'lucide-react';
 import { useAuth, type AuthUser } from '../../context/AuthProvider';
@@ -242,23 +243,19 @@ export function AuthPage({ initialMode = 'login', onModeChange }: AuthPageProps)
   return (
     <div className="flex min-h-svh bg-white text-ink selection:bg-accent-wash">
       {/* LEFT PANEL: Branding & Visuals */}
-      <div className="hidden md:flex md:w-[45%] bg-zinc-950 relative flex-col justify-between p-16 text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop"
-            alt="Modern Interior"
-            className="w-full h-full object-cover opacity-70"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-        </div>
+      {/* Brand panel: the animated mark rather than a stock interior — the same
+          artwork the home page uses, so signing up looks like the same product. */}
+      <div className="hidden md:flex md:w-[45%] bg-ink relative flex-col justify-between p-16 text-white overflow-hidden">
+        <div aria-hidden="true" className="zeni-diagonals-on-dark absolute inset-0 z-0" />
 
         <div className="relative z-10">
-          <Link
-            to="/"
-            className="text-xl font-semibold tracking-[-0.02em] hover:opacity-80 transition-opacity"
-          >
-            ZENI<span className="text-[var(--color-accent)]">.</span>
+          <Link to="/" className="inline-flex hover:opacity-80 transition-opacity">
+            <ZeniMark size={44} title="Zeni" className="text-white" />
           </Link>
+        </div>
+
+        <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+          <ZeniMark size={280} className="zeni-float text-white/[0.10]" />
         </div>
 
         <div className="relative z-10">

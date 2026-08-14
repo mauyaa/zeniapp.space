@@ -4,12 +4,11 @@ import { SiteFooter } from '../components/home/SiteFooter';
 import { HomeHero } from '../components/home/HomeHero';
 import { FeaturedListings } from '../components/home/FeaturedListings';
 import { HowItWorks } from '../components/home/HowItWorks';
-import { Comparison } from '../components/home/Comparison';
 import { TrustBand } from '../components/home/TrustBand';
 import { Segments } from '../components/home/Segments';
 import { PopularAreas } from '../components/home/PopularAreas';
 import { ClosingCta } from '../components/home/ClosingCta';
-import { Section, EyebrowNumbered } from '../components/ds';
+import { Section } from '../components/ds';
 import { FAQS } from './constants';
 
 /** Single-open accordion; the chevron rotates rather than the row jumping. */
@@ -18,8 +17,7 @@ function Faq() {
 
   return (
     <Section id="faq" width="narrow" tone="bone">
-      <EyebrowNumbered index="07">FAQ</EyebrowNumbered>
-      <h2 className="mt-4">Common questions</h2>
+      <h2>Common questions</h2>
 
       <dl className="mt-10 border-t border-line">
         {FAQS.map((faq, index) => {
@@ -77,7 +75,6 @@ export function ZeniHome() {
         <HomeHero />
         <FeaturedListings />
         <HowItWorks />
-        <Comparison />
         <TrustBand />
         <Segments />
         <PopularAreas />

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NEIGHBORHOODS_COVERED } from '../../constants/neighborhoods';
-import { Section, EyebrowNumbered } from '../ds';
+import { KENYA_HOME_IMAGES } from '../../constants/images';
+import { Section } from '../ds';
 
 type Purpose = 'rent' | 'buy';
 
@@ -11,10 +12,12 @@ const TABS: { value: Purpose; label: string }[] = [
 ];
 
 /**
- * Direct links into every neighbourhood guide we publish.
+ * Neighbourhoods as places, not as a list of links.
  *
- * These are real crawlable routes (/rent/:slug, /buy/:slug), so this doubles as
- * the home page's main internal-linking surface for search engines.
+ * These were bordered text tiles, which is what a bank's branch finder looks
+ * like. Somewhere you might live deserves a picture. Each one is a real
+ * crawlable route (/rent/:slug, /buy/:slug), so this is still the page's main
+ * internal-linking surface.
  */
 export function PopularAreas() {
   const [purpose, setPurpose] = useState<Purpose>('rent');
@@ -23,10 +26,9 @@ export function PopularAreas() {
     <Section id="areas">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <EyebrowNumbered index="06">Areas</EyebrowNumbered>
-          <h2 className="mt-4">Popular neighbourhoods</h2>
-          <p className="mt-4 text-[var(--color-text-secondary)]">
-            Browse verified homes area by area.
+          <h2>Where do you want to live?</h2>
+          <p className="mt-3 text-[var(--color-text-secondary)]">
+            Nairobi neighbourhoods, with what they actually cost.
           </p>
         </div>
         <div className="flex gap-1" role="group" aria-label="Rent or buy">
@@ -51,16 +53,30 @@ export function PopularAreas() {
         </div>
       </div>
 
-      {/* Alternate tiles ride a little low on wide screens — a walking line
-          rather than a flat row. Collapses to an even grid on small screens. */}
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:items-start">
+      <ul className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3">
         {NEIGHBORHOODS_COVERED.map((area, index) => (
-          <li key={area.slug} className={index % 2 === 1 ? 'lg:mt-6' : undefined}>
+          <li key={area.slug}>
             <Link
               to={`/${purpose}/${area.slug}`}
-              className="block rounded-lg border border-line bg-white px-5 py-4 text-sm text-[var(--color-text-secondary)] transition-all duration-200 ease-[var(--ease-swing)] hover:-translate-y-1 hover:border-accent-line hover:text-ink hover:shadow-md"
+              className="group relative block overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
             >
-              {area.title}
+              <div className="aspect-[4/3] overflow-hidden bg-subtle">
+                <img
+                  src={KENYA_HOME_IMAGES[index % KENYA_HOME_IMAGES.length]}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-swing)] group-hover:scale-105"
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+              />
+              <span className="absolute bottom-4 left-4 text-lg font-medium text-white">
+                {area.title}
+              </span>
             </Link>
           </li>
         ))}

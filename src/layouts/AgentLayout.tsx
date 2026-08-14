@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { ZeniMark } from '../components/brand/ZeniMark';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -79,9 +80,7 @@ export function AgentLayout() {
       <aside className="hidden xl:flex w-64 flex-col justify-between border-r border-black/10 bg-white py-6 z-20 flex-shrink-0">
         <div>
           <div className="px-6 mb-12">
-            <span className="text-2xl font-semibold tracking-tight text-black">
-              ZENI<span className="text-green-500">.</span>
-            </span>
+            <ZeniMark size={36} title="Zeni" className="text-ink" />
             <span className="text-[9px] font-semibold uppercase tracking-widest block mt-1 text-black/60">
               Partner Portal
             </span>
