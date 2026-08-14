@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://zeniapp.space/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://zeniapp.space/explore</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zeniapp.space/map</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url><loc>https://zeniapp.space/rent/westlands</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/rent/kilimani</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/rent/karen</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/rent/lavington</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/rent/runda</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/rent/parklands</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://zeniapp.space/buy/westlands</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/buy/kilimani</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/buy/karen</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/buy/lavington</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/buy/runda</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zeniapp.space/buy/parklands</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+
+  <url>
+    <loc>https://zeniapp.space/register</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Authenticated and transactional areas hold no crawlable content.
+Disallow: /app/
+Disallow: /agent/
+Disallow: /admin/
+Disallow: /pay/
+Disallow: /reset
+Disallow: /forgot
+
+Sitemap: https://zeniapp.space/sitemap.xml

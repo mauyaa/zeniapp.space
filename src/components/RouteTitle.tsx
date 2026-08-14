@@ -2,7 +2,7 @@ import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const TITLES: Record<string, string> = {
-  '/': 'Where Kenya Lives',
+  '/': 'Houses & Apartments for Rent and Sale in Nairobi',
   '/login': 'Log in',
   '/register': 'Create account',
   '/forgot': 'Forgot password',

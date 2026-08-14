@@ -11,12 +11,15 @@ import { useMotion } from '../hooks/useMotion';
 import { useKineticRing } from '../hooks/useKineticRing';
 import { useCursor } from '../hooks/useCursor';
 import { dedupeById, dedupeListingsByContent } from '../utils/dedupeById';
+import { formatKesPrice } from '../utils/price';
 import { properties as FALLBACK_PROPERTIES, type Property } from '../utils/mockData';
 import type { Project, InsightItem } from '../types/landing';
 import { StepsSlider } from '../components/landing/StepsSlider';
 import { TrustTiles } from '../components/landing/TrustTiles';
 import { SafetySection } from '../components/landing/SafetySection';
 import { AgentSection } from '../components/landing/AgentSection';
+import { LandingSearch } from '../components/landing/LandingSearch';
+import { PopularAreas } from '../components/landing/PopularAreas';
 
 import { resolveApiAssetUrl } from '../lib/runtime';
 import { listingThumbUrl } from '../lib/cloudinary';
@@ -123,13 +126,6 @@ const env = meta?.env || {};
 const CONTACT_EMAIL = (env.VITE_CONTACT_EMAIL as string)?.trim() || 'zeniapp.ke@gmail.com';
 const CONTACT_PHONE = (env.VITE_CONTACT_PHONE as string)?.trim() || '';
 
-function formatKesPrice(price: number, isRental = false): string {
-  if (isRental) return `KES ${(price / 1000).toFixed(0)}K/mo`;
-  if (price >= 1_000_000) return `KES ${(price / 1_000_000).toFixed(1)}M`;
-  if (price >= 1_000) return `KES ${(price / 1_000).toFixed(0)}K`;
-  return `KES ${price}`;
-}
-
 type NewsletterApiResponse = { status: 'created' | 'exists' | 'reactivated' };
 
 export type NewsletterSubmissionResult = {
@@ -153,14 +149,15 @@ function getNewsletterErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Could not subscribe.';
 }
 
-const NAV_SECTION_IDS = ['projects', 'neighborhoods', 'insights'] as const;
+const NAV_SECTION_IDS = ['projects', 'areas', 'neighborhoods', 'insights'] as const;
 const SCROLL_SPY_VISIBILITY_THRESHOLD = 0.15;
 const SCROLL_SPY_MIN_RATIO = 0.05;
 
 const NAV_SECTIONS: { href: `#${string}`; label: string; sectionId: string }[] = [
-  { href: '#projects', label: 'Inventory', sectionId: 'projects' },
-  { href: '#neighborhoods', label: 'Locations', sectionId: 'neighborhoods' },
-  { href: '#insights', label: 'Data', sectionId: 'insights' },
+  { href: '#projects', label: 'Listings', sectionId: 'projects' },
+  { href: '#areas', label: 'Areas', sectionId: 'areas' },
+  { href: '#neighborhoods', label: 'Map', sectionId: 'neighborhoods' },
+  { href: '#insights', label: 'Insights', sectionId: 'insights' },
 ];
 
 const MAP_EXPLORE_PATH = '/map';
@@ -169,7 +166,16 @@ const MAP_LISTINGS_LIMIT = 50;
 const INSIGHTS_LIMIT = 3;
 
 const SCROLL_OFFSET_PX = -80;
-const LANDING_REFRESH_MS = 8000;
+/**
+ * Fallback poll interval for landing data.
+ *
+ * Real-time freshness comes from the `listing:changed` socket event below, plus
+ * focus/visibility/online triggers. This interval only covers the case where the
+ * socket is down, so it is deliberately slow: at 8s every open tab issued five
+ * DB-backed queries per tick, which is far more load than a small/free-tier
+ * database should carry for a page that is already pushed updates.
+ */
+const LANDING_REFRESH_MS = 120_000;
 
 const FALLBACK_RING_IMAGES = Array.from({ length: RING_IMAGE_COUNT }).map((_, i) =>
   placeholderFromId(`ring-fallback-${i}`, `Zeni ${i + 1}`)
@@ -181,7 +187,7 @@ const FALLBACK_PROJECTS: Project[] = FALLBACK_PROPERTIES.slice(0, 6).map((p, i) 
   title: p.title,
   location: p.location.neighborhood.toUpperCase(),
   type: p.type.toUpperCase(),
-  price: `KES ${(p.price / 1000).toFixed(0)}K`,
+  price: formatKesPrice(p.price, p.purpose === 'rent'),
   image: p.imageUrl,
   alt: p.title,
 }));
@@ -1071,46 +1077,39 @@ export function ZeniLanding() {
                   </span>
                 </h1>
 
-                <p className="hero-animate-delay-2 max-w-md text-base md:text-lg text-[var(--zeni-black)]/65 leading-relaxed mb-10 font-light">
-                  Verified listings, intelligent mapping, and architectural precision for the modern
-                  Kenyan buyer and renter.
+                <p className="hero-animate-delay-2 max-w-md text-base md:text-lg text-[var(--zeni-black)]/65 leading-relaxed mb-8 font-light">
+                  Every listing checked. Every agent ID-verified. Free to search.
                 </p>
 
-                {/* Dual CTA */}
-                <div className="hero-animate-delay-3 flex flex-wrap gap-4 mb-12">
-                  <Link
-                    to="/register"
-                    className="font-mono text-xs uppercase tracking-[0.15em] px-8 py-4 rounded-xl bg-[var(--zeni-green)] text-white hover:opacity-90 transition-all shadow-lg shadow-emerald-900/40"
-                  >
-                    Get started →
-                  </Link>
-                  <a
-                    href="#projects"
-                    onClick={(e) => onNavAnchorClick(e, '#projects')}
-                    className="font-mono text-xs uppercase tracking-[0.15em] px-8 py-4 rounded-xl border border-[var(--zeni-black)]/20 text-[var(--zeni-black)]/70 hover:border-[var(--zeni-black)]/40 hover:text-[var(--zeni-black)] transition-all"
-                  >
-                    View Inventory ↓
-                  </a>
+                {/* Primary action: search the inventory straight from the hero. */}
+                <div className="hero-animate-delay-3 mb-12">
+                  <LandingSearch />
                 </div>
 
                 {/* Inline stats row */}
                 <div className="hero-animate-delay-4 flex flex-wrap gap-6 md:gap-10 border-t border-[var(--zeni-black)]/10 pt-8">
-                  <div>
-                    <div className="text-2xl md:text-3xl font-light text-[var(--zeni-black)]">
-                      {listingStats ? `${listingStats.verified}+` : '—'}
+                  {/* Live counts render only when the API returns them, so an outage
+                      degrades to the static trust claims instead of empty placeholders. */}
+                  {listingStats && listingStats.verified > 0 && (
+                    <div>
+                      <div className="text-2xl md:text-3xl font-light text-[var(--zeni-black)]">
+                        {listingStats.verified}
+                      </div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--zeni-black)]/45 mt-1">
+                        Verified Listings
+                      </div>
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--zeni-black)]/45 mt-1">
-                      Verified Listings
+                  )}
+                  {listingStats && listingStats.total > 0 && (
+                    <div>
+                      <div className="text-2xl md:text-3xl font-light text-[var(--zeni-black)]">
+                        {listingStats.total}
+                      </div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--zeni-black)]/45 mt-1">
+                        Live Listings
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <div className="text-2xl md:text-3xl font-light text-[var(--zeni-black)]">
-                      {listingStats ? `${listingStats.total}+` : '—'}
-                    </div>
-                    <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--zeni-black)]/45 mt-1">
-                      Total Listings
-                    </div>
-                  </div>
+                  )}
                   <div>
                     <div
                       className="text-2xl md:text-3xl font-light"
@@ -1119,15 +1118,15 @@ export function ZeniLanding() {
                       100%
                     </div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--zeni-black)]/45 mt-1">
-                      Agent Vetted
+                      Agents ID-Checked
                     </div>
                   </div>
                   <div>
                     <div className="text-2xl md:text-3xl font-light text-[var(--zeni-black)]">
-                      6+
+                      KES 0
                     </div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--zeni-black)]/45 mt-1">
-                      Neighborhoods
+                      Cost To Buyers
                     </div>
                   </div>
                 </div>
@@ -1213,8 +1212,8 @@ export function ZeniLanding() {
                 <span className="font-medium">See what&apos;s real.</span>
               </p>
               <p className="mt-6 text-[var(--zeni-black)]/55 leading-relaxed font-light">
-                Visualize price clusters, verify amenities, and ensure you&apos;re dealing with
-                vetted agents across Kenya. Your search, visually verified.
+                See real prices by area, filter for what matters, and deal only with agents
+                we&apos;ve verified.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link to={MAP_EXPLORE_PATH} className={CTA_LINK_CLASSES.primaryBlock}>
@@ -1281,12 +1280,14 @@ export function ZeniLanding() {
           </div>
         </section>
 
+        <PopularAreas />
+
         {/* ── PHILOSOPHY ── */}
         <section id="about" className="py-20 px-4 md:px-12 bg-[var(--zeni-white)]">
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
             <div className="col-span-12 md:col-span-3">
               <h2 className="font-mono text-xs uppercase tracking-widest zeni-orange-text line-below">
-                Philosophy
+                Why Zeni
               </h2>
             </div>
             <div className="col-span-12 md:col-span-9">
@@ -1297,9 +1298,8 @@ export function ZeniLanding() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <div className="reveal-up">
                   <p className="text-[var(--zeni-black)]/55 leading-relaxed mb-8 font-light">
-                    Every agent is vetted. Every title deed verified. Every viewing tracked. We
-                    don't just list properties—we curate confidence for Kenyan buyers, renters, and
-                    owners.
+                    Every agent is ID-checked. Every title deed verified. Every viewing tracked. If
+                    a listing can&apos;t be proven, it doesn&apos;t go live.
                   </p>
                 </div>
               </div>
@@ -1364,11 +1364,12 @@ export function ZeniLanding() {
                 Trust & Safety
               </span>
               <h2 className="mt-6 text-4xl md:text-5xl font-light tracking-tight text-[var(--zeni-black)]">
-                Built for trust, <br />
-                <span className="font-medium">from the ground up.</span>
+                Built to stop scams <br />
+                <span className="font-medium">before they reach you.</span>
               </h2>
               <p className="mt-4 text-[var(--zeni-black)]/55 font-light max-w-xl">
-                Real estate is Kenya's biggest financial decision. We take that seriously.
+                Most property fraud in Kenya starts with a fake listing or a fake agent. We check
+                both.
               </p>
             </div>
             <div className="reveal-up">
@@ -1389,17 +1390,17 @@ export function ZeniLanding() {
             <div className="flex justify-between items-end mb-24 px-4">
               <div className="reveal-up">
                 <span className="font-mono text-xs uppercase tracking-widest zeni-orange-text line-below mb-4 inline-block">
-                  Selected Inventory
+                  Listings
                 </span>
                 <h2 className="text-4xl md:text-6xl font-light tracking-tight text-[var(--zeni-black)]">
-                  Curated <br />
-                  <span className="font-medium">Spaces.</span>
+                  Verified homes, <br />
+                  <span className="font-medium">available now.</span>
                 </h2>
               </div>
               {listingStats && (
                 <div className="hidden md:flex flex-col items-end gap-1 reveal-up">
                   <span className="font-mono text-xs uppercase tracking-widest text-[var(--zeni-black)]/40">
-                    Live inventory
+                    Live now
                   </span>
                   <span className="text-2xl font-light text-[var(--zeni-black)]">
                     {listingStats.total.toLocaleString()}
@@ -1516,7 +1517,7 @@ export function ZeniLanding() {
                 Market Intelligence
               </h2>
               <p className="text-3xl md:text-4xl font-light leading-tight tracking-tight text-[var(--zeni-black)]">
-                Data-driven <br /> <span className="font-medium">decision clarity.</span>
+                Know the price <br /> <span className="font-medium">before you offer.</span>
               </p>
               <div className="mt-12 space-y-2" aria-live="polite">
                 {insightsStatus === 'loading' && (
@@ -1568,11 +1569,10 @@ export function ZeniLanding() {
                 <h3 className="text-xs font-mono uppercase tracking-widest zeni-orange-text line-below mb-4 inline-block">
                   The Brief
                 </h3>
-                <p className="text-2xl font-light text-[var(--zeni-black)]">
-                  The Kenya market note.
-                </p>
+                <p className="text-2xl font-light text-[var(--zeni-black)]">Kenya price alerts.</p>
                 <p className="text-sm text-[var(--zeni-black)]/55 mt-3 leading-relaxed font-light">
-                  Quietly delivered. High signal, low noise. For buyers, owners, and agents.
+                  Rents, yields, and new listings in your areas. One email a week. Unsubscribe
+                  anytime.
                 </p>
                 <form className="mt-8 space-y-4" onSubmit={handleNewsletterSubmit}>
                   <label htmlFor="newsletter-email" className="sr-only">
@@ -1621,16 +1621,13 @@ export function ZeniLanding() {
                   FAQ
                 </h2>
                 <p className="text-4xl md:text-5xl font-light leading-tight mt-4">
-                  Answers, before
+                  Common
                   <br />
-                  <span className="font-medium">you ask.</span>
-                </p>
-                <p className="text-[var(--zeni-black)]/65 mt-6 leading-relaxed font-light">
-                  We keep the process clear. Here are the questions buyers and owners ask most.
+                  <span className="font-medium">questions.</span>
                 </p>
                 <div className="mt-10">
                   <Link to="/register" className={CTA_LINK_CLASSES.primaryBlock}>
-                    Get started →
+                    Create free account →
                   </Link>
                 </div>
               </div>
@@ -1659,7 +1656,7 @@ export function ZeniLanding() {
                 </span>
               </Link>
               <p className="mt-4 text-sm font-light leading-relaxed text-white/50 max-w-xs">
-                The standard for Kenyan property. Verified spaces, clear viewings.
+                Verified property listings across Kenya. Free for buyers and renters.
               </p>
             </div>
 

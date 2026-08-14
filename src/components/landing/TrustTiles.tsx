@@ -73,7 +73,7 @@ const tiles = [
   },
   {
     title: 'Transparent pricing',
-    description: 'Clear pricing labels on every card.',
+    description: 'The KES price you see is the price. No hidden fees.',
     icon: (
       <svg
         viewBox="0 0 24 24"

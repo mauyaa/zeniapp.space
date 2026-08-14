@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const benefits = [
-  'Verification badge visible on every listing.',
-  'Lead inbox built for serious buyers and tenants.',
-  'Faster scheduling with clear availability slots.',
+  'A verified badge on every listing you post.',
+  'One inbox for buyers and tenants who are ready to view.',
+  'Set your availability once — viewings book themselves.',
 ];
 
 export function AgentSection() {
@@ -15,7 +15,7 @@ export function AgentSection() {
           For agents who want <span className="font-medium">serious leads.</span>
         </h2>
         <p className="mt-3 text-[var(--zeni-black)]/55 max-w-xl font-light">
-          ZENI helps verified agents across Kenya build trust and respond faster.
+          Get verified once, then reach buyers and renters who already trust the badge.
         </p>
       </div>
       <div className="rounded-2xl border border-[var(--zeni-black)]/8 bg-[var(--zeni-white)] p-6">
