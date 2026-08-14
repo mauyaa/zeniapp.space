@@ -12,7 +12,7 @@
         "heroku-postbuild": "npm run build",
         "start": "node dist/src/server.js",
         "lint": "eslint . --ext .ts",
-        "test": "jest --runInBand",
+        "test": "jest --runInBand --forceExit",
         "seed": "node -r ts-node/register scripts/seed.ts",
         "reset-db": "node -r ts-node/register scripts/reset-db.ts",
         "clear-chat": "node -r ts-node/register scripts/clear-chat.ts",
