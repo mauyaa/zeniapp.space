@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NEIGHBORHOODS_COVERED } from '../../constants/neighborhoods';
-import { KENYA_HOME_IMAGES } from '../../constants/images';
+import { ZeniMark } from '../brand/ZeniMark';
 import { Section } from '../ds';
 
 type Purpose = 'rent' | 'buy';
@@ -12,12 +12,17 @@ const TABS: { value: Purpose; label: string }[] = [
 ];
 
 /**
- * Neighbourhoods as places, not as a list of links.
+ * Neighbourhoods, in the brand's own language.
  *
- * These were bordered text tiles, which is what a bank's branch finder looks
- * like. Somewhere you might live deserves a picture. Each one is a real
- * crawlable route (/rent/:slug, /buy/:slug), so this is still the page's main
- * internal-linking surface.
+ * These briefly carried stock interiors captioned "Westlands", "Karen" and so
+ * on. Two problems: the library only held four distinct photographs, so tiles
+ * visibly repeated, and none of them depicted the place named underneath —
+ * captioning a generic apartment with a real Nairobi neighbourhood is a small
+ * lie on a page whose whole argument is that the listings are real.
+ *
+ * Until there is genuine photography of each area, the tiles are typographic
+ * and carry the mark instead. Each is a real crawlable route, so this remains
+ * the page's main internal-linking surface.
  */
 export function PopularAreas() {
   const [purpose, setPurpose] = useState<Purpose>('rent');
@@ -28,7 +33,7 @@ export function PopularAreas() {
         <div>
           <h2>Where do you want to live?</h2>
           <p className="mt-3 text-[var(--color-text-secondary)]">
-            Nairobi neighbourhoods, with what they actually cost.
+            Nairobi neighbourhoods we cover today.
           </p>
         </div>
         <div className="flex gap-1" role="group" aria-label="Rent or buy">
@@ -53,30 +58,22 @@ export function PopularAreas() {
         </div>
       </div>
 
-      <ul className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3">
-        {NEIGHBORHOODS_COVERED.map((area, index) => (
+      <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+        {NEIGHBORHOODS_COVERED.map((area) => (
           <li key={area.slug}>
             <Link
               to={`/${purpose}/${area.slug}`}
-              className="group relative block overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              className="group relative flex aspect-[5/3] flex-col justify-between overflow-hidden rounded-lg border border-line bg-white p-5 transition-all duration-200 ease-[var(--ease-swing)] hover:-translate-y-1 hover:border-accent-line hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-subtle">
-                <img
-                  src={KENYA_HOME_IMAGES[index % KENYA_HOME_IMAGES.length]}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-swing)] group-hover:scale-105"
-                />
-              </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                className="zeni-diagonals absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
               />
-              <span className="absolute bottom-4 left-4 text-lg font-medium text-white">
-                {area.title}
-              </span>
+              <ZeniMark
+                size={26}
+                className="relative text-ink/15 transition-colors duration-300 group-hover:text-[var(--color-accent)]/40"
+              />
+              <span className="relative text-lg font-medium text-ink">{area.title}</span>
             </Link>
           </li>
         ))}

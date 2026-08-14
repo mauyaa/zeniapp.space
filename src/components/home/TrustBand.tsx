@@ -1,5 +1,5 @@
 import React from 'react';
-import { KENYA_HOME_IMAGES } from '../../constants/images';
+import { MarkStage } from '../brand/MarkStage';
 
 const POINTS = [
   {
@@ -31,15 +31,8 @@ export function TrustBand() {
       className="surface-bone grain scroll-mt-24 border-y border-[var(--color-bone-border)] py-16 md:py-[120px]"
     >
       <div className="mx-auto grid max-w-container gap-12 px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className="overflow-hidden rounded-lg">
-          <img
-            src={KENYA_HOME_IMAGES[2]}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            className="aspect-[4/3] h-full w-full object-cover"
-          />
+        <div className="flex justify-center lg:justify-start">
+          <MarkStage />
         </div>
 
         <div>
