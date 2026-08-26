@@ -338,40 +338,6 @@ export function PropertyListingsPage() {
           `}
         >
           <div className="p-4 md:p-6 lg:p-8 max-w-3xl mx-auto">
-            {/* Quick Category Filter Bar */}
-            <div className="mb-5 flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-              {[
-                { label: 'All', to: '/explore' },
-                { label: 'For sale', to: '/explore?purpose=buy' },
-                { label: 'To rent', to: '/explore?purpose=rent' },
-                { label: 'New developments', to: '/explore?category=new-development' },
-                { label: 'Recreation & Villas', to: '/explore?category=recreation' },
-                { label: '100% Verified', to: '/explore?verifiedOnly=true' },
-              ].map((tab) => {
-                const isActive =
-                  (tab.to === '/explore' && !purpose && !categoryParam && !verifiedOnly) ||
-                  (tab.to.includes('purpose=buy') && purpose === 'buy') ||
-                  (tab.to.includes('purpose=rent') && purpose === 'rent') ||
-                  (tab.to.includes('category=new-development') && categoryParam === 'new-development') ||
-                  (tab.to.includes('category=recreation') && categoryParam === 'recreation') ||
-                  (tab.to.includes('verifiedOnly=true') && verifiedOnly);
-
-                return (
-                  <Link
-                    key={tab.label}
-                    to={tab.to}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                      isActive
-                        ? 'bg-ink text-white shadow-sm'
-                        : 'border border-line bg-white text-[var(--color-text-secondary)] hover:bg-slate-50 hover:text-ink'
-                    }`}
-                  >
-                    {tab.label}
-                  </Link>
-                );
-              })}
-            </div>
-
             <div className="mb-6 flex items-baseline justify-between">
               <div>
                 <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-1">{resultsHeading}</h1>

@@ -4,7 +4,6 @@ import { SiteFooter } from '../components/home/SiteFooter';
 import { HomeHero } from '../components/home/HomeHero';
 import { FeaturedListings } from '../components/home/FeaturedListings';
 import { VisualHighlights } from '../components/home/VisualHighlights';
-import { ClosingCta } from '../components/home/ClosingCta';
 
 export function ZeniHome() {
   return (
@@ -14,7 +13,6 @@ export function ZeniHome() {
         <HomeHero />
         <FeaturedListings />
         <VisualHighlights />
-        <ClosingCta />
       </main>
       <SiteFooter />
     </div>
