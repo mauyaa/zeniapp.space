@@ -315,149 +315,182 @@ export function LoginPage({
   );
 
   const agentSecureLayout = (
-    <div className="flex h-screen w-screen flex-col overflow-y-auto overflow-x-hidden md:flex-row md:overflow-hidden font-outfit">
-      {/* Left: Brand & context (black) */}
-      <div className="flex flex-1 flex-col bg-black p-6 text-white md:p-[60px]">
-        <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-red-500">
-          Internal System Access
-        </div>
-        <div className="my-auto">
-          <h1
-            className="m-0 text-[clamp(40px,8vw,100px)] font-semibold leading-[0.85] tracking-[-4px]"
-            style={{ letterSpacing: '-4px' }}
-          >
-            AGENT
-            <br />
-            SECURE
-          </h1>
-          <p className="mt-5 text-sm font-semibold uppercase tracking-widest text-green-500">
-            Listings | Leads | Messages
-          </p>
-        </div>
+    <div className="relative min-h-screen w-full flex items-center justify-center overflow-x-hidden p-4 sm:p-6 font-sans">
+      {/* Fullscreen Background */}
+      <div className="fixed inset-0 z-0">
+        <img
+          src="/assets/auth_bg.jpg"
+          alt="Zeni Partner Portal"
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/60" />
       </div>
 
-      {/* Right: Form (white) */}
-      <div className="flex flex-1 items-center justify-center bg-white px-5 py-16 text-black md:p-10">
-        <div className="relative w-full max-w-[400px]">
-          <form
-            onSubmit={onSubmit}
-            autoComplete="off"
-            aria-busy={loading}
-            aria-describedby={error ? 'login-error' : undefined}
-          >
-            <div className="mb-10">
-              <ZeniMark size={48} title="Zeni" className="text-black" />
-            </div>
+      {/* Top Left Brand Header */}
+      <a
+        href="/"
+        className="fixed top-6 left-6 z-20 inline-flex items-center gap-3 text-white/95 hover:text-white transition-opacity"
+        aria-label="Back to home"
+      >
+        <ZeniMark size={36} className="text-white drop-shadow-sm" />
+        <span className="text-base font-bold tracking-widest text-white uppercase drop-shadow-sm">
+          ZENI PARTNER
+        </span>
+      </a>
 
-            <div className="mb-12">
-              <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
-                Account Identifier
-              </label>
-              <input
-                type="text"
-                value={emailOrPhone}
-                onChange={(e) => setEmailOrPhone(e.target.value)}
-                required
-                placeholder="Email or 07xx"
-                className="w-full border-0 border-b-[3px] border-black bg-transparent py-3 text-2xl font-semibold text-black outline-none placeholder:text-[#d1d1d6] placeholder:text-lg"
-              />
-            </div>
+      {/* Top Right Close Button */}
+      <a
+        href="/"
+        className="fixed top-6 right-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-white/90 hover:bg-black/60 hover:text-white backdrop-blur-sm border border-white/10 transition-all shadow-lg"
+        aria-label="Close"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.25">
+          <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
 
-            <div className="mb-12 relative">
-              <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
-                Private Key
+      {/* Floating Centered Agent Auth Card */}
+      <div className="relative z-10 w-full max-w-[420px] rounded-3xl bg-white p-7 sm:p-9 shadow-2xl shadow-black/80 my-10 border border-black/5">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex justify-center">
+            <ZeniMark size={48} className="text-ink" />
+          </div>
+          <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800 uppercase tracking-wider mb-2">
+            Agent & Landlord Portal
+          </span>
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
+            Partner Sign In
+          </h1>
+          <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+            Manage your verified listings, buyer leads, and viewings
+          </p>
+        </div>
+
+        <form
+          onSubmit={onSubmit}
+          autoComplete="off"
+          aria-busy={loading}
+          aria-describedby={error ? 'login-error' : undefined}
+          className="space-y-4"
+        >
+          <div>
+            <label className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1">
+              Agent Email or Phone
+            </label>
+            <input
+              type="text"
+              value={emailOrPhone}
+              onChange={(e) => setEmailOrPhone(e.target.value)}
+              required
+              placeholder="agent@company.com or 07xx"
+              autoComplete="username"
+              className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-text-secondary)]">
+                Password
               </label>
+              <a
+                href={CONTACT_OPS_URL}
+                className="text-xs font-medium text-[var(--color-accent)] hover:underline"
+              >
+                Help?
+              </a>
+            </div>
+            <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                placeholder="********"
-                className="w-full border-0 border-b-[3px] border-black bg-transparent py-3 text-2xl font-semibold text-black outline-none placeholder:text-[#d1d1d6] placeholder:text-lg transition-colors focus:border-green-500"
+                placeholder="Enter password"
+                autoComplete="current-password"
+                className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-0 bottom-3 text-zinc-300 hover:text-black transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink transition-colors"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
-
-            {requireOtp && (
-              <div className="mb-12 relative animate-in fade-in slide-in-from-top-4 duration-500">
-                <label className="mb-3 block font-mono text-[11px] font-semibold uppercase tracking-widest text-black">
-                  Security Token
-                </label>
-                <input
-                  type="text"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  required
-                  placeholder="000000"
-                  className="w-full border-0 border-b-[3px] border-black bg-transparent py-3 text-2xl font-semibold text-black outline-none placeholder:text-[#d1d1d6] placeholder:text-lg transition-colors focus:border-green-500"
-                />
-              </div>
-            )}
-
-            {error && (
-              <div
-                id="login-error"
-                className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-md"
-                role="alert"
-                aria-live="polite"
-              >
-                {error}
-              </div>
-            )}
-
-            {googleError && (
-              <div
-                className="mb-4 rounded border border-red-600 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-md"
-                role="alert"
-              >
-                {googleError}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading || cooldownSec !== null}
-              className="w-full bg-black py-[22px] font-mono text-[13px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-zinc-800 hover:tracking-[0.25em] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:tracking-[0.2em]"
-            >
-              {loading
-                ? 'Authorizing...'
-                : cooldownSec !== null
-                  ? `Try again in ${cooldownSec}s`
-                  : 'Authorize Entry'}
-            </button>
-          </form>
-
-          <div className="mt-10 flex flex-col items-center gap-4">
-            <div className="relative w-full">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-zinc-100"></div>
-              </div>
-              <div className="relative flex justify-center text-[10px] uppercase tracking-widest bg-white px-2 text-zinc-300">
-                Enterprise Auth
-              </div>
-            </div>
-            <GoogleSignInButton
-              clientId={GOOGLE_CLIENT_ID}
-              onSuccess={handleGoogleSuccess}
-              onError={setGoogleError}
-              disabled={loading}
-            />
           </div>
-          <p className="mt-8 text-center md:absolute md:bottom-0 md:right-0 md:mt-0 md:text-right">
-            <a
-              href={CONTACT_OPS_URL}
-              className="text-[11px] font-semibold text-zinc-500 hover:text-black"
+
+          {requireOtp && (
+            <div>
+              <label className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1">
+                Security 2FA Code
+              </label>
+              <input
+                type="text"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+                required
+                placeholder="6-digit security code"
+                className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+              />
+            </div>
+          )}
+
+          {error && (
+            <div
+              id="login-error"
+              className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-center text-xs text-rose-700 font-medium"
+              role="alert"
             >
-              Contact Operations Support
-            </a>
-          </p>
+              {error}
+            </div>
+          )}
+
+          {googleError && (
+            <div
+              className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-center text-xs text-rose-700 font-medium"
+              role="alert"
+            >
+              {googleError}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading || cooldownSec !== null}
+            className="w-full rounded-xl bg-ink py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-ink-hover active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
+          >
+            {loading
+              ? 'Signing In...'
+              : cooldownSec !== null
+                ? `Retry in ${cooldownSec}s`
+                : 'Sign In to Agent Portal'}
+          </button>
+        </form>
+
+        <div className="mt-5">
+          <div className="relative my-4">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-line" />
+            </div>
+            <div className="relative flex justify-center text-[10px] uppercase tracking-wider text-[var(--color-text-muted)] bg-white px-2 font-medium">
+              Or with Google
+            </div>
+          </div>
+          <GoogleSignInButton
+            clientId={GOOGLE_CLIENT_ID}
+            onSuccess={handleGoogleSuccess}
+            onError={setGoogleError}
+            disabled={loading}
+          />
+        </div>
+
+        <div className="mt-6 border-t border-line pt-4 text-center text-xs text-[var(--color-text-muted)]">
+          Looking for a home as a buyer or renter?{' '}
+          <a href="/login" className="font-semibold text-ink hover:underline">
+            Member Login →
+          </a>
         </div>
       </div>
     </div>

@@ -86,34 +86,39 @@ export function PropertyListingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get('q') ?? '';
   const urlPurpose = searchParams.get('purpose');
+  const categoryParam = searchParams.get('category');
+  const verifiedOnlyParam = searchParams.get('verifiedOnly') === 'true';
+
   const purpose: 'rent' | 'buy' | undefined =
     urlPurpose === 'rent' || urlPurpose === 'buy' ? urlPurpose : undefined;
   const [searchTerm, setSearchTerm] = useState(urlQuery);
-  const [verifiedOnly, setVerifiedOnly] = useState(false);
-  /**
-   * SearchBar already collects price, beds, baths and property type and hands
-   * them to `onFilter`. The handler used to ignore its argument and only flip
-   * `verifiedOnly`, so every filter in the UI silently did nothing. The API
-   * accepts all of these, so they are held here and sent with the query.
-   */
+  const [verifiedOnly, setVerifiedOnly] = useState(verifiedOnlyParam);
+
   const [filters, setFilters] = useState<SearchBarFilters>({});
 
-  /** Only orders the data can actually support: the API returns newest-first. */
   const sortParam = searchParams.get('sort');
   const sort: SortOption =
     sortParam === 'price_asc' || sortParam === 'price_desc' ? sortParam : 'newest';
 
-  // Keep state in step with back/forward navigation and in-app links.
   useEffect(() => {
     setSearchTerm(urlQuery);
   }, [urlQuery]);
 
+  useEffect(() => {
+    setVerifiedOnly(verifiedOnlyParam);
+  }, [verifiedOnlyParam]);
+
   const resultsHeading = useMemo(() => {
-    const what =
-      purpose === 'buy' ? 'Homes for sale' : purpose === 'rent' ? 'Homes to rent' : 'Properties';
+    let what = 'All properties';
+    if (categoryParam === 'new-development') what = 'New developments & construction';
+    else if (categoryParam === 'recreation') what = 'Recreation villas & vacation homes';
+    else if (purpose === 'buy') what = 'Homes for sale';
+    else if (purpose === 'rent') what = 'Homes to rent';
+    else if (verifiedOnly) what = 'Verified homes';
+
     const where = searchTerm.trim();
     return where ? `${what} in ${where}` : `${what} in Kenya`;
-  }, [purpose, searchTerm]);
+  }, [purpose, categoryParam, verifiedOnly, searchTerm]);
 
   useEffect(() => {
     document.title = `${resultsHeading} — Zeni`;
@@ -125,11 +130,37 @@ export function PropertyListingsPage() {
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   const sortedListings = useMemo(() => {
-    if (sort === 'newest') return listings; // API order is already newest-first
-    const copy = [...listings];
-    copy.sort((a, b) => (sort === 'price_asc' ? a.price - b.price : b.price - a.price));
-    return copy;
-  }, [listings, sort]);
+    let result = [...listings];
+
+    if (purpose) {
+      result = result.filter((p) => p.purpose === purpose);
+    }
+    if (categoryParam === 'new-development') {
+      result = result.filter(
+        (p) =>
+          p.category?.toLowerCase().includes('new') ||
+          p.category?.toLowerCase().includes('development') ||
+          p.type === 'Development'
+      );
+    } else if (categoryParam === 'recreation') {
+      result = result.filter(
+        (p) =>
+          p.category?.toLowerCase().includes('recreation') ||
+          p.category?.toLowerCase().includes('villa') ||
+          p.type === 'Villa'
+      );
+    }
+    if (verifiedOnly) {
+      result = result.filter((p) => p.isVerified);
+    }
+
+    if (sort === 'price_asc') {
+      result.sort((a, b) => a.price - b.price);
+    } else if (sort === 'price_desc') {
+      result.sort((a, b) => b.price - a.price);
+    }
+    return result;
+  }, [listings, sort, purpose, categoryParam, verifiedOnly]);
 
   useEffect(() => {
     let cancelled = false;
@@ -361,22 +392,54 @@ export function PropertyListingsPage() {
           `}
         >
           <div className="p-4 md:p-6 lg:p-8 max-w-3xl mx-auto">
+            {/* Quick Category Filter Bar */}
+            <div className="mb-5 flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+              {[
+                { label: 'All', to: '/explore' },
+                { label: 'For sale', to: '/explore?purpose=buy' },
+                { label: 'To rent', to: '/explore?purpose=rent' },
+                { label: 'New developments', to: '/explore?category=new-development' },
+                { label: 'Recreation & Villas', to: '/explore?category=recreation' },
+                { label: '100% Verified', to: '/explore?verifiedOnly=true' },
+              ].map((tab) => {
+                const isActive =
+                  (tab.to === '/explore' && !purpose && !categoryParam && !verifiedOnly) ||
+                  (tab.to.includes('purpose=buy') && purpose === 'buy') ||
+                  (tab.to.includes('purpose=rent') && purpose === 'rent') ||
+                  (tab.to.includes('category=new-development') && categoryParam === 'new-development') ||
+                  (tab.to.includes('category=recreation') && categoryParam === 'recreation') ||
+                  (tab.to.includes('verifiedOnly=true') && verifiedOnly);
+
+                return (
+                  <Link
+                    key={tab.label}
+                    to={tab.to}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      isActive
+                        ? 'bg-ink text-white shadow-sm'
+                        : 'border border-line bg-white text-[var(--color-text-secondary)] hover:bg-slate-50 hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </Link>
+                );
+              })}
+            </div>
+
             <div className="mb-6 flex items-baseline justify-between">
               <div>
-                <h1 className="text-2xl font-semibold text-gray-900 mb-1">{resultsHeading}</h1>
-                <p className="text-gray-500 text-sm">
+                <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-1">{resultsHeading}</h1>
+                <p className="text-gray-500 text-xs sm:text-sm">
                   {loading ? (
-                    'Searching...'
+                    'Searching verified Kenya homes...'
                   ) : loadError ? (
                     'Live listing data unavailable'
                   ) : (
-                    <>{listings.length} listings</>
+                    <>{sortedListings.length} {sortedListings.length === 1 ? 'property' : 'properties'} available</>
                   )}
                 </p>
               </div>
 
-              {/* These options previously had no value and no handler — the
-                  control looked interactive but sorted nothing. */}
               <label className="sr-only" htmlFor="listings-sort">
                 Sort listings
               </label>
@@ -384,7 +447,7 @@ export function PropertyListingsPage() {
                 id="listings-sort"
                 value={sort}
                 onChange={(event) => handleSortChange(event.target.value as SortOption)}
-                className="rounded-md border border-line bg-white p-2.5 text-sm text-ink outline-none focus:shadow-[0_0_0_1.5px_var(--color-success)]"
+                className="rounded-md border border-line bg-white p-2 text-xs sm:text-sm text-ink outline-none"
               >
                 <option value="newest">Newest first</option>
                 <option value="price_asc">Price: Low to high</option>
