@@ -1,10 +1,10 @@
 ﻿import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ZeniMark } from '../../components/brand/ZeniMark';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Check, ArrowRight } from 'lucide-react';
 import { useAuth, type AuthUser } from '../../context/AuthProvider';
 import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton';
-import { validateEmailOrPhone, validatePassword } from '../../lib/validation';
+import { validateEmailOrPhone, validatePassword, passwordScore } from '../../lib/validation';
 import { ApiError } from '../../types/api';
 
 const loginEmailError = (v: string) => validateEmailOrPhone(v);
@@ -90,8 +90,8 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
 
   const registerErrors: RegisterErrors = useMemo(() => {
     const next: RegisterErrors = {};
-    if (!registerForm.name.trim()) next.name = 'Name is required';
-    else if (registerForm.name.trim().length < 2) next.name = 'Name is too short';
+    if (!registerForm.name.trim()) next.name = 'Full name is required';
+    else if (registerForm.name.trim().length < 2) next.name = 'Name must be at least 2 characters';
     next.emailOrPhone = validateEmailOrPhone(registerForm.emailOrPhone);
     next.password = validatePassword(registerForm.password);
     if (!registerForm.confirm) next.confirm = 'Please confirm password';
@@ -100,6 +100,8 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
     if (!registerForm.agree) next.agree = 'Please accept the terms';
     return next;
   }, [registerForm]);
+
+  const strength = passwordScore(registerForm.password);
 
   const updateRegisterField = useCallback(
     <K extends keyof RegisterFormState>(field: K, value: RegisterFormState[K]) => {
@@ -182,12 +184,12 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
       handleAuthSuccess(user);
     } catch (err) {
       if (err instanceof ApiError && (err.code === 'USER_EXISTS' || err.status === 409)) {
-        setRegisterError('Account already exists. Try logging in.');
+        setRegisterError('An account with this email or phone already exists. Try logging in.');
       } else if (err instanceof ApiError && err.status === 408) {
-        setRegisterError('Server is waking up. Please wait a moment and try again.');
+        setRegisterError('Server is taking a moment to respond. Please try again.');
       } else {
         setRegisterError(
-          err instanceof Error ? err.message : 'Registration failed. Please try again.'
+          err instanceof Error ? err.message : 'Registration failed. Please check your details.'
         );
       }
     } finally {
@@ -215,61 +217,64 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
   }, [loginCooldownSec]);
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center overflow-x-hidden p-4 sm:p-6">
+    <div className="relative min-h-screen w-full flex items-center justify-center overflow-x-hidden p-4 sm:p-6 selection:bg-[var(--color-accent)]/20">
       
-      {/* Fullscreen Property Background Image */}
-      <img
-        src="/assets/auth_bg.jpg"
-        alt="Real Estate"
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
+      {/* Fullscreen Crisp Property Background Image (Smooth, Not Overly Blurred) */}
+      <div className="fixed inset-0 z-0">
+        <img
+          src="/assets/auth_bg.jpg"
+          alt="Modern Property"
+          className="h-full w-full object-cover object-center"
+        />
+        {/* Smooth, subtle dark gradient overlay for optimal card focus and architecture clarity */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/55" />
+      </div>
 
-      {/* Translucent Dark Backdrop Overlay with Subtle Blur (CollectUI Style) */}
-      <div className="absolute inset-0 bg-black/55 backdrop-blur-[3px]" />
-
-      {/* Top Left Logo & Home Link */}
+      {/* Top Left Brand Header */}
       <Link
         to="/"
-        className="absolute top-6 left-6 z-20 inline-flex items-center gap-2 text-white/90 hover:text-white transition-opacity"
+        className="fixed top-6 left-6 z-20 inline-flex items-center gap-3 text-white/95 hover:text-white transition-opacity"
         aria-label="Back to home"
       >
-        <ZeniMark size={28} className="text-white" />
-        <span className="text-sm font-bold tracking-wider text-white">ZENI</span>
+        <ZeniMark size={36} className="text-white drop-shadow-sm" />
+        <span className="text-base font-bold tracking-widest text-white uppercase drop-shadow-sm">
+          ZENI
+        </span>
       </Link>
 
-      {/* Top Right Close Button */}
+      {/* Top Right Close / Return Button */}
       <Link
         to="/"
-        className="absolute top-6 right-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white/80 hover:bg-black/60 hover:text-white backdrop-blur-md transition-colors"
+        className="fixed top-6 right-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-white/90 hover:bg-black/60 hover:text-white backdrop-blur-sm border border-white/10 transition-all shadow-lg"
         aria-label="Close"
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.25">
           <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </Link>
 
-      {/* Floating Centered Compact Auth Card */}
-      <div className="relative z-10 w-full max-w-[390px] rounded-3xl bg-white p-7 sm:p-8 shadow-2xl shadow-black/80 my-8 animate-in fade-in zoom-in-95 duration-200">
+      {/* Centered Floating Auth Card */}
+      <div className="relative z-10 w-full max-w-[400px] rounded-3xl bg-white p-7 sm:p-9 shadow-2xl shadow-black/70 my-10 border border-black/5">
         
-        {/* Header */}
+        {/* Card Logo & Header */}
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex justify-center">
-            <ZeniMark size={32} className="text-ink" />
+            <ZeniMark size={48} className="text-ink" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
-            {isLogin ? 'Welcome back' : 'Create your account'}
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
+            {isLogin ? 'Welcome back' : 'Create an account'}
           </h1>
           <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
-            {isLogin ? 'Access your saved homes and viewings' : 'Free for buyers and renters in Kenya'}
+            {isLogin ? 'Sign in to access saved homes & viewings' : 'Free for buyers and renters in Kenya'}
           </p>
         </div>
 
-        {/* Tab Switcher */}
+        {/* Smooth Tab Switcher */}
         <div className="mb-5 flex rounded-xl bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => handleModeChange('register')}
-            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${
+            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all duration-200 ${
               !isLogin
                 ? 'bg-white text-ink shadow-sm'
                 : 'text-[var(--color-text-secondary)] hover:text-ink'
@@ -280,7 +285,7 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
           <button
             type="button"
             onClick={() => handleModeChange('login')}
-            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all ${
+            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all duration-200 ${
               isLogin
                 ? 'bg-white text-ink shadow-sm'
                 : 'text-[var(--color-text-secondary)] hover:text-ink'
@@ -290,7 +295,7 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
           </button>
         </div>
 
-        {/* Google SSO Button */}
+        {/* Google SSO */}
         <div className="mb-4">
           <GoogleSignInButton
             clientId={GOOGLE_CLIENT_ID}
@@ -299,7 +304,7 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
             disabled={loginLoading || registerLoading || loginCooldownSec !== null}
           />
           {googleError && (
-            <p className="mt-2 text-center text-xs text-[var(--color-destructive)]">
+            <p className="mt-2 text-center text-xs font-medium text-[var(--color-destructive)]">
               {googleError}
             </p>
           )}
@@ -319,10 +324,10 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
         {/* SIGN UP FORM                                                             */}
         {/* ========================================================================= */}
         {!isLogin && (
-          <form onSubmit={onRegisterSubmit} className="space-y-3">
+          <form onSubmit={onRegisterSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
-                Full name
+              <label className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1">
+                Legal full name
               </label>
               <input
                 type="text"
@@ -330,34 +335,48 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
                 onChange={(e) => updateRegisterField('name', e.target.value)}
                 onBlur={() => setRegisterTouched((p) => ({ ...p, name: true }))}
                 placeholder="e.g. Felix Mauya"
-                className="w-full rounded-lg border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+                autoComplete="name"
+                className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
               />
               {registerTouched.name && registerErrors.name && (
-                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.name}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--color-destructive)]">{registerErrors.name}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
-                Email or phone
+              <label className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1">
+                Email or phone number
               </label>
               <input
                 type="text"
                 value={registerForm.emailOrPhone}
                 onChange={(e) => updateRegisterField('emailOrPhone', e.target.value)}
                 onBlur={() => setRegisterTouched((p) => ({ ...p, emailOrPhone: true }))}
-                placeholder="name@email.com or 07xx"
-                className="w-full rounded-lg border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+                placeholder="name@email.com or 07xx / 01xx"
+                autoComplete="username"
+                className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
               />
               {registerTouched.emailOrPhone && registerErrors.emailOrPhone && (
-                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.emailOrPhone}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--color-destructive)]">{registerErrors.emailOrPhone}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
-                Password
-              </label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs font-semibold text-[var(--color-text-secondary)]">
+                  Create password
+                </label>
+                {registerForm.password && (
+                  <div className="flex items-center gap-1">
+                    <span className="text-[10px] text-[var(--color-text-muted)]">Strength</span>
+                    <div className="flex gap-0.5">
+                      <div className={`h-1 w-2.5 rounded-full ${strength >= 2 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
+                      <div className={`h-1 w-2.5 rounded-full ${strength >= 4 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
+                      <div className={`h-1 w-2.5 rounded-full ${strength >= 5 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
+                    </div>
+                  </div>
+                )}
+              </div>
               <div className="relative">
                 <input
                   type={showRegisterPassword ? 'text' : 'password'}
@@ -365,23 +384,25 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
                   onChange={(e) => updateRegisterField('password', e.target.value)}
                   onBlur={() => setRegisterTouched((p) => ({ ...p, password: true }))}
                   placeholder="At least 8 characters"
-                  className="w-full rounded-lg border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+                  autoComplete="new-password"
+                  className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowRegisterPassword(!showRegisterPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink transition-colors"
+                  aria-label={showRegisterPassword ? 'Hide password' : 'Show password'}
                 >
                   {showRegisterPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
               {registerTouched.password && registerErrors.password && (
-                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.password}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--color-destructive)]">{registerErrors.password}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1">
                 Confirm password
               </label>
               <div className="relative">
@@ -391,35 +412,37 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
                   onChange={(e) => updateRegisterField('confirm', e.target.value)}
                   onBlur={() => setRegisterTouched((p) => ({ ...p, confirm: true }))}
                   placeholder="Repeat password"
-                  className="w-full rounded-lg border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+                  autoComplete="new-password"
+                  className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink transition-colors"
+                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                 >
                   {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
               {registerTouched.confirm && registerErrors.confirm && (
-                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.confirm}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--color-destructive)]">{registerErrors.confirm}</p>
               )}
             </div>
 
             <div className="pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-[var(--color-text-secondary)]">
+              <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[var(--color-text-secondary)]">
                 <input
                   type="checkbox"
                   checked={registerForm.agree}
                   onChange={(e) => updateRegisterField('agree', e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-line accent-ink"
+                  className="mt-0.5 h-3.5 w-3.5 rounded border-line accent-ink"
                 />
-                <span>Agree to terms and privacy</span>
+                <span>I agree to Zeni terms of service and privacy protection.</span>
               </label>
             </div>
 
             {registerError && (
-              <div className="rounded-lg border border-line bg-rose-50 p-2.5 text-center text-xs text-rose-700 font-medium">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-center text-xs text-rose-700 font-medium">
                 {registerError}
               </div>
             )}
@@ -427,9 +450,10 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
             <button
               type="submit"
               disabled={registerLoading}
-              className="w-full rounded-xl bg-ink py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-ink-hover active:scale-[0.99] disabled:opacity-50"
+              className="w-full rounded-xl bg-ink py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-ink-hover active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              {registerLoading ? 'Creating account...' : 'Create Account'}
+              {registerLoading ? 'Creating account...' : 'Create Free Account'}
+              {!registerLoading && <ArrowRight size={15} />}
             </button>
           </form>
         )}
@@ -438,10 +462,10 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
         {/* LOG IN FORM                                                               */}
         {/* ========================================================================= */}
         {isLogin && (
-          <form onSubmit={onLoginSubmit} className="space-y-3.5">
+          <form onSubmit={onLoginSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
-                Email or phone
+              <label className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1">
+                Email or phone number
               </label>
               <input
                 type="text"
@@ -449,16 +473,17 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
                 onChange={(e) => setLoginEmailOrPhone(e.target.value)}
                 onBlur={() => setLoginTouched((p) => ({ ...p, emailOrPhone: true }))}
                 placeholder="name@email.com or 07xx"
-                className="w-full rounded-lg border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+                autoComplete="username"
+                className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
               />
               {loginTouched.emailOrPhone && loginErrors.emailOrPhone && (
-                <p className="mt-1 text-xs text-[var(--color-destructive)]">{loginErrors.emailOrPhone}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--color-destructive)]">{loginErrors.emailOrPhone}</p>
               )}
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-medium text-[var(--color-text-secondary)]">
+                <label className="block text-xs font-semibold text-[var(--color-text-secondary)]">
                   Password
                 </label>
                 <button
@@ -475,19 +500,21 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   onBlur={() => setLoginTouched((p) => ({ ...p, password: true }))}
-                  placeholder="Enter password"
-                  className="w-full rounded-lg border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  className="w-full rounded-xl border border-line bg-slate-50/50 px-3.5 py-2.5 pr-10 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword(!showLoginPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink transition-colors"
+                  aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                 >
                   {showLoginPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
               {loginTouched.password && loginErrors.password && (
-                <p className="mt-1 text-xs text-[var(--color-destructive)]">{loginErrors.password}</p>
+                <p className="mt-1 text-xs font-medium text-[var(--color-destructive)]">{loginErrors.password}</p>
               )}
             </div>
 
@@ -504,7 +531,7 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
             </div>
 
             {loginError && (
-              <div className="rounded-lg border border-line bg-rose-50 p-2.5 text-center text-xs text-rose-700 font-medium">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-center text-xs text-rose-700 font-medium">
                 {loginError}
               </div>
             )}
@@ -512,22 +539,23 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
             <button
               type="submit"
               disabled={loginLoading || loginCooldownSec !== null}
-              className="w-full rounded-xl bg-ink py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-ink-hover active:scale-[0.99] disabled:opacity-50"
+              className="w-full rounded-xl bg-ink py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-ink-hover active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loginLoading
                 ? 'Signing in...'
                 : loginCooldownSec
                   ? `Retry in ${loginCooldownSec}s`
                   : 'Sign In'}
+              {!loginLoading && <ArrowRight size={15} />}
             </button>
           </form>
         )}
 
-        {/* Footer */}
-        <div className="mt-5 border-t border-line pt-3 text-center text-xs text-[var(--color-text-muted)]">
-          Agent or landlord?{' '}
+        {/* Footer Link */}
+        <div className="mt-6 border-t border-line pt-3.5 text-center text-xs text-[var(--color-text-muted)]">
+          Are you an agent or landlord?{' '}
           <Link to="/agentlogin" className="font-semibold text-ink hover:underline">
-            Agent login →
+            Agent Portal →
           </Link>
         </div>
       </div>
