@@ -25,6 +25,8 @@ import { ReportListingModal } from '../components/listings/ReportListingModal';
 import { properties as mockProperties, type Property } from '../utils/mockData';
 import { normalizeKenyaLatLng } from '../utils/geo';
 import { MortgageCalculator } from '../components/listings/MortgageCalculator';
+import { SiteHeader } from '../components/home/SiteHeader';
+import { SiteFooter } from '../components/home/SiteFooter';
 
 const PropertyMap = lazy(() =>
   import('../components/PropertyMap').then((m) => ({ default: m.PropertyMap }))
@@ -389,7 +391,9 @@ export function PropertyDetailsPage() {
   const neighborhood = listing.location?.neighborhood;
 
   return (
-    <>
+    <div className="min-h-screen bg-[var(--color-bg-subtle)] font-sans flex flex-col">
+      <SiteHeader />
+
       {/* Report modal */}
       <ReportListingModal
         listingId={listing.id}
@@ -398,7 +402,7 @@ export function PropertyDetailsPage() {
         onClose={() => setReportOpen(false)}
       />
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8 lg:flex-row pb-24 md:pb-8">
+      <div className="mx-auto flex max-w-6xl flex-1 flex-col gap-8 px-4 py-8 lg:flex-row pb-24 md:pb-12 w-full">
         {/* === LEFT COLUMN === */}
         <div className="flex-1 space-y-6 min-w-0">
           {/* Back + actions bar */}
@@ -406,7 +410,7 @@ export function PropertyDetailsPage() {
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 text-sm font-mono text-zinc-500 hover:text-zinc-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 focus-visible:ring-offset-2 rounded-xl"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)] hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 focus-visible:ring-offset-2 rounded-xl"
               aria-label="Back to previous page"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -415,7 +419,7 @@ export function PropertyDetailsPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={onShare}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 hover:text-zinc-900 border border-zinc-200 rounded-lg px-3 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-ink border border-line bg-white rounded-lg px-3 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 aria-label="Share listing"
               >
                 <Share2 className="h-3.5 w-3.5" />
@@ -423,7 +427,7 @@ export function PropertyDetailsPage() {
               </button>
               <button
                 onClick={() => setReportOpen(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-red-600 border border-zinc-200 hover:border-red-200 rounded-lg px-3 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:text-red-600 border border-line bg-white hover:border-red-200 rounded-lg px-3 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                 aria-label="Report this listing"
               >
                 <Flag className="h-3.5 w-3.5" />
@@ -750,7 +754,9 @@ export function PropertyDetailsPage() {
           </button>
         </div>
       </div>
-    </>
+
+      <SiteFooter />
+    </div>
   );
 }
 

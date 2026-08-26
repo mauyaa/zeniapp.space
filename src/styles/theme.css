@@ -1,7 +1,7 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Zeni design tokens — Product Light.
-   Accent is the property/real-world-asset green; buttons are slate ink, never
-   the accent. Reference tokens by name; do not hardcode hex in components.
+   Unified typography: Instrument Sans across all interfaces.
+   Accent is real-estate green (#3b723e); buttons and primary UI use slate ink (#1e293b).
    ========================================================================== */
 :root {
   /* surface */
@@ -11,7 +11,7 @@
   --color-surface: #ffffff;
   --color-border: #e2e8f0;
 
-  /* text — secondary is the ink at 70%, not a separate grey */
+  /* text — secondary is ink at 70%, muted at 50% */
   --color-text-primary: #1e293b;
   --color-text-secondary: rgba(30, 41, 59, 0.7);
   --color-text-muted: rgba(30, 41, 59, 0.5);
@@ -28,10 +28,10 @@
   --color-success: #059669;
   --color-destructive: #b13600;
 
-  /* type */
-  --font-sans: 'Instrument Sans', Inter, system-ui, -apple-system, sans-serif;
+  /* type — unified Instrument Sans across all interfaces */
+  --font-sans: 'Instrument Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-serif: var(--font-sans);
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -66,19 +66,12 @@
   --shadow-lg: 0 4px 24px rgba(15, 23, 42, 0.05);
   --shadow-xl: 0 12px 32px rgba(30, 41, 59, 0.12);
 
-  /* ------------------------------------------------------------------
-     Warm layer.
-
-     Borrowed from the design system's Editorial palette rather than
-     invented, so the page still runs on one accent. Used for the
-     story/context sections so the product breathes between the white
-     utility surfaces instead of reading as one flat sheet.
-     ------------------------------------------------------------------ */
+  /* Warm layer */
   --color-bone: #f3f2ee;
   --color-bone-raised: #fbfaf7;
   --color-bone-border: #d8d6cf;
 
-  /* Entrances settle rather than stop dead — the swing in the motion. */
+  /* Entrances settle rather than stop dead */
   --ease-swing: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -192,12 +185,6 @@ h3 {
   background-color: var(--color-bone);
 }
 
-/**
- * A barely-there analog grain over warm sections — the paper tooth of a
- * record sleeve rather than a visible pattern. Kept under 4% opacity so it
- * reads as warmth, never as noise, and it sits behind content via a
- * pseudo-element so text stays perfectly crisp.
- */
 .grain {
   position: relative;
   isolation: isolate;
@@ -219,10 +206,6 @@ h3 {
   }
 }
 
-/**
- * Numbered eyebrow, set like liner notes on a sleeve: the index sits in the
- * accent, the label carries the tracking.
- */
 .eyebrow-numbered {
   display: inline-flex;
   align-items: baseline;
@@ -235,12 +218,6 @@ h3 {
   opacity: 0.55;
 }
 
-/* ====================================================================
-   Brand motion — the mark as the artwork instead of stock photography.
-   Transforms and opacity only, so it stays on the compositor.
-   ==================================================================== */
-
-/** Signal rings leaving the mark: verified homes propagating outward. */
 @keyframes zeni-ping {
   0% {
     transform: scale(0.55);
@@ -255,7 +232,6 @@ h3 {
   }
 }
 
-/** The mark itself, breathing. */
 @keyframes zeni-float {
   0%,
   100% {
@@ -266,7 +242,6 @@ h3 {
   }
 }
 
-/** Industrial diagonals, travelling slowly like a conveyor. */
 @keyframes zeni-drift {
   from {
     background-position: 0 0;
@@ -276,7 +251,6 @@ h3 {
   }
 }
 
-/** Nodes waking one after another, not in unison. */
 @keyframes zeni-node {
   0%,
   100% {
@@ -299,46 +273,6 @@ h3 {
 
 .zeni-node {
   animation: zeni-node 3.6s ease-in-out infinite;
-}
-
-/** Hazard-tape diagonals in ink — one accent, no new colour. */
-.zeni-diagonals {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(30, 41, 59, 0.05) 0 2px,
-    transparent 2px 12px
-  );
-  background-size: 96px 96px;
-  animation: zeni-drift 14s linear infinite;
-}
-
-/** Same field on an ink surface. Inverting the ink version yields a near-white
-    wash rather than fine lines, so the dark case gets its own ramp. */
-.zeni-diagonals-on-dark {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.06) 0 2px,
-    transparent 2px 12px
-  );
-  background-size: 96px 96px;
-  animation: zeni-drift 14s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zeni-ping,
-  .zeni-float,
-  .zeni-node,
-  .zeni-diagonals,
-  .zeni-diagonals-on-dark {
-    animation: none;
-  }
-  .zeni-ping {
-    opacity: 0.12;
-  }
-  .zeni-node {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .font-display {
@@ -376,44 +310,6 @@ html {
   }
 }
 
-@keyframes bounce-soft {
-  0% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-6px);
-  }
-  70% {
-    transform: translateY(2px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.bounce-card-trigger:hover .bounce-card {
-  animation: bounce-soft 0.45s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bounce-card-trigger:hover .bounce-card {
-    animation: none;
-  }
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -421,46 +317,4 @@ html {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-.zeni-input {
-  width: 100%;
-  padding: 1rem 0;
-  border: none;
-  border-bottom: 1px solid #e5e7eb;
-  background: transparent;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  border-radius: 0;
-}
-
-.zeni-input:focus {
-  outline: none;
-  border-bottom: 1px solid #1a1a1a;
-  background: #fafafa;
-}
-
-.dark .zeni-input {
-  border-bottom-color: #334155;
-  color: #e2e8f0;
-}
-
-.dark .zeni-input:focus {
-  border-bottom-color: #e2e8f0;
-  background: #0b0f14;
-}
-
-.zeni-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #9ca3af;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  display: block;
-}
-
-.dark .zeni-label {
-  color: #94a3b8;
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PropertyMap } from '../components/PropertyMap';
 import { ZeniMark } from '../components/brand/ZeniMark';
+import { SiteHeader } from '../components/home/SiteHeader';
 import { Map as MapIcon, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthProvider';
 import { searchListings, type ListingCard } from '../lib/api/listings';
@@ -150,42 +151,10 @@ export function PublicMapPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <header className="flex items-center justify-between px-6 h-16 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="flex items-center gap-3">
-          <ZeniMark size={36} title="Zeni" className="text-slate-900" />
-          <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400 hidden sm:inline-block">
-            Public Map Preview
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          {isAuthed ? (
-            <button
-              onClick={() => navigate('/app/explore?view=map')}
-              className="border border-slate-900 px-4 py-2 text-[11px] font-semibold uppercase tracking-widest hover:bg-slate-900 hover:text-white transition-colors"
-            >
-              Open full app ({user?.name || 'Account'})
-            </button>
-          ) : (
-            <>
-              <button
-                onClick={() => navigate('/login')}
-                className="text-[11px] font-semibold uppercase tracking-widest text-slate-700 hover:text-black transition-colors"
-              >
-                Login
-              </button>
-              <button
-                onClick={() => navigate('/register')}
-                className="bg-slate-900 text-white px-4 py-2 text-[11px] font-semibold uppercase tracking-widest hover:bg-slate-800 transition-colors"
-              >
-                Create account
-              </button>
-            </>
-          )}
-        </div>
-      </header>
+    <div className="min-h-screen bg-white text-ink font-sans flex flex-col">
+      <SiteHeader />
 
-      <main className="relative h-[calc(100vh-4rem)]">
+      <main className="relative flex-1 h-[calc(100vh-73px)]">
         <PropertyMap
           properties={mapProps}
           selectedId={selectedId}

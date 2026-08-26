@@ -85,17 +85,17 @@ h6 {
 
 /* Theme tokens now live in styles/theme.css */
 
-/* Zeni user portal: serif/mono and animations */
+/* Zeni user portal: unified font system */
 .font-serif {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-sans);
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
 
 .font-outfit {
-  font-family: 'Outfit', 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
 @keyframes pulse-ring {

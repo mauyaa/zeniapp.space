@@ -6,6 +6,7 @@ import { PropertyMap } from '../components/PropertyMap';
 import { PropertyCard } from '../components/PropertyCard';
 import { SearchBar, type SearchBarFilters } from '../components/SearchBar';
 import { ZeniMark } from '../components/brand/ZeniMark';
+import { SiteHeader } from '../components/home/SiteHeader';
 
 /** The API sorts newest-first and takes no sort argument, so price is sorted here. */
 type SortOption = 'newest' | 'price_asc' | 'price_desc';
@@ -287,64 +288,9 @@ export function PropertyListingsPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 overflow-hidden">
-      {/* Header / Nav */}
-      <header className="bg-white/90 backdrop-blur-xl border-b border-gray-200 z-20 flex-shrink-0">
-        <div className="max-w-[1920px] mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex flex-col gap-0.5">
-            <Link
-              to="/"
-              className="w-fit text-[var(--zeni-black)] transition-opacity hover:opacity-90"
-              aria-label="Zeni home"
-            >
-              <ZeniMark size={36} />
-            </Link>
-            <span className="text-[10px] sm:text-[11px] font-sans font-extralight uppercase tracking-[0.25em] text-[var(--zeni-black)]/70">
-              Real Estate System
-            </span>
-          </div>
-
-          {isAuthed ? (
-            <div className="flex items-center gap-4">
-              <button className="text-xs font-mono uppercase tracking-widest text-gray-600 hover:text-gray-900 transition-colors">
-                For Rent
-              </button>
-              <button className="text-xs font-mono uppercase tracking-widest text-gray-600 hover:text-gray-900 transition-colors">
-                For Sale
-              </button>
-              <div className="h-4 w-px bg-gray-300 mx-2" />
-              <button
-                onClick={() => navigate('/agentlogin')}
-                className="text-xs font-mono uppercase tracking-widest text-emerald-600 hover:text-emerald-700 transition-colors"
-              >
-                List Property
-              </button>
-              <div className="w-9 h-9 rounded-full bg-gray-100 overflow-hidden border border-gray-200">
-                <img
-                  src={user?.avatarUrl || 'https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'}
-                  alt="User"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center gap-6">
-              <button
-                onClick={() => navigate('/login')}
-                className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-gray-700 hover:text-black transition-colors"
-              >
-                Login
-              </button>
-              <button
-                onClick={() => navigate('/register')}
-                className="bg-black text-white px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-gray-800 transition-all rounded-sm"
-              >
-                Create account
-              </button>
-            </div>
-          )}
-        </div>
-      </header>
+    <div className="flex flex-col min-h-screen bg-[var(--color-bg-subtle)] overflow-hidden font-sans">
+      {/* Unified Site Header */}
+      <SiteHeader />
 
       {/*
         Split screen on desktop, stacked on mobile.
