@@ -7,7 +7,7 @@ const NAV = [
   { label: 'Buy', to: '/explore?purpose=buy' },
   { label: 'Rent', to: '/explore?purpose=rent' },
   { label: 'Map', to: '/map' },
-  { label: 'For Agents', to: '/agentlogin' },
+  { label: 'For Agents', to: '/for-agents' },
 ];
 
 export function SiteHeader() {

@@ -13,7 +13,7 @@ const SEARCH_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-  { label: 'Agent portal', to: '/agentlogin' },
+  { label: 'For agents & landlords', to: '/for-agents' },
   { label: 'Create account', to: '/register' },
   { label: 'Log in', to: '/login' },
 ];

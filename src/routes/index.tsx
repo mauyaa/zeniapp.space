@@ -37,6 +37,9 @@ const AdminLayout = lazy(() =>
 const ForgotPasswordPage = lazy(() =>
   import('../pages/auth/ForgotPassword').then((m) => ({ default: m.ForgotPasswordPage }))
 );
+const ForAgentsPage = lazy(() =>
+  import('../pages/ForAgentsPage').then((m) => ({ default: m.ForAgentsPage }))
+);
 const ResetPasswordPage = lazy(() =>
   import('../pages/auth/ResetPassword').then((m) => ({ default: m.ResetPasswordPage }))
 );
@@ -144,6 +147,11 @@ export function RoutesIndex() {
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<ZeniHome />} />
+        <Route path="/buy" element={<Navigate to="/explore?purpose=buy" replace />} />
+        <Route path="/rent" element={<Navigate to="/explore?purpose=rent" replace />} />
+        <Route path="/new-construction" element={<Navigate to="/explore?category=new-development" replace />} />
+        <Route path="/for-agents" element={<ForAgentsPage />} />
+        <Route path="/agents" element={<ForAgentsPage />} />
         <Route path="/map" element={<PublicMapPage />} />
         <Route path="/explore" element={<PublicExplorePage />} />
         <Route path="/login" element={<LoginPage />} />
