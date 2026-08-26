@@ -2,12 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { ZeniMark } from '../brand/ZeniMark';
 import { Link } from 'react-router-dom';
 
-/** Primary Funda-style navigation links */
+/** Primary navigation links */
 const NAV = [
   { label: 'Buy', to: '/explore?purpose=buy' },
   { label: 'Rent', to: '/explore?purpose=rent' },
-  { label: 'New Construction', to: '/explore?category=new-development' },
-  { label: 'Recreation', to: '/explore?category=recreation' },
   { label: 'Map', to: '/map' },
   { label: 'For Agents', to: '/agentlogin' },
 ];

@@ -9,14 +9,12 @@ const CONTACT_EMAIL =
 const SEARCH_LINKS = [
   { label: 'Homes for rent', to: '/explore?purpose=rent' },
   { label: 'Homes for sale', to: '/explore?purpose=buy' },
-  { label: 'New Construction', to: '/explore?category=new-development' },
-  { label: 'Recreation & Villas', to: '/explore?category=recreation' },
-  { label: 'Search on map', to: '/map' },
+  { label: 'Map search', to: '/map' },
 ];
 
 const COMPANY_LINKS = [
-  { label: 'For agents', to: '/agentlogin' },
-  { label: 'Create a free account', to: '/register' },
+  { label: 'Agent portal', to: '/agentlogin' },
+  { label: 'Create account', to: '/register' },
   { label: 'Log in', to: '/login' },
 ];
 
