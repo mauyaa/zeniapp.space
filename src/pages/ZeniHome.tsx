@@ -3,9 +3,7 @@ import { SiteHeader } from '../components/home/SiteHeader';
 import { SiteFooter } from '../components/home/SiteFooter';
 import { HomeHero } from '../components/home/HomeHero';
 import { FeaturedListings } from '../components/home/FeaturedListings';
-import { HowItWorks } from '../components/home/HowItWorks';
-import { TrustBand } from '../components/home/TrustBand';
-import { Segments } from '../components/home/Segments';
+import { VisualHighlights } from '../components/home/VisualHighlights';
 import { PopularAreas } from '../components/home/PopularAreas';
 import { ClosingCta } from '../components/home/ClosingCta';
 import { Section } from '../components/ds';
@@ -20,7 +18,7 @@ function Faq() {
       <h2>Common questions</h2>
 
       <dl className="mt-10 border-t border-line">
-        {FAQS.map((faq, index) => {
+        {FAQS.slice(0, 6).map((faq, index) => {
           const open = openIndex === index;
           return (
             <div key={faq.q} className="border-b border-line">
@@ -29,9 +27,9 @@ function Faq() {
                   type="button"
                   aria-expanded={open}
                   onClick={() => setOpenIndex(open ? null : index)}
-                  className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-6 py-4 text-left"
                 >
-                  <span className="text-base font-medium text-ink">{faq.q}</span>
+                  <span className="text-sm sm:text-base font-medium text-ink">{faq.q}</span>
                   <svg
                     viewBox="0 0 24 24"
                     className={`h-4 w-4 flex-shrink-0 text-[var(--color-text-muted)] transition-transform duration-200 ${
@@ -47,7 +45,7 @@ function Faq() {
                 </button>
               </dt>
               {open && (
-                <dd className="max-w-prose pb-6 text-base leading-normal text-[var(--color-text-secondary)]">
+                <dd className="max-w-prose pb-5 text-sm leading-normal text-[var(--color-text-secondary)]">
                   {faq.a}
                 </dd>
               )}
@@ -66,9 +64,7 @@ export function ZeniHome() {
       <main>
         <HomeHero />
         <FeaturedListings />
-        <HowItWorks />
-        <TrustBand />
-        <Segments />
+        <VisualHighlights />
         <PopularAreas />
         <Faq />
         <ClosingCta />
