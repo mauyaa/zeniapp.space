@@ -16,10 +16,10 @@ import { ZeniLoading } from '../components/ZeniLoading';
 import { UserLayout } from '../layouts/UserLayout';
 import { HomePage } from '../pages/user/Home';
 import { LoginPage } from '../pages/auth/Login';
+import { ZeniHome } from '../pages/ZeniHome';
+import { RegisterPage } from '../pages/auth/Register';
 
 // ---------- Lazy imports for everything else ----------
-// Code-split the public home page so the app shell stays small.
-const ZeniHome = lazy(() => import('../pages/ZeniHome').then((m) => ({ default: m.ZeniHome })));
 const PublicMapPage = lazy(() =>
   import('../pages/PublicMap').then((m) => ({ default: m.PublicMapPage }))
 );
@@ -34,9 +34,6 @@ const AdminLayout = lazy(() =>
   import('../layouts/AdminLayout').then((m) => ({ default: m.AdminLayout }))
 );
 
-const RegisterPage = lazy(() =>
-  import('../pages/auth/Register').then((m) => ({ default: m.RegisterPage }))
-);
 const ForgotPasswordPage = lazy(() =>
   import('../pages/auth/ForgotPassword').then((m) => ({ default: m.ForgotPasswordPage }))
 );
@@ -144,7 +141,7 @@ function LegacyAppListingRedirect() {
 
 export function RoutesIndex() {
   return (
-    <Suspense fallback={<ZeniLoading />}>
+    <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<ZeniHome />} />
         <Route path="/map" element={<PublicMapPage />} />
