@@ -1,10 +1,10 @@
 ﻿import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ZeniMark } from '../../components/brand/ZeniMark';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, User, Mail, Lock, ShieldCheck, Check } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useAuth, type AuthUser } from '../../context/AuthProvider';
 import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton';
-import { validateEmailOrPhone, passwordScore, validatePassword } from '../../lib/validation';
+import { validateEmailOrPhone, validatePassword } from '../../lib/validation';
 import { ApiError } from '../../types/api';
 
 const loginEmailError = (v: string) => validateEmailOrPhone(v);
@@ -90,7 +90,7 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
 
   const registerErrors: RegisterErrors = useMemo(() => {
     const next: RegisterErrors = {};
-    if (!registerForm.name.trim()) next.name = 'Full name is required';
+    if (!registerForm.name.trim()) next.name = 'Name is required';
     else if (registerForm.name.trim().length < 2) next.name = 'Name is too short';
     next.emailOrPhone = validateEmailOrPhone(registerForm.emailOrPhone);
     next.password = validatePassword(registerForm.password);
@@ -100,8 +100,6 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
     if (!registerForm.agree) next.agree = 'Please accept the terms';
     return next;
   }, [registerForm]);
-
-  const strength = passwordScore(registerForm.password);
 
   const updateRegisterField = useCallback(
     <K extends keyof RegisterFormState>(field: K, value: RegisterFormState[K]) => {
@@ -217,80 +215,68 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
   }, [loginCooldownSec]);
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#09090b] px-4 py-10 selection:bg-emerald-500/20 text-slate-100 font-sans overflow-x-hidden">
+    <div className="relative min-h-screen w-full flex items-center justify-center bg-black/60 backdrop-blur-md px-4 py-8">
       
-      {/* Aesthetic ambient lighting on the dark backdrop */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-emerald-500/10 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[350px] w-[600px] rounded-full bg-amber-500/5 blur-[100px]" />
-      
-      {/* Top Bar with Logo & Return Link */}
-      <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-20 max-w-5xl mx-auto">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2.5 text-white/90 hover:text-white transition-opacity"
-          aria-label="Back to home"
-        >
-          <ZeniMark size={32} className="text-white" />
-          <span className="text-sm font-bold tracking-widest uppercase">Zeni</span>
-        </Link>
+      {/* Top Left Home Link */}
+      <Link
+        to="/"
+        className="absolute top-6 left-6 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
+      >
+        <ZeniMark size={24} className="text-white" />
+        <span className="font-medium">ZENI</span>
+      </Link>
 
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md border border-white/10 transition-all"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to site</span>
-        </Link>
-      </div>
+      {/* Close / Return Button */}
+      <Link
+        to="/"
+        className="absolute top-6 right-6 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20 hover:text-white transition-colors"
+        aria-label="Close"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </Link>
 
-      {/* ========================================================================= */}
-      {/* COMPACT, CALM, CLEAN FLOATING AUTH CARD                                    */}
-      {/* ========================================================================= */}
-      <div className="relative z-10 w-full max-w-[420px] rounded-3xl bg-white p-7 sm:p-9 text-slate-900 shadow-2xl shadow-black/80 ring-1 ring-slate-200/50 mt-12 mb-6 transition-all duration-300">
+      {/* Clean, Small Centered Card */}
+      <div className="w-full max-w-[380px] rounded-2xl border border-line bg-white p-7 shadow-xl">
         
-        {/* Header inside Card */}
-        <div className="text-center mb-6">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-md">
-            <ZeniMark size={28} className="text-white" />
+        {/* Header */}
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex justify-center">
+            <ZeniMark size={32} className="text-ink" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-            {isLogin ? 'Welcome back' : 'Create your account'}
+          <h1 className="text-xl font-semibold tracking-[-0.01em] text-ink">
+            {isLogin ? 'Log in to Zeni' : 'Create an account'}
           </h1>
-          <p className="mt-1 text-xs text-slate-500">
-            {isLogin
-              ? 'Access saved listings, inquiries and tours'
-              : 'Free for buyers and renters in Kenya'}
+          <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+            {isLogin ? 'Continue to your saved homes and messages' : 'Free for buyers and renters in Kenya'}
           </p>
         </div>
 
-        {/* Mode Switcher Pill */}
-        <div className="flex rounded-xl bg-slate-100 p-1 mb-6">
+        {/* Tab Switcher */}
+        <div className="mb-5 flex rounded-lg border border-line p-0.5 bg-subtle">
           <button
             type="button"
             onClick={() => handleModeChange('register')}
-            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all duration-200 ${
-              !isLogin
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-500 hover:text-slate-900'
+            className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
+              !isLogin ? 'bg-white text-ink shadow-sm' : 'text-[var(--color-text-secondary)] hover:text-ink'
             }`}
           >
-            Sign Up
+            Sign up
           </button>
           <button
             type="button"
             onClick={() => handleModeChange('login')}
-            className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all duration-200 ${
-              isLogin
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-500 hover:text-slate-900'
+            className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors ${
+              isLogin ? 'bg-white text-ink shadow-sm' : 'text-[var(--color-text-secondary)] hover:text-ink'
             }`}
           >
-            Log In
+            Log in
           </button>
         </div>
 
-        {/* One-Tap Google SSO */}
-        <div className="mb-5">
+        {/* Google SSO */}
+        <div className="mb-4">
           <GoogleSignInButton
             clientId={GOOGLE_CLIENT_ID}
             onSuccess={handleGoogleSuccess}
@@ -298,281 +284,233 @@ export function AuthPage({ initialMode = 'register', onModeChange }: AuthPagePro
             disabled={loginLoading || registerLoading || loginCooldownSec !== null}
           />
           {googleError && (
-            <p className="mt-2 text-center text-xs font-medium text-rose-600">
+            <p className="mt-2 text-center text-xs text-[var(--color-destructive)]">
               {googleError}
             </p>
           )}
         </div>
 
         {/* Divider */}
-        <div className="relative my-5">
+        <div className="relative my-4">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-line" />
           </div>
-          <div className="relative flex justify-center text-[11px] uppercase tracking-wider text-slate-400 bg-white px-3 font-semibold">
+          <div className="relative flex justify-center text-[10px] uppercase tracking-wider text-[var(--color-text-muted)] bg-white px-2 font-medium">
             Or with email
           </div>
         </div>
 
-        {/* ========================================================================= */}
-        {/* SIGN UP FORM                                                             */}
-        {/* ========================================================================= */}
+        {/* SIGN UP FORM */}
         {!isLogin && (
-          <form onSubmit={onRegisterSubmit} className="space-y-3.5">
-            {/* Full Name */}
+          <form onSubmit={onRegisterSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Full Name
+              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
+                Full name
               </label>
-              <div className="relative">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={registerForm.name}
-                  onChange={(e) => updateRegisterField('name', e.target.value)}
-                  onBlur={() => setRegisterTouched((p) => ({ ...p, name: true }))}
-                  placeholder="e.g. Felix Mauya"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 transition-all"
-                />
-              </div>
+              <input
+                type="text"
+                value={registerForm.name}
+                onChange={(e) => updateRegisterField('name', e.target.value)}
+                onBlur={() => setRegisterTouched((p) => ({ ...p, name: true }))}
+                placeholder="Your name"
+                className="w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink"
+              />
               {registerTouched.name && registerErrors.name && (
-                <p className="mt-1 text-[11px] text-rose-600 font-medium">{registerErrors.name}</p>
+                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.name}</p>
               )}
             </div>
 
-            {/* Email / Phone */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Email or Phone
+              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
+                Email or phone
+              </label>
+              <input
+                type="text"
+                value={registerForm.emailOrPhone}
+                onChange={(e) => updateRegisterField('emailOrPhone', e.target.value)}
+                onBlur={() => setRegisterTouched((p) => ({ ...p, emailOrPhone: true }))}
+                placeholder="Email or 07xx"
+                className="w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink"
+              />
+              {registerTouched.emailOrPhone && registerErrors.emailOrPhone && (
+                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.emailOrPhone}</p>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
+                Password
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={registerForm.emailOrPhone}
-                  onChange={(e) => updateRegisterField('emailOrPhone', e.target.value)}
-                  onBlur={() => setRegisterTouched((p) => ({ ...p, emailOrPhone: true }))}
-                  placeholder="name@email.com or 07xx"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 transition-all"
-                />
-              </div>
-              {registerTouched.emailOrPhone && registerErrors.emailOrPhone && (
-                <p className="mt-1 text-[11px] text-rose-600 font-medium">{registerErrors.emailOrPhone}</p>
-              )}
-            </div>
-
-            {/* Password */}
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  Password
-                </label>
-                {/* Mini strength bar */}
-                {registerForm.password && (
-                  <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-slate-400">Strength</span>
-                    <div className="flex gap-0.5">
-                      <div className={`h-1 w-3 rounded-full ${strength >= 2 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
-                      <div className={`h-1 w-3 rounded-full ${strength >= 4 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
-                      <div className={`h-1 w-3 rounded-full ${strength >= 5 ? 'bg-emerald-500' : 'bg-slate-200'}`} />
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <input
                   type={showRegisterPassword ? 'text' : 'password'}
                   value={registerForm.password}
                   onChange={(e) => updateRegisterField('password', e.target.value)}
                   onBlur={() => setRegisterTouched((p) => ({ ...p, password: true }))}
-                  placeholder="Minimum 8 characters"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 transition-all"
+                  placeholder="At least 8 characters"
+                  className="w-full rounded-md border border-line bg-transparent px-3 py-2 pr-9 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink"
                 />
                 <button
                   type="button"
                   onClick={() => setShowRegisterPassword(!showRegisterPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink"
                 >
-                  {showRegisterPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showRegisterPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
               {registerTouched.password && registerErrors.password && (
-                <p className="mt-1 text-[11px] text-rose-600 font-medium">{registerErrors.password}</p>
+                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.password}</p>
               )}
             </div>
 
-            {/* Confirm Password */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Confirm Password
+              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
+                Confirm password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={registerForm.confirm}
                   onChange={(e) => updateRegisterField('confirm', e.target.value)}
                   onBlur={() => setRegisterTouched((p) => ({ ...p, confirm: true }))}
-                  placeholder="Re-enter password"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 transition-all"
+                  placeholder="Repeat password"
+                  className="w-full rounded-md border border-line bg-transparent px-3 py-2 pr-9 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink"
                 >
-                  {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
               {registerTouched.confirm && registerErrors.confirm && (
-                <p className="mt-1 text-[11px] text-rose-600 font-medium">{registerErrors.confirm}</p>
+                <p className="mt-1 text-xs text-[var(--color-destructive)]">{registerErrors.confirm}</p>
               )}
             </div>
 
-            {/* Agree Terms */}
             <div className="pt-1">
-              <label className="flex items-start gap-2 cursor-pointer text-xs text-slate-600">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[var(--color-text-secondary)]">
                 <input
                   type="checkbox"
                   checked={registerForm.agree}
                   onChange={(e) => updateRegisterField('agree', e.target.checked)}
-                  className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-emerald-600 accent-emerald-600 focus:ring-emerald-500"
+                  className="h-3.5 w-3.5 rounded border-line accent-ink"
                 />
-                <span>
-                  I agree to Zeni's terms of service and privacy protection.
-                </span>
+                <span>Agree to terms and privacy</span>
               </label>
             </div>
 
             {registerError && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-center text-xs font-semibold text-rose-700">
+              <div className="rounded border border-line bg-subtle p-2 text-center text-xs text-[var(--color-destructive)]">
                 {registerError}
               </div>
             )}
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={registerLoading}
-              className="w-full rounded-xl bg-slate-900 py-3 text-sm font-bold text-white shadow-md shadow-slate-900/20 transition-all duration-200 hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-50"
+              className="w-full rounded-md bg-ink py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-hover disabled:opacity-50"
             >
-              {registerLoading ? 'Creating account...' : 'Create Account'}
+              {registerLoading ? 'Creating account...' : 'Create account'}
             </button>
           </form>
         )}
 
-        {/* ========================================================================= */}
-        {/* LOGIN FORM                                                               */}
-        {/* ========================================================================= */}
+        {/* LOG IN FORM */}
         {isLogin && (
-          <form onSubmit={onLoginSubmit} className="space-y-4">
-            {/* Email / Phone */}
+          <form onSubmit={onLoginSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Email or Phone
+              <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">
+                Email or phone
               </label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={loginEmailOrPhone}
-                  onChange={(e) => setLoginEmailOrPhone(e.target.value)}
-                  onBlur={() => setLoginTouched((p) => ({ ...p, emailOrPhone: true }))}
-                  placeholder="name@email.com or 07xx"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 transition-all"
-                />
-              </div>
+              <input
+                type="text"
+                value={loginEmailOrPhone}
+                onChange={(e) => setLoginEmailOrPhone(e.target.value)}
+                onBlur={() => setLoginTouched((p) => ({ ...p, emailOrPhone: true }))}
+                placeholder="Email or 07xx"
+                className="w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink"
+              />
               {loginTouched.emailOrPhone && loginErrors.emailOrPhone && (
-                <p className="mt-1 text-[11px] text-rose-600 font-medium">{loginErrors.emailOrPhone}</p>
+                <p className="mt-1 text-xs text-[var(--color-destructive)]">{loginErrors.emailOrPhone}</p>
               )}
             </div>
 
-            {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-[var(--color-text-secondary)]">
                   Password
                 </label>
                 <button
                   type="button"
                   onClick={() => navigate('/forgot')}
-                  className="text-xs font-semibold text-emerald-700 hover:underline"
+                  className="text-xs text-[var(--color-accent)] hover:underline"
                 >
                   Forgot?
                 </button>
               </div>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <input
                   type={showLoginPassword ? 'text' : 'password'}
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   onBlur={() => setLoginTouched((p) => ({ ...p, password: true }))}
-                  placeholder="Enter password"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20 transition-all"
+                  placeholder="Password"
+                  className="w-full rounded-md border border-line bg-transparent px-3 py-2 pr-9 text-sm text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:border-ink"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword(!showLoginPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-ink"
                 >
-                  {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showLoginPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
               {loginTouched.password && loginErrors.password && (
-                <p className="mt-1 text-[11px] text-rose-600 font-medium">{loginErrors.password}</p>
+                <p className="mt-1 text-xs text-[var(--color-destructive)]">{loginErrors.password}</p>
               )}
             </div>
 
-            {/* Remember Me */}
-            <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-emerald-600 accent-emerald-600 focus:ring-emerald-500"
+                  className="h-3.5 w-3.5 rounded border-line accent-ink"
                 />
                 <span>Remember me</span>
               </label>
             </div>
 
             {loginError && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-center text-xs font-semibold text-rose-700">
+              <div className="rounded border border-line bg-subtle p-2 text-center text-xs text-[var(--color-destructive)]">
                 {loginError}
               </div>
             )}
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={loginLoading || loginCooldownSec !== null}
-              className="w-full rounded-xl bg-slate-900 py-3 text-sm font-bold text-white shadow-md shadow-slate-900/20 transition-all duration-200 hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-50"
+              className="w-full rounded-md bg-ink py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-hover disabled:opacity-50"
             >
               {loginLoading
-                ? 'Signing in...'
+                ? 'Logging in...'
                 : loginCooldownSec
                   ? `Retry in ${loginCooldownSec}s`
-                  : 'Sign In'}
+                  : 'Log in'}
             </button>
           </form>
         )}
 
-        {/* Footer info */}
-        <div className="mt-6 border-t border-slate-100 pt-4 text-center">
-          <p className="text-xs text-slate-500">
-            Are you an agent or landlord?{' '}
-            <Link to="/agentlogin" className="font-bold text-emerald-700 hover:underline">
-              Agent Portal →
-            </Link>
-          </p>
+        {/* Footer */}
+        <div className="mt-5 border-t border-line pt-3 text-center text-xs text-[var(--color-text-muted)]">
+          Agent or landlord?{' '}
+          <Link to="/agentlogin" className="font-medium text-ink hover:underline">
+            Agent login →
+          </Link>
         </div>
-      </div>
-
-      {/* Trust caption at very bottom */}
-      <div className="relative z-10 text-center text-xs text-slate-400 mt-2">
-        <span>100% verified Kenyan real estate platform</span>
       </div>
 
     </div>
