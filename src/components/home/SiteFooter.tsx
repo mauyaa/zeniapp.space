@@ -9,6 +9,8 @@ const CONTACT_EMAIL =
 const SEARCH_LINKS = [
   { label: 'Homes for rent', to: '/explore?purpose=rent' },
   { label: 'Homes for sale', to: '/explore?purpose=buy' },
+  { label: 'New Construction', to: '/explore?category=new-development' },
+  { label: 'Recreation & Villas', to: '/explore?category=recreation' },
   { label: 'Search on map', to: '/map' },
 ];
 

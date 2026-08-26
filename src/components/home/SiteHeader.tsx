@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { ZeniMark } from '../brand/ZeniMark';
 import { Link } from 'react-router-dom';
 
-/** Four links maximum, then one primary CTA. */
+/** Primary Funda-style navigation links */
 const NAV = [
-  { label: 'For rent', to: '/explore?purpose=rent' },
-  { label: 'For sale', to: '/explore?purpose=buy' },
+  { label: 'Buy', to: '/explore?purpose=buy' },
+  { label: 'Rent', to: '/explore?purpose=rent' },
+  { label: 'New Construction', to: '/explore?category=new-development' },
+  { label: 'Recreation', to: '/explore?category=recreation' },
   { label: 'Map', to: '/map' },
-  { label: 'For agents', to: '/agentlogin' },
+  { label: 'For Agents', to: '/agentlogin' },
 ];
 
 export function SiteHeader() {

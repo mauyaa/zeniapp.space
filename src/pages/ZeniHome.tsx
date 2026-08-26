@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { SiteHeader } from '../components/home/SiteHeader';
 import { SiteFooter } from '../components/home/SiteFooter';
 import { HomeHero } from '../components/home/HomeHero';
+import { QuickCategoryGrid } from '../components/home/QuickCategoryGrid';
 import { FeaturedListings } from '../components/home/FeaturedListings';
+import { CreativeShowcase } from '../components/home/CreativeShowcase';
+import { FundaTools } from '../components/home/FundaTools';
 import { HowItWorks } from '../components/home/HowItWorks';
 import { TrustBand } from '../components/home/TrustBand';
 import { Segments } from '../components/home/Segments';
@@ -60,12 +63,15 @@ function Faq() {
 }
 
 /**
- * Public home page.
- *
- * Ordered as a journey rather than a brochure: search first, then real
- * inventory, then each objection in the order a visitor hits it — how it
- * works, how it compares to what they use today, why it is safe, who it is
- * for — and finally the areas index and the closing call to action.
+ * Public home page redesigned with Funda.nl direct approach:
+ * - Upper-middle GIF showcase banner
+ * - 4-tab search console (Buy, Rent, New Construction, Recreation)
+ * - Direct quick category entrance points
+ * - Live verified property grid with category filter
+ * - Creative visual storytelling & verification showcase
+ * - Interactive valuation & mortgage tools
+ * - Neighborhood guide with median prices
+ * - Trust & safety clarity
  */
 export function ZeniHome() {
   return (
@@ -73,7 +79,10 @@ export function ZeniHome() {
       <SiteHeader />
       <main>
         <HomeHero />
+        <QuickCategoryGrid />
         <FeaturedListings />
+        <CreativeShowcase />
+        <FundaTools />
         <HowItWorks />
         <TrustBand />
         <Segments />
@@ -87,3 +96,4 @@ export function ZeniHome() {
 }
 
 export default ZeniHome;
+
