@@ -17,7 +17,7 @@ const fallbackImage =
 
 const PUBLIC_FEED_KEY =
   (import.meta.env.VITE_PUBLIC_FEED_KEY as string | undefined) || 'public-demo-key';
-const DEV_FALLBACK_PROPERTIES = import.meta.env.MODE === 'development' ? FALLBACK_PROPERTIES : [];
+const MAP_FALLBACK_PROPERTIES = FALLBACK_PROPERTIES;
 
 type PropertyWithMeta = Property & {
   saved?: boolean;
@@ -78,7 +78,7 @@ export function PublicMapPage() {
   const { isAuthed, user } = useAuth();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapProps, setMapProps] = useState<PropertyWithMeta[]>(() =>
-    DEV_FALLBACK_PROPERTIES.slice(0, 50).map((p: Property) => ({ ...p, saved: false }))
+    MAP_FALLBACK_PROPERTIES.slice(0, 50).map((p: Property) => ({ ...p, saved: false }))
   );
   const [loadError, setLoadError] = useState(false);
 
@@ -107,7 +107,7 @@ export function PublicMapPage() {
           setMapProps(
             converted.length
               ? converted
-              : DEV_FALLBACK_PROPERTIES.map((p: Property) => ({ ...p, saved: false }))
+              : MAP_FALLBACK_PROPERTIES.map((p: Property) => ({ ...p, saved: false }))
           );
         })
         .catch((err: unknown) => {
