@@ -36,34 +36,23 @@ export function HomeHero() {
   };
 
   return (
-    <section id="intro" className="surface-bone grain border-b border-[var(--color-bone-border)] py-12 md:py-20">
-      <div className="mx-auto max-w-container px-6">
+    <section id="intro" className="surface-bone grain border-b border-[var(--color-bone-border)] py-8 md:py-14">
+      <div className="mx-auto grid max-w-container items-center gap-8 px-6 lg:grid-cols-[1.1fr,0.9fr] lg:gap-12">
         
-        {/* Upper-Middle GIF Hero Showcase */}
-        <div className="mx-auto mb-10 max-w-3xl overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink">
-            <img
-              src="/assets/hero_banner.gif"
-              alt="Zeni Property Portal"
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-        </div>
-
-        {/* Content & Search Console */}
-        <div className="mx-auto max-w-2xl text-center">
+        {/* Left Column: Direct Search & Headline */}
+        <div>
           <div className="eyebrow">&ldquo;FIND A HOME&rdquo;</div>
 
-          <h1 className="mt-4 text-ink">
+          <h1 className="mt-3 text-ink">
             A home in Kenya you can actually move into
           </h1>
 
-          <p className="mx-auto mt-4 max-w-lg text-[var(--color-text-secondary)]">
+          <p className="mt-3 max-w-xl text-base text-[var(--color-text-secondary)]">
             Every agent is identity-checked and every listing is reviewed before it goes live.
             Searching is free.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 text-left">
+          <form onSubmit={handleSubmit} className="mt-6 max-w-xl">
             <div className="flex gap-1 overflow-x-auto no-scrollbar">
               {TABS.map((tab) => {
                 const active = tab.value === purpose;
@@ -73,7 +62,7 @@ export function HomeHero() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setPurpose(tab.value)}
-                    className={`min-h-[42px] whitespace-nowrap rounded-t-md px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${
+                    className={`min-h-[40px] whitespace-nowrap rounded-t-md px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                       active
                         ? 'bg-white text-ink shadow-sm'
                         : 'text-[var(--color-text-secondary)] hover:text-ink'
@@ -94,13 +83,13 @@ export function HomeHero() {
                 type="text"
                 value={place}
                 onChange={(event) => setPlace(event.target.value)}
-                placeholder="Where do you want to live? Try Kilimani, Westlands, Karen"
+                placeholder="Where do you want to live? Try Kilimani, Westlands"
                 autoComplete="address-level2"
-                className="flex-1 rounded-md bg-transparent px-4 py-3.5 text-base text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:shadow-[0_0_0_1.5px_var(--color-accent)]"
+                className="flex-1 rounded-md bg-transparent px-3.5 py-3 text-base text-ink outline-none placeholder:text-[var(--color-text-muted)] focus:shadow-[0_0_0_1.5px_var(--color-accent)]"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-ink px-8 text-sm font-medium text-white transition-all duration-200 hover:bg-ink-hover"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-ink px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-ink-hover"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -118,13 +107,26 @@ export function HomeHero() {
             </div>
           </form>
 
-          <div className="mt-5 flex items-center justify-center gap-6 text-sm">
+          <div className="mt-4">
             <Link
               to="/map"
-              className="font-medium text-[var(--color-accent)] underline-offset-4 hover:text-ink hover:underline"
+              className="inline-flex items-center text-sm font-medium text-[var(--color-accent)] underline-offset-4 hover:text-ink hover:underline"
             >
               Or search on the map →
             </Link>
+          </div>
+        </div>
+
+        {/* Right Column: Clean Framed House Visual GIF */}
+        <div className="flex justify-center lg:justify-end">
+          <div className="w-full max-w-[480px] overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink">
+              <img
+                src="/assets/hero_banner.gif"
+                alt="Zeni Property Portal"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
           </div>
         </div>
 
